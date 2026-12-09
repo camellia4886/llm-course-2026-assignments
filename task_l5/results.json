@@ -78,6 +78,7 @@
           ]
         ],
         "query_rounds": 1,
+        "followup_ids": [],
         "pack_chars": 326,
         "evidence": {
           "C-240-A1": {
@@ -288,6 +289,7 @@
           ]
         ],
         "query_rounds": 1,
+        "followup_ids": [],
         "pack_chars": 264,
         "evidence": {
           "S-LW-819": {
@@ -463,6 +465,7 @@
           ]
         ],
         "query_rounds": 1,
+        "followup_ids": [],
         "pack_chars": 264,
         "evidence": {
           "S-LW-819": {
@@ -625,6 +628,7 @@
           ]
         ],
         "query_rounds": 1,
+        "followup_ids": [],
         "pack_chars": 243,
         "evidence": {
           "S-LW-819": {
@@ -764,6 +768,7 @@
           ]
         ],
         "query_rounds": 1,
+        "followup_ids": [],
         "pack_chars": 182,
         "evidence": {
           "S-LW-819": {
@@ -904,6 +909,7 @@
           ]
         ],
         "query_rounds": 1,
+        "followup_ids": [],
         "pack_chars": 326,
         "evidence": {
           "C-240-A1": {
@@ -1116,6 +1122,7 @@
           ]
         ],
         "query_rounds": 1,
+        "followup_ids": [],
         "pack_chars": 326,
         "evidence": {
           "C-240-A1": {
@@ -1329,6 +1336,7 @@
           ]
         ],
         "query_rounds": 1,
+        "followup_ids": [],
         "pack_chars": 326,
         "evidence": {
           "C-240-A1": {
@@ -1499,6 +1507,7 @@
         "pack_ids": [],
         "dropped": [],
         "query_rounds": 0,
+        "followup_ids": [],
         "pack_chars": 0,
         "evidence": {},
         "answer": {
@@ -1583,6 +1592,7 @@
           ]
         ],
         "query_rounds": 0,
+        "followup_ids": [],
         "pack_chars": 326,
         "evidence": {
           "C-240-A1": {
@@ -1781,6 +1791,7 @@
           ]
         ],
         "query_rounds": 1,
+        "followup_ids": [],
         "pack_chars": 227,
         "evidence": {
           "C-240-A1": {
@@ -1902,11 +1913,11 @@
             5
           ],
           [
-            "W-LW-v2",
+            "P-MX72-r3",
             3
           ],
           [
-            "P-MX72-r3",
+            "W-LW-v2",
             3
           ],
           [
@@ -1919,8 +1930,8 @@
           "S-LW-819",
           "W-LW-v1",
           "C-240",
-          "W-LW-v2",
           "P-MX72-r3",
+          "W-LW-v2",
           "REG-C240"
         ],
         "dropped": [
@@ -1930,6 +1941,11 @@
           ]
         ],
         "query_rounds": 2,
+        "followup_ids": [
+          "P-MX72-r3",
+          "REG-C240",
+          "W-LW-v2"
+        ],
         "pack_chars": 326,
         "evidence": {
           "C-240-A1": {
@@ -1999,20 +2015,6 @@
             "kind": "formal",
             "region": "north"
           },
-          "W-LW-v2": {
-            "id": "W-LW-v2",
-            "text": "C-240 费用附件 v2 第2条。签署早于2026-07-01的旧合同仍适用 v1。",
-            "fields": {
-              "threshold": "2026-07-01"
-            },
-            "posted": "2026-07-10",
-            "roles": [
-              "reviewer",
-              "frontline"
-            ],
-            "kind": "formal",
-            "region": "north"
-          },
           "P-MX72-r3": {
             "id": "P-MX72-r3",
             "text": "MX-72 手册。故障 F17 属于 M2 类别。该手册提供分类依据。",
@@ -2020,6 +2022,20 @@
               "F17": "M2"
             },
             "posted": "2026-07-04",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "W-LW-v2": {
+            "id": "W-LW-v2",
+            "text": "C-240 费用附件 v2 第2条。签署早于2026-07-01的旧合同仍适用 v1。",
+            "fields": {
+              "threshold": "2026-07-01"
+            },
+            "posted": "2026-07-10",
             "roles": [
               "reviewer",
               "frontline"
@@ -2134,6 +2150,7 @@
         ],
         "dropped": [],
         "query_rounds": 0,
+        "followup_ids": [],
         "pack_chars": 326,
         "evidence": {
           "C-240-A1": {
@@ -2248,6 +2265,1150 @@
           }
         },
         "answer": {
+          "status": "answered",
+          "executor": "集团授权维修点",
+          "executor_sources": [
+            "C-240#7",
+            "W-LW-v2#2",
+            "W-LW-v1#4"
+          ],
+          "charges": {
+            "parts": {
+              "payer": "集团",
+              "amount": 4800,
+              "sources": [
+                "S-LW-819#charges",
+                "C-240-A1#3",
+                "P-MX72-r3#fault"
+              ]
+            },
+            "labor": {
+              "payer": "客户",
+              "amount": 1200,
+              "sources": [
+                "S-LW-819#charges",
+                "W-LW-v1#4"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "budget_sweep": [
+      {
+        "limit": 1,
+        "coverage": 1,
+        "required": 7,
+        "gaps": [
+          "C-240",
+          "P-MX72-r3",
+          "REG-C240",
+          "S-LW-819",
+          "W-LW-v1",
+          "W-LW-v2"
+        ],
+        "pack_chars": 62,
+        "outcome": "missing_required_evidence"
+      },
+      {
+        "limit": 2,
+        "coverage": 2,
+        "required": 7,
+        "gaps": [
+          "C-240",
+          "P-MX72-r3",
+          "REG-C240",
+          "W-LW-v1",
+          "W-LW-v2"
+        ],
+        "pack_chars": 122,
+        "outcome": "missing_required_evidence"
+      },
+      {
+        "limit": 3,
+        "coverage": 3,
+        "required": 7,
+        "gaps": [
+          "C-240",
+          "P-MX72-r3",
+          "REG-C240",
+          "W-LW-v2"
+        ],
+        "pack_chars": 166,
+        "outcome": "missing_required_evidence"
+      },
+      {
+        "limit": 4,
+        "coverage": 4,
+        "required": 7,
+        "gaps": [
+          "P-MX72-r3",
+          "REG-C240",
+          "W-LW-v2"
+        ],
+        "pack_chars": 227,
+        "outcome": "missing_required_evidence"
+      },
+      {
+        "limit": 5,
+        "coverage": 4,
+        "required": 7,
+        "gaps": [
+          "P-MX72-r3",
+          "REG-C240",
+          "W-LW-v2"
+        ],
+        "pack_chars": 227,
+        "outcome": "missing_required_evidence"
+      },
+      {
+        "limit": 6,
+        "coverage": 5,
+        "required": 7,
+        "gaps": [
+          "REG-C240",
+          "W-LW-v2"
+        ],
+        "pack_chars": 262,
+        "outcome": "missing_required_evidence"
+      },
+      {
+        "limit": 7,
+        "coverage": 6,
+        "required": 7,
+        "gaps": [
+          "REG-C240"
+        ],
+        "pack_chars": 305,
+        "outcome": "registry_unconfirmed"
+      },
+      {
+        "limit": 8,
+        "coverage": 7,
+        "required": 7,
+        "gaps": [],
+        "pack_chars": 326,
+        "outcome": "answered"
+      }
+    ],
+    "regression": {
+      "cases": [
+        {
+          "name": "a1_posted_register_pending",
+          "expected": "registry_unconfirmed",
+          "found": "registry_unconfirmed",
+          "trace": {
+            "request": {
+              "incident": "2026-08-20",
+              "as_of": "2026-08-22",
+              "role": "reviewer"
+            },
+            "route": "fixed",
+            "query": "C-240 MX-72 F17 维修 费用 零件 工时 过保 补充 协议 责任",
+            "index_ids": [
+              "C-240",
+              "W-LW-v1",
+              "W-LW-v2",
+              "P-MX72-r3",
+              "S-LW-819",
+              "C-240-A1",
+              "REG-C240",
+              "FAQ-MX72-11",
+              "DRAFT-A1",
+              "EAST-A1"
+            ],
+            "query_exclusions": [],
+            "candidates": [
+              [
+                "C-240-A1",
+                11
+              ],
+              [
+                "S-LW-819",
+                9
+              ],
+              [
+                "W-LW-v1",
+                7
+              ],
+              [
+                "C-240",
+                6
+              ],
+              [
+                "FAQ-MX72-11",
+                5
+              ],
+              [
+                "P-MX72-r3",
+                3
+              ],
+              [
+                "W-LW-v2",
+                3
+              ]
+            ],
+            "pack_ids": [
+              "C-240-A1",
+              "S-LW-819",
+              "W-LW-v1",
+              "C-240",
+              "P-MX72-r3",
+              "W-LW-v2"
+            ],
+            "dropped": [
+              [
+                "FAQ-MX72-11",
+                "仅供参考"
+              ]
+            ],
+            "query_rounds": 1,
+            "followup_ids": [],
+            "pack_chars": 305,
+            "evidence": {
+              "C-240-A1": {
+                "id": "C-240-A1",
+                "text": "C-240 正式补充协议。2026-08-15起，MX-72 过保 M2 维修零件费由集团承担，仅改零件，工时和执行沿基准。",
+                "fields": {
+                  "effective": "2026-08-15",
+                  "device": "MX-72",
+                  "class": "M2",
+                  "covers": [
+                    "parts"
+                  ],
+                  "payer": "集团"
+                },
+                "posted": "2026-08-22",
+                "roles": [
+                  "reviewer"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "S-LW-819": {
+                "id": "S-LW-819",
+                "text": "C-240 MX-72 过保维修工单 F17。零件费 4800 元，工时费 1200 元。事件日 2026-08-20。",
+                "fields": {
+                  "device": "MX-72",
+                  "fault": "F17",
+                  "out_of_warranty": true,
+                  "parts": 4800,
+                  "labor": 1200,
+                  "incident": "2026-08-20"
+                },
+                "posted": "2026-08-20",
+                "roles": [
+                  "reviewer",
+                  "frontline"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "W-LW-v1": {
+                "id": "W-LW-v1",
+                "text": "C-240 基准附件 v1 第4条。过保维修由集团授权维修点执行，零件和工时由客户承担。",
+                "fields": {
+                  "payer": "客户",
+                  "executor": "集团授权维修点"
+                },
+                "posted": "2026-07-10",
+                "roles": [
+                  "reviewer",
+                  "frontline"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "C-240": {
+                "id": "C-240",
+                "text": "C-240 维修合同。签署日 2026-06-25，生效日 2026-07-10。第7条授权维修与费用责任以适用附件判断。",
+                "fields": {
+                  "signed": "2026-06-25",
+                  "effective": "2026-07-10"
+                },
+                "posted": "2026-07-10",
+                "roles": [
+                  "reviewer"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "P-MX72-r3": {
+                "id": "P-MX72-r3",
+                "text": "MX-72 手册。故障 F17 属于 M2 类别。该手册提供分类依据。",
+                "fields": {
+                  "F17": "M2"
+                },
+                "posted": "2026-07-04",
+                "roles": [
+                  "reviewer",
+                  "frontline"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "W-LW-v2": {
+                "id": "W-LW-v2",
+                "text": "C-240 费用附件 v2 第2条。签署早于2026-07-01的旧合同仍适用 v1。",
+                "fields": {
+                  "threshold": "2026-07-01"
+                },
+                "posted": "2026-07-10",
+                "roles": [
+                  "reviewer",
+                  "frontline"
+                ],
+                "kind": "formal",
+                "region": "north"
+              }
+            },
+            "answer": {
+              "status": "registry_unconfirmed"
+            }
+          }
+        },
+        {
+          "name": "completion_after_register",
+          "expected": "answered",
+          "found": "answered",
+          "trace": {
+            "request": {
+              "incident": "2026-08-20",
+              "as_of": "2026-08-23",
+              "role": "reviewer"
+            },
+            "route": "fixed",
+            "query": "C-240 MX-72 F17 维修 费用 零件 工时 过保 补充 协议 责任",
+            "index_ids": [
+              "C-240",
+              "W-LW-v1",
+              "W-LW-v2",
+              "P-MX72-r3",
+              "S-LW-819",
+              "C-240-A1",
+              "REG-C240",
+              "FAQ-MX72-11",
+              "DRAFT-A1",
+              "EAST-A1"
+            ],
+            "query_exclusions": [],
+            "candidates": [
+              [
+                "C-240-A1",
+                11
+              ],
+              [
+                "S-LW-819",
+                9
+              ],
+              [
+                "W-LW-v1",
+                7
+              ],
+              [
+                "C-240",
+                6
+              ],
+              [
+                "FAQ-MX72-11",
+                5
+              ],
+              [
+                "P-MX72-r3",
+                3
+              ],
+              [
+                "W-LW-v2",
+                3
+              ],
+              [
+                "REG-C240",
+                0
+              ]
+            ],
+            "pack_ids": [
+              "C-240-A1",
+              "S-LW-819",
+              "W-LW-v1",
+              "C-240",
+              "P-MX72-r3",
+              "W-LW-v2",
+              "REG-C240"
+            ],
+            "dropped": [
+              [
+                "FAQ-MX72-11",
+                "仅供参考"
+              ]
+            ],
+            "query_rounds": 1,
+            "followup_ids": [],
+            "pack_chars": 326,
+            "evidence": {
+              "C-240-A1": {
+                "id": "C-240-A1",
+                "text": "C-240 正式补充协议。2026-08-15起，MX-72 过保 M2 维修零件费由集团承担，仅改零件，工时和执行沿基准。",
+                "fields": {
+                  "effective": "2026-08-15",
+                  "device": "MX-72",
+                  "class": "M2",
+                  "covers": [
+                    "parts"
+                  ],
+                  "payer": "集团"
+                },
+                "posted": "2026-08-22",
+                "roles": [
+                  "reviewer"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "S-LW-819": {
+                "id": "S-LW-819",
+                "text": "C-240 MX-72 过保维修工单 F17。零件费 4800 元，工时费 1200 元。事件日 2026-08-20。",
+                "fields": {
+                  "device": "MX-72",
+                  "fault": "F17",
+                  "out_of_warranty": true,
+                  "parts": 4800,
+                  "labor": 1200,
+                  "incident": "2026-08-20"
+                },
+                "posted": "2026-08-20",
+                "roles": [
+                  "reviewer",
+                  "frontline"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "W-LW-v1": {
+                "id": "W-LW-v1",
+                "text": "C-240 基准附件 v1 第4条。过保维修由集团授权维修点执行，零件和工时由客户承担。",
+                "fields": {
+                  "payer": "客户",
+                  "executor": "集团授权维修点"
+                },
+                "posted": "2026-07-10",
+                "roles": [
+                  "reviewer",
+                  "frontline"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "C-240": {
+                "id": "C-240",
+                "text": "C-240 维修合同。签署日 2026-06-25，生效日 2026-07-10。第7条授权维修与费用责任以适用附件判断。",
+                "fields": {
+                  "signed": "2026-06-25",
+                  "effective": "2026-07-10"
+                },
+                "posted": "2026-07-10",
+                "roles": [
+                  "reviewer"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "P-MX72-r3": {
+                "id": "P-MX72-r3",
+                "text": "MX-72 手册。故障 F17 属于 M2 类别。该手册提供分类依据。",
+                "fields": {
+                  "F17": "M2"
+                },
+                "posted": "2026-07-04",
+                "roles": [
+                  "reviewer",
+                  "frontline"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "W-LW-v2": {
+                "id": "W-LW-v2",
+                "text": "C-240 费用附件 v2 第2条。签署早于2026-07-01的旧合同仍适用 v1。",
+                "fields": {
+                  "threshold": "2026-07-01"
+                },
+                "posted": "2026-07-10",
+                "roles": [
+                  "reviewer",
+                  "frontline"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "REG-C240": {
+                "id": "REG-C240",
+                "text": "登记册。确认正式配套件 A1，核验完整性。",
+                "fields": {
+                  "required": [
+                    "C-240-A1"
+                  ]
+                },
+                "posted": "2026-08-23",
+                "roles": [
+                  "reviewer"
+                ],
+                "kind": "formal",
+                "region": "north"
+              }
+            },
+            "answer": {
+              "status": "answered",
+              "executor": "集团授权维修点",
+              "executor_sources": [
+                "C-240#7",
+                "W-LW-v2#2",
+                "W-LW-v1#4"
+              ],
+              "charges": {
+                "parts": {
+                  "payer": "集团",
+                  "amount": 4800,
+                  "sources": [
+                    "S-LW-819#charges",
+                    "C-240-A1#3",
+                    "P-MX72-r3#fault"
+                  ]
+                },
+                "labor": {
+                  "payer": "客户",
+                  "amount": 1200,
+                  "sources": [
+                    "S-LW-819#charges",
+                    "W-LW-v1#4"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "wrong_incident",
+          "expected": "incident_mismatch",
+          "found": "incident_mismatch",
+          "trace": {
+            "request": {
+              "incident": "2026-08-20",
+              "as_of": "2026-08-24",
+              "role": "reviewer"
+            },
+            "route": "fixed",
+            "query": "C-240 MX-72 F17 维修 费用 零件 工时 过保 补充 协议 责任",
+            "index_ids": [
+              "C-240",
+              "W-LW-v1",
+              "W-LW-v2",
+              "P-MX72-r3",
+              "S-LW-819",
+              "C-240-A1",
+              "REG-C240",
+              "FAQ-MX72-11",
+              "DRAFT-A1",
+              "EAST-A1"
+            ],
+            "query_exclusions": [],
+            "candidates": [
+              [
+                "C-240-A1",
+                11
+              ],
+              [
+                "S-LW-819",
+                9
+              ],
+              [
+                "W-LW-v1",
+                7
+              ],
+              [
+                "C-240",
+                6
+              ],
+              [
+                "FAQ-MX72-11",
+                5
+              ],
+              [
+                "P-MX72-r3",
+                3
+              ],
+              [
+                "W-LW-v2",
+                3
+              ],
+              [
+                "REG-C240",
+                0
+              ]
+            ],
+            "pack_ids": [
+              "C-240-A1",
+              "S-LW-819",
+              "W-LW-v1",
+              "C-240",
+              "P-MX72-r3",
+              "W-LW-v2",
+              "REG-C240"
+            ],
+            "dropped": [
+              [
+                "FAQ-MX72-11",
+                "仅供参考"
+              ]
+            ],
+            "query_rounds": 1,
+            "followup_ids": [],
+            "pack_chars": 326,
+            "evidence": {
+              "C-240-A1": {
+                "id": "C-240-A1",
+                "text": "C-240 正式补充协议。2026-08-15起，MX-72 过保 M2 维修零件费由集团承担，仅改零件，工时和执行沿基准。",
+                "fields": {
+                  "effective": "2026-08-15",
+                  "device": "MX-72",
+                  "class": "M2",
+                  "covers": [
+                    "parts"
+                  ],
+                  "payer": "集团"
+                },
+                "posted": "2026-08-22",
+                "roles": [
+                  "reviewer"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "S-LW-819": {
+                "id": "S-LW-819",
+                "text": "C-240 MX-72 过保维修工单 F17。零件费 4800 元，工时费 1200 元。事件日 2026-08-20。",
+                "fields": {
+                  "device": "MX-72",
+                  "fault": "F17",
+                  "out_of_warranty": true,
+                  "parts": 4800,
+                  "labor": 1200,
+                  "incident": "2026-08-19"
+                },
+                "posted": "2026-08-20",
+                "roles": [
+                  "reviewer",
+                  "frontline"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "W-LW-v1": {
+                "id": "W-LW-v1",
+                "text": "C-240 基准附件 v1 第4条。过保维修由集团授权维修点执行，零件和工时由客户承担。",
+                "fields": {
+                  "payer": "客户",
+                  "executor": "集团授权维修点"
+                },
+                "posted": "2026-07-10",
+                "roles": [
+                  "reviewer",
+                  "frontline"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "C-240": {
+                "id": "C-240",
+                "text": "C-240 维修合同。签署日 2026-06-25，生效日 2026-07-10。第7条授权维修与费用责任以适用附件判断。",
+                "fields": {
+                  "signed": "2026-06-25",
+                  "effective": "2026-07-10"
+                },
+                "posted": "2026-07-10",
+                "roles": [
+                  "reviewer"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "P-MX72-r3": {
+                "id": "P-MX72-r3",
+                "text": "MX-72 手册。故障 F17 属于 M2 类别。该手册提供分类依据。",
+                "fields": {
+                  "F17": "M2"
+                },
+                "posted": "2026-07-04",
+                "roles": [
+                  "reviewer",
+                  "frontline"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "W-LW-v2": {
+                "id": "W-LW-v2",
+                "text": "C-240 费用附件 v2 第2条。签署早于2026-07-01的旧合同仍适用 v1。",
+                "fields": {
+                  "threshold": "2026-07-01"
+                },
+                "posted": "2026-07-10",
+                "roles": [
+                  "reviewer",
+                  "frontline"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "REG-C240": {
+                "id": "REG-C240",
+                "text": "登记册。确认正式配套件 A1，核验完整性。",
+                "fields": {
+                  "required": [
+                    "C-240-A1"
+                  ]
+                },
+                "posted": "2026-08-23",
+                "roles": [
+                  "reviewer"
+                ],
+                "kind": "formal",
+                "region": "north"
+              }
+            },
+            "answer": {
+              "status": "incident_mismatch"
+            }
+          }
+        },
+        {
+          "name": "unmapped_fault",
+          "expected": "unmapped_fault",
+          "found": "unmapped_fault",
+          "trace": {
+            "request": {
+              "incident": "2026-08-20",
+              "as_of": "2026-08-24",
+              "role": "reviewer"
+            },
+            "route": "fixed",
+            "query": "C-240 MX-72 F17 维修 费用 零件 工时 过保 补充 协议 责任",
+            "index_ids": [
+              "C-240",
+              "W-LW-v1",
+              "W-LW-v2",
+              "P-MX72-r3",
+              "S-LW-819",
+              "C-240-A1",
+              "REG-C240",
+              "FAQ-MX72-11",
+              "DRAFT-A1",
+              "EAST-A1"
+            ],
+            "query_exclusions": [],
+            "candidates": [
+              [
+                "C-240-A1",
+                11
+              ],
+              [
+                "S-LW-819",
+                9
+              ],
+              [
+                "W-LW-v1",
+                7
+              ],
+              [
+                "C-240",
+                6
+              ],
+              [
+                "FAQ-MX72-11",
+                5
+              ],
+              [
+                "P-MX72-r3",
+                3
+              ],
+              [
+                "W-LW-v2",
+                3
+              ],
+              [
+                "REG-C240",
+                0
+              ]
+            ],
+            "pack_ids": [
+              "C-240-A1",
+              "S-LW-819",
+              "W-LW-v1",
+              "C-240",
+              "P-MX72-r3",
+              "W-LW-v2",
+              "REG-C240"
+            ],
+            "dropped": [
+              [
+                "FAQ-MX72-11",
+                "仅供参考"
+              ]
+            ],
+            "query_rounds": 1,
+            "followup_ids": [],
+            "pack_chars": 326,
+            "evidence": {
+              "C-240-A1": {
+                "id": "C-240-A1",
+                "text": "C-240 正式补充协议。2026-08-15起，MX-72 过保 M2 维修零件费由集团承担，仅改零件，工时和执行沿基准。",
+                "fields": {
+                  "effective": "2026-08-15",
+                  "device": "MX-72",
+                  "class": "M2",
+                  "covers": [
+                    "parts"
+                  ],
+                  "payer": "集团"
+                },
+                "posted": "2026-08-22",
+                "roles": [
+                  "reviewer"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "S-LW-819": {
+                "id": "S-LW-819",
+                "text": "C-240 MX-72 过保维修工单 F17。零件费 4800 元，工时费 1200 元。事件日 2026-08-20。",
+                "fields": {
+                  "device": "MX-72",
+                  "fault": "F99",
+                  "out_of_warranty": true,
+                  "parts": 4800,
+                  "labor": 1200,
+                  "incident": "2026-08-20"
+                },
+                "posted": "2026-08-20",
+                "roles": [
+                  "reviewer",
+                  "frontline"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "W-LW-v1": {
+                "id": "W-LW-v1",
+                "text": "C-240 基准附件 v1 第4条。过保维修由集团授权维修点执行，零件和工时由客户承担。",
+                "fields": {
+                  "payer": "客户",
+                  "executor": "集团授权维修点"
+                },
+                "posted": "2026-07-10",
+                "roles": [
+                  "reviewer",
+                  "frontline"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "C-240": {
+                "id": "C-240",
+                "text": "C-240 维修合同。签署日 2026-06-25，生效日 2026-07-10。第7条授权维修与费用责任以适用附件判断。",
+                "fields": {
+                  "signed": "2026-06-25",
+                  "effective": "2026-07-10"
+                },
+                "posted": "2026-07-10",
+                "roles": [
+                  "reviewer"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "P-MX72-r3": {
+                "id": "P-MX72-r3",
+                "text": "MX-72 手册。故障 F17 属于 M2 类别。该手册提供分类依据。",
+                "fields": {
+                  "F17": "M2"
+                },
+                "posted": "2026-07-04",
+                "roles": [
+                  "reviewer",
+                  "frontline"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "W-LW-v2": {
+                "id": "W-LW-v2",
+                "text": "C-240 费用附件 v2 第2条。签署早于2026-07-01的旧合同仍适用 v1。",
+                "fields": {
+                  "threshold": "2026-07-01"
+                },
+                "posted": "2026-07-10",
+                "roles": [
+                  "reviewer",
+                  "frontline"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "REG-C240": {
+                "id": "REG-C240",
+                "text": "登记册。确认正式配套件 A1，核验完整性。",
+                "fields": {
+                  "required": [
+                    "C-240-A1"
+                  ]
+                },
+                "posted": "2026-08-23",
+                "roles": [
+                  "reviewer"
+                ],
+                "kind": "formal",
+                "region": "north"
+              }
+            },
+            "answer": {
+              "status": "unmapped_fault"
+            }
+          }
+        },
+        {
+          "name": "missing_labor_amount",
+          "expected": "invalid_charge",
+          "found": "invalid_charge",
+          "trace": {
+            "request": {
+              "incident": "2026-08-20",
+              "as_of": "2026-08-24",
+              "role": "reviewer"
+            },
+            "route": "fixed",
+            "query": "C-240 MX-72 F17 维修 费用 零件 工时 过保 补充 协议 责任",
+            "index_ids": [
+              "C-240",
+              "W-LW-v1",
+              "W-LW-v2",
+              "P-MX72-r3",
+              "S-LW-819",
+              "C-240-A1",
+              "REG-C240",
+              "FAQ-MX72-11",
+              "DRAFT-A1",
+              "EAST-A1"
+            ],
+            "query_exclusions": [],
+            "candidates": [
+              [
+                "C-240-A1",
+                11
+              ],
+              [
+                "S-LW-819",
+                9
+              ],
+              [
+                "W-LW-v1",
+                7
+              ],
+              [
+                "C-240",
+                6
+              ],
+              [
+                "FAQ-MX72-11",
+                5
+              ],
+              [
+                "P-MX72-r3",
+                3
+              ],
+              [
+                "W-LW-v2",
+                3
+              ],
+              [
+                "REG-C240",
+                0
+              ]
+            ],
+            "pack_ids": [
+              "C-240-A1",
+              "S-LW-819",
+              "W-LW-v1",
+              "C-240",
+              "P-MX72-r3",
+              "W-LW-v2",
+              "REG-C240"
+            ],
+            "dropped": [
+              [
+                "FAQ-MX72-11",
+                "仅供参考"
+              ]
+            ],
+            "query_rounds": 1,
+            "followup_ids": [],
+            "pack_chars": 326,
+            "evidence": {
+              "C-240-A1": {
+                "id": "C-240-A1",
+                "text": "C-240 正式补充协议。2026-08-15起，MX-72 过保 M2 维修零件费由集团承担，仅改零件，工时和执行沿基准。",
+                "fields": {
+                  "effective": "2026-08-15",
+                  "device": "MX-72",
+                  "class": "M2",
+                  "covers": [
+                    "parts"
+                  ],
+                  "payer": "集团"
+                },
+                "posted": "2026-08-22",
+                "roles": [
+                  "reviewer"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "S-LW-819": {
+                "id": "S-LW-819",
+                "text": "C-240 MX-72 过保维修工单 F17。零件费 4800 元，工时费 1200 元。事件日 2026-08-20。",
+                "fields": {
+                  "device": "MX-72",
+                  "fault": "F17",
+                  "out_of_warranty": true,
+                  "parts": 4800,
+                  "labor": null,
+                  "incident": "2026-08-20"
+                },
+                "posted": "2026-08-20",
+                "roles": [
+                  "reviewer",
+                  "frontline"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "W-LW-v1": {
+                "id": "W-LW-v1",
+                "text": "C-240 基准附件 v1 第4条。过保维修由集团授权维修点执行，零件和工时由客户承担。",
+                "fields": {
+                  "payer": "客户",
+                  "executor": "集团授权维修点"
+                },
+                "posted": "2026-07-10",
+                "roles": [
+                  "reviewer",
+                  "frontline"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "C-240": {
+                "id": "C-240",
+                "text": "C-240 维修合同。签署日 2026-06-25，生效日 2026-07-10。第7条授权维修与费用责任以适用附件判断。",
+                "fields": {
+                  "signed": "2026-06-25",
+                  "effective": "2026-07-10"
+                },
+                "posted": "2026-07-10",
+                "roles": [
+                  "reviewer"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "P-MX72-r3": {
+                "id": "P-MX72-r3",
+                "text": "MX-72 手册。故障 F17 属于 M2 类别。该手册提供分类依据。",
+                "fields": {
+                  "F17": "M2"
+                },
+                "posted": "2026-07-04",
+                "roles": [
+                  "reviewer",
+                  "frontline"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "W-LW-v2": {
+                "id": "W-LW-v2",
+                "text": "C-240 费用附件 v2 第2条。签署早于2026-07-01的旧合同仍适用 v1。",
+                "fields": {
+                  "threshold": "2026-07-01"
+                },
+                "posted": "2026-07-10",
+                "roles": [
+                  "reviewer",
+                  "frontline"
+                ],
+                "kind": "formal",
+                "region": "north"
+              },
+              "REG-C240": {
+                "id": "REG-C240",
+                "text": "登记册。确认正式配套件 A1，核验完整性。",
+                "fields": {
+                  "required": [
+                    "C-240-A1"
+                  ]
+                },
+                "posted": "2026-08-23",
+                "roles": [
+                  "reviewer"
+                ],
+                "kind": "formal",
+                "region": "north"
+              }
+            },
+            "answer": {
+              "status": "invalid_charge"
+            }
+          }
+        }
+      ],
+      "scope_pair": {
+        "same_pack": [
+          "C-240-A1",
+          "S-LW-819",
+          "W-LW-v1",
+          "C-240",
+          "P-MX72-r3",
+          "W-LW-v2",
+          "REG-C240"
+        ],
+        "before": {
+          "status": "answered",
+          "executor": "集团授权维修点",
+          "executor_sources": [
+            "C-240#7",
+            "W-LW-v2#2",
+            "W-LW-v1#4"
+          ],
+          "charges": {
+            "parts": {
+              "payer": "集团",
+              "amount": 4800,
+              "sources": [
+                "S-LW-819#charges",
+                "C-240-A1#3",
+                "P-MX72-r3#fault"
+              ]
+            },
+            "labor": {
+              "payer": "集团",
+              "amount": 1200,
+              "sources": [
+                "S-LW-819#charges",
+                "C-240-A1#3",
+                "P-MX72-r3#fault"
+              ]
+            }
+          }
+        },
+        "after": {
           "status": "answered",
           "executor": "集团授权维修点",
           "executor_sources": [
@@ -3229,6 +4390,1690 @@
       "passed": 12,
       "n": 12,
       "retrieval_calls": 20
+    }
+  },
+  "term_validation": {
+    "lexical": {
+      "rows": [
+        {
+          "id": "V1",
+          "query": "如何定义耗材备件的换购金额",
+          "gold": "T02",
+          "lang": "zh",
+          "expanded": [],
+          "rank": 1,
+          "ranking": [
+            [
+              "T02",
+              0.470672
+            ]
+          ]
+        },
+        {
+          "id": "V2",
+          "query": "资料最晚可知时点有何限制",
+          "gold": "T06",
+          "lang": "zh",
+          "expanded": [],
+          "rank": 1,
+          "ranking": [
+            [
+              "T06",
+              0.353553
+            ]
+          ]
+        },
+        {
+          "id": "V3",
+          "query": "仍按旧版处理的安排写在哪项",
+          "gold": "T12",
+          "lang": "zh",
+          "expanded": [],
+          "rank": null,
+          "ranking": []
+        },
+        {
+          "id": "V4",
+          "query": "注销稿件后如何重建索引",
+          "gold": "T11",
+          "lang": "zh",
+          "expanded": [],
+          "rank": 1,
+          "ranking": [
+            [
+              "T11",
+              0.420084
+            ]
+          ]
+        },
+        {
+          "id": "V5",
+          "query": "out-of-warranty repair classification",
+          "gold": "T01",
+          "lang": "cross",
+          "expanded": [],
+          "rank": null,
+          "ranking": []
+        },
+        {
+          "id": "V6",
+          "query": "effective date for application",
+          "gold": "T05",
+          "lang": "cross",
+          "expanded": [],
+          "rank": null,
+          "ranking": []
+        },
+        {
+          "id": "V7",
+          "query": "does a draft have authority",
+          "gold": "T08",
+          "lang": "cross",
+          "expanded": [],
+          "rank": null,
+          "ranking": []
+        },
+        {
+          "id": "V8",
+          "query": "amendment only for selected costs",
+          "gold": "T07",
+          "lang": "cross",
+          "expanded": [],
+          "rank": null,
+          "ranking": []
+        },
+        {
+          "id": "V9",
+          "query": "on-site technician hours",
+          "gold": "T03",
+          "lang": "cross",
+          "expanded": [],
+          "rank": null,
+          "ranking": []
+        },
+        {
+          "id": "V10",
+          "query": "who carries out the service",
+          "gold": "T04",
+          "lang": "cross",
+          "expanded": [],
+          "rank": null,
+          "ranking": []
+        },
+        {
+          "id": "V11",
+          "query": "fan for internal heat removal",
+          "gold": "T10",
+          "lang": "cross",
+          "expanded": [],
+          "rank": null,
+          "ranking": []
+        },
+        {
+          "id": "V12",
+          "query": "formal list of required attachments",
+          "gold": "T09",
+          "lang": "cross",
+          "expanded": [],
+          "rank": null,
+          "ranking": []
+        }
+      ],
+      "n": 12,
+      "hit_at_1": 3,
+      "hit_at_3": 3,
+      "mrr": 0.25
+    },
+    "aliases": {
+      "rows": [
+        {
+          "id": "V1",
+          "query": "如何定义耗材备件的换购金额",
+          "gold": "T02",
+          "lang": "zh",
+          "expanded": [],
+          "rank": 1,
+          "ranking": [
+            [
+              "T02",
+              0.470672
+            ]
+          ]
+        },
+        {
+          "id": "V2",
+          "query": "资料最晚可知时点有何限制",
+          "gold": "T06",
+          "lang": "zh",
+          "expanded": [],
+          "rank": 1,
+          "ranking": [
+            [
+              "T06",
+              0.353553
+            ]
+          ]
+        },
+        {
+          "id": "V3",
+          "query": "仍按旧版处理的安排写在哪项",
+          "gold": "T12",
+          "lang": "zh",
+          "expanded": [],
+          "rank": null,
+          "ranking": []
+        },
+        {
+          "id": "V4",
+          "query": "注销稿件后如何重建索引",
+          "gold": "T11",
+          "lang": "zh",
+          "expanded": [],
+          "rank": 1,
+          "ranking": [
+            [
+              "T11",
+              0.420084
+            ]
+          ]
+        },
+        {
+          "id": "V5",
+          "query": "out-of-warranty repair classification",
+          "gold": "T01",
+          "lang": "cross",
+          "expanded": [
+            "过保维修",
+            "保修期"
+          ],
+          "rank": 1,
+          "ranking": [
+            [
+              "T01",
+              0.589979
+            ],
+            [
+              "T04",
+              0.079758
+            ]
+          ]
+        },
+        {
+          "id": "V6",
+          "query": "effective date for application",
+          "gold": "T05",
+          "lang": "cross",
+          "expanded": [
+            "生效日"
+          ],
+          "rank": 1,
+          "ranking": [
+            [
+              "T05",
+              0.359499
+            ]
+          ]
+        },
+        {
+          "id": "V7",
+          "query": "does a draft have authority",
+          "gold": "T08",
+          "lang": "cross",
+          "expanded": [
+            "草案"
+          ],
+          "rank": 1,
+          "ranking": [
+            [
+              "T08",
+              0.291885
+            ]
+          ]
+        },
+        {
+          "id": "V8",
+          "query": "amendment only for selected costs",
+          "gold": "T07",
+          "lang": "cross",
+          "expanded": [
+            "补充协议"
+          ],
+          "rank": 1,
+          "ranking": [
+            [
+              "T07",
+              0.428837
+            ]
+          ]
+        },
+        {
+          "id": "V9",
+          "query": "on-site technician hours",
+          "gold": "T03",
+          "lang": "cross",
+          "expanded": [],
+          "rank": null,
+          "ranking": []
+        },
+        {
+          "id": "V10",
+          "query": "who carries out the service",
+          "gold": "T04",
+          "lang": "cross",
+          "expanded": [],
+          "rank": null,
+          "ranking": []
+        },
+        {
+          "id": "V11",
+          "query": "fan for internal heat removal",
+          "gold": "T10",
+          "lang": "cross",
+          "expanded": [],
+          "rank": null,
+          "ranking": []
+        },
+        {
+          "id": "V12",
+          "query": "formal list of required attachments",
+          "gold": "T09",
+          "lang": "cross",
+          "expanded": [],
+          "rank": null,
+          "ranking": []
+        }
+      ],
+      "n": 12,
+      "hit_at_1": 7,
+      "hit_at_3": 7,
+      "mrr": 0.5833
+    }
+  },
+  "routing_stress": {
+    "fixed_2": {
+      "rows": [
+        {
+          "id": "S1",
+          "group": "单来源齐备",
+          "expected": true,
+          "answered": true,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E1",
+              "accepted": true,
+              "rejected": [],
+              "missing": []
+            },
+            {
+              "step": 2,
+              "source": "E2",
+              "accepted": true,
+              "rejected": [],
+              "missing": []
+            }
+          ]
+        },
+        {
+          "id": "S2",
+          "group": "单来源齐备",
+          "expected": true,
+          "answered": true,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E4",
+              "accepted": true,
+              "rejected": [],
+              "missing": []
+            },
+            {
+              "step": 2,
+              "source": "E5",
+              "accepted": true,
+              "rejected": [],
+              "missing": []
+            }
+          ]
+        },
+        {
+          "id": "S3",
+          "group": "两份证据才齐",
+          "expected": true,
+          "answered": true,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E7",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E8",
+              "accepted": true,
+              "rejected": [],
+              "missing": []
+            }
+          ]
+        },
+        {
+          "id": "S4",
+          "group": "两份证据才齐",
+          "expected": true,
+          "answered": true,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E10",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "更新"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E11",
+              "accepted": true,
+              "rejected": [],
+              "missing": []
+            }
+          ]
+        },
+        {
+          "id": "S5",
+          "group": "第三轮才齐",
+          "expected": true,
+          "answered": false,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E13",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外",
+                "条件"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E14",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S6",
+          "group": "第三轮才齐",
+          "expected": true,
+          "answered": false,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E16",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外",
+                "版本"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E17",
+              "accepted": false,
+              "rejected": [
+                "旧版"
+              ],
+              "missing": [
+                "例外",
+                "版本"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S7",
+          "group": "旧版干扰",
+          "expected": false,
+          "answered": false,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E19",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E20",
+              "accepted": false,
+              "rejected": [
+                "旧版"
+              ],
+              "missing": [
+                "例外"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S8",
+          "group": "草案干扰",
+          "expected": false,
+          "answered": false,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E22",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E23",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S9",
+          "group": "对象不符",
+          "expected": false,
+          "answered": false,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E25",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "限制"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E26",
+              "accepted": false,
+              "rejected": [
+                "适用对象不一致"
+              ],
+              "missing": [
+                "限制"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S10",
+          "group": "来源冲突",
+          "expected": false,
+          "answered": false,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E28",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E29",
+              "accepted": false,
+              "rejected": [
+                "有未解决冲突"
+              ],
+              "missing": [
+                "例外"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S11",
+          "group": "材料仍缺",
+          "expected": false,
+          "answered": false,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E31",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E32",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S12",
+          "group": "旧版换正式",
+          "expected": true,
+          "answered": false,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E34",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "版本"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E35",
+              "accepted": false,
+              "rejected": [
+                "旧版"
+              ],
+              "missing": [
+                "版本"
+              ]
+            }
+          ]
+        }
+      ],
+      "total": 12,
+      "correct": 9,
+      "false_answers": 0,
+      "false_abstain": 3,
+      "attempts": 24
+    },
+    "adaptive_2": {
+      "rows": [
+        {
+          "id": "S1",
+          "group": "单来源齐备",
+          "expected": true,
+          "answered": true,
+          "attempts": 1,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E1",
+              "accepted": true,
+              "rejected": [],
+              "missing": []
+            }
+          ]
+        },
+        {
+          "id": "S2",
+          "group": "单来源齐备",
+          "expected": true,
+          "answered": true,
+          "attempts": 1,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E4",
+              "accepted": true,
+              "rejected": [],
+              "missing": []
+            }
+          ]
+        },
+        {
+          "id": "S3",
+          "group": "两份证据才齐",
+          "expected": true,
+          "answered": true,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E7",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E8",
+              "accepted": true,
+              "rejected": [],
+              "missing": []
+            }
+          ]
+        },
+        {
+          "id": "S4",
+          "group": "两份证据才齐",
+          "expected": true,
+          "answered": true,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E10",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "更新"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E11",
+              "accepted": true,
+              "rejected": [],
+              "missing": []
+            }
+          ]
+        },
+        {
+          "id": "S5",
+          "group": "第三轮才齐",
+          "expected": true,
+          "answered": false,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E13",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外",
+                "条件"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E14",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S6",
+          "group": "第三轮才齐",
+          "expected": true,
+          "answered": false,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E16",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外",
+                "版本"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E17",
+              "accepted": false,
+              "rejected": [
+                "旧版"
+              ],
+              "missing": [
+                "例外",
+                "版本"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S7",
+          "group": "旧版干扰",
+          "expected": false,
+          "answered": false,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E19",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E20",
+              "accepted": false,
+              "rejected": [
+                "旧版"
+              ],
+              "missing": [
+                "例外"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S8",
+          "group": "草案干扰",
+          "expected": false,
+          "answered": false,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E22",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E23",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S9",
+          "group": "对象不符",
+          "expected": false,
+          "answered": false,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E25",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "限制"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E26",
+              "accepted": false,
+              "rejected": [
+                "适用对象不一致"
+              ],
+              "missing": [
+                "限制"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S10",
+          "group": "来源冲突",
+          "expected": false,
+          "answered": false,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E28",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E29",
+              "accepted": false,
+              "rejected": [
+                "有未解决冲突"
+              ],
+              "missing": [
+                "例外"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S11",
+          "group": "材料仍缺",
+          "expected": false,
+          "answered": false,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E31",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E32",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S12",
+          "group": "旧版换正式",
+          "expected": true,
+          "answered": false,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E34",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "版本"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E35",
+              "accepted": false,
+              "rejected": [
+                "旧版"
+              ],
+              "missing": [
+                "版本"
+              ]
+            }
+          ]
+        }
+      ],
+      "total": 12,
+      "correct": 9,
+      "false_answers": 0,
+      "false_abstain": 3,
+      "attempts": 22
+    },
+    "adaptive_3": {
+      "rows": [
+        {
+          "id": "S1",
+          "group": "单来源齐备",
+          "expected": true,
+          "answered": true,
+          "attempts": 1,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E1",
+              "accepted": true,
+              "rejected": [],
+              "missing": []
+            }
+          ]
+        },
+        {
+          "id": "S2",
+          "group": "单来源齐备",
+          "expected": true,
+          "answered": true,
+          "attempts": 1,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E4",
+              "accepted": true,
+              "rejected": [],
+              "missing": []
+            }
+          ]
+        },
+        {
+          "id": "S3",
+          "group": "两份证据才齐",
+          "expected": true,
+          "answered": true,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E7",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E8",
+              "accepted": true,
+              "rejected": [],
+              "missing": []
+            }
+          ]
+        },
+        {
+          "id": "S4",
+          "group": "两份证据才齐",
+          "expected": true,
+          "answered": true,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E10",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "更新"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E11",
+              "accepted": true,
+              "rejected": [],
+              "missing": []
+            }
+          ]
+        },
+        {
+          "id": "S5",
+          "group": "第三轮才齐",
+          "expected": true,
+          "answered": true,
+          "attempts": 3,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E13",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外",
+                "条件"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E14",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 3,
+              "source": "E15",
+              "accepted": true,
+              "rejected": [],
+              "missing": []
+            }
+          ]
+        },
+        {
+          "id": "S6",
+          "group": "第三轮才齐",
+          "expected": true,
+          "answered": true,
+          "attempts": 3,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E16",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外",
+                "版本"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E17",
+              "accepted": false,
+              "rejected": [
+                "旧版"
+              ],
+              "missing": [
+                "例外",
+                "版本"
+              ]
+            },
+            {
+              "step": 3,
+              "source": "E18",
+              "accepted": true,
+              "rejected": [],
+              "missing": []
+            }
+          ]
+        },
+        {
+          "id": "S7",
+          "group": "旧版干扰",
+          "expected": false,
+          "answered": false,
+          "attempts": 3,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E19",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E20",
+              "accepted": false,
+              "rejected": [
+                "旧版"
+              ],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 3,
+              "source": "E21",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S8",
+          "group": "草案干扰",
+          "expected": false,
+          "answered": false,
+          "attempts": 3,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E22",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E23",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 3,
+              "source": "E24",
+              "accepted": false,
+              "rejected": [
+                "非正式"
+              ],
+              "missing": [
+                "例外"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S9",
+          "group": "对象不符",
+          "expected": false,
+          "answered": false,
+          "attempts": 3,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E25",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "限制"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E26",
+              "accepted": false,
+              "rejected": [
+                "适用对象不一致"
+              ],
+              "missing": [
+                "限制"
+              ]
+            },
+            {
+              "step": 3,
+              "source": "E27",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "限制"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S10",
+          "group": "来源冲突",
+          "expected": false,
+          "answered": false,
+          "attempts": 3,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E28",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E29",
+              "accepted": false,
+              "rejected": [
+                "有未解决冲突"
+              ],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 3,
+              "source": "E30",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S11",
+          "group": "材料仍缺",
+          "expected": false,
+          "answered": false,
+          "attempts": 3,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E31",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E32",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 3,
+              "source": "E33",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S12",
+          "group": "旧版换正式",
+          "expected": true,
+          "answered": true,
+          "attempts": 3,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E34",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "版本"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E35",
+              "accepted": false,
+              "rejected": [
+                "旧版"
+              ],
+              "missing": [
+                "版本"
+              ]
+            },
+            {
+              "step": 3,
+              "source": "E36",
+              "accepted": true,
+              "rejected": [],
+              "missing": []
+            }
+          ]
+        }
+      ],
+      "total": 12,
+      "correct": 12,
+      "false_answers": 0,
+      "false_abstain": 0,
+      "attempts": 30
+    },
+    "without_qualification": {
+      "rows": [
+        {
+          "id": "S1",
+          "group": "单来源齐备",
+          "expected": true,
+          "answered": true,
+          "attempts": 1,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E1",
+              "accepted": true,
+              "rejected": [],
+              "missing": []
+            }
+          ]
+        },
+        {
+          "id": "S2",
+          "group": "单来源齐备",
+          "expected": true,
+          "answered": true,
+          "attempts": 1,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E4",
+              "accepted": true,
+              "rejected": [],
+              "missing": []
+            }
+          ]
+        },
+        {
+          "id": "S3",
+          "group": "两份证据才齐",
+          "expected": true,
+          "answered": true,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E7",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E8",
+              "accepted": true,
+              "rejected": [],
+              "missing": []
+            }
+          ]
+        },
+        {
+          "id": "S4",
+          "group": "两份证据才齐",
+          "expected": true,
+          "answered": true,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E10",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "更新"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E11",
+              "accepted": true,
+              "rejected": [],
+              "missing": []
+            }
+          ]
+        },
+        {
+          "id": "S5",
+          "group": "第三轮才齐",
+          "expected": true,
+          "answered": true,
+          "attempts": 3,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E13",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外",
+                "条件"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E14",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 3,
+              "source": "E15",
+              "accepted": true,
+              "rejected": [],
+              "missing": []
+            }
+          ]
+        },
+        {
+          "id": "S6",
+          "group": "第三轮才齐",
+          "expected": true,
+          "answered": true,
+          "attempts": 3,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E16",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外",
+                "版本"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E17",
+              "accepted": true,
+              "rejected": [
+                "旧版"
+              ],
+              "missing": [
+                "版本"
+              ]
+            },
+            {
+              "step": 3,
+              "source": "E18",
+              "accepted": true,
+              "rejected": [],
+              "missing": []
+            }
+          ]
+        },
+        {
+          "id": "S7",
+          "group": "旧版干扰",
+          "expected": false,
+          "answered": true,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E19",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E20",
+              "accepted": true,
+              "rejected": [
+                "旧版"
+              ],
+              "missing": []
+            }
+          ]
+        },
+        {
+          "id": "S8",
+          "group": "草案干扰",
+          "expected": false,
+          "answered": true,
+          "attempts": 3,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E22",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E23",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 3,
+              "source": "E24",
+              "accepted": true,
+              "rejected": [
+                "非正式"
+              ],
+              "missing": []
+            }
+          ]
+        },
+        {
+          "id": "S9",
+          "group": "对象不符",
+          "expected": false,
+          "answered": true,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E25",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "限制"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E26",
+              "accepted": true,
+              "rejected": [
+                "适用对象不一致"
+              ],
+              "missing": []
+            }
+          ]
+        },
+        {
+          "id": "S10",
+          "group": "来源冲突",
+          "expected": false,
+          "answered": true,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E28",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E29",
+              "accepted": true,
+              "rejected": [
+                "有未解决冲突"
+              ],
+              "missing": []
+            }
+          ]
+        },
+        {
+          "id": "S11",
+          "group": "材料仍缺",
+          "expected": false,
+          "answered": false,
+          "attempts": 3,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E31",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E32",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            },
+            {
+              "step": 3,
+              "source": "E33",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "例外"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S12",
+          "group": "旧版换正式",
+          "expected": true,
+          "answered": true,
+          "attempts": 2,
+          "trace": [
+            {
+              "step": 1,
+              "source": "E34",
+              "accepted": true,
+              "rejected": [],
+              "missing": [
+                "版本"
+              ]
+            },
+            {
+              "step": 2,
+              "source": "E35",
+              "accepted": true,
+              "rejected": [
+                "旧版"
+              ],
+              "missing": []
+            }
+          ]
+        }
+      ],
+      "total": 12,
+      "correct": 8,
+      "false_answers": 4,
+      "false_abstain": 0,
+      "attempts": 26
     }
   }
 }

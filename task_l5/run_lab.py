@@ -9,6 +9,7 @@ import platform
 import re
 
 HERE = Path(__file__).resolve().parent
+BASE_EVIDENCE = frozenset({'C-240', 'W-LW-v2', 'W-LW-v1', 'P-MX72-r3', 'S-LW-819'})
 
 
 @dataclass(frozen=True)
@@ -52,8 +53,7 @@ def evaluate(ids, doc_by_id, req, corrupt_scope=False):
     sources = set(ids)
     if req.role != 'reviewer':
         return {'status': 'refer_to_reviewer'}
-    base = {'C-240', 'W-LW-v2', 'W-LW-v1', 'P-MX72-r3', 'S-LW-819'}
-    required = sorted(base - sources)
+    required = sorted(BASE_EVIDENCE - sources)
     if required:
         return {'status': 'missing_required_evidence', 'missing': required}
     if 'REG-C240' not in sources:
@@ -70,9 +70,14 @@ def evaluate(ids, doc_by_id, req, corrupt_scope=False):
     manual = doc_by_id['P-MX72-r3']['fields']
     clause = doc_by_id['C-240-A1']['fields']
     baseline = doc_by_id['W-LW-v1']['fields']
+    if work['incident'] != req.incident:
+        return {'status': 'incident_mismatch'}
+    if work['fault'] not in manual:
+        return {'status': 'unmapped_fault'}
+    if any(type(work.get(item)) is not int or work[item] < 0 for item in ('parts', 'labor')):
+        return {'status': 'invalid_charge'}
     condition = (
-        work['incident'] == req.incident
-        and work['incident'] >= clause['effective']
+        work['incident'] >= clause['effective']
         and work['device'] == clause['device']
         and manual[work['fault']] == clause['class']
         and work['out_of_warranty']
@@ -93,7 +98,7 @@ def evaluate(ids, doc_by_id, req, corrupt_scope=False):
     }
 
 
-def pipeline(docs, req, omit_search=(), omit_pack=(), corrupt_scope=False, route='fixed'):
+def pipeline(docs, req, omit_search=(), omit_pack=(), corrupt_scope=False, route='fixed', limit=8):
     if req.incident != Request().incident:
         docs = [
             row | {'text': row['text'].replace(row['fields']['incident'],req.incident),
@@ -108,18 +113,26 @@ def pipeline(docs, req, omit_search=(), omit_pack=(), corrupt_scope=False, route
          if eligible(row, req) and row['id'] not in omit_search),
         key=lambda it: (-it[1], it[0]),
     )
+    rounds = 0
+    next_ids = []
     if route == 'closed':
         retrieved = []
     elif route in {'full', 'ideal'}:
         retrieved = candidates if route == 'full' else [x for x in candidates if ids[x[0]]['kind'] == 'formal']
     else:
-        retrieved = candidates[:5] if route in {'top5', 'expand'} else candidates[:8]
+        retrieved = candidates[:5 if route in {'top5', 'expand'} else limit]
+        rounds = 1
         if route == 'expand':
-            context_ids = {k for k,_ in retrieved}
-            # An authorized lookup uses contract identifier and source type.
-            for key in ['C-240','W-LW-v1','W-LW-v2','P-MX72-r3','S-LW-819','REG-C240','C-240-A1']:
-                if key not in context_ids:
-                    retrieved.extend(item for item in candidates if item[0] == key)
+            context_ids = {k for k, _ in retrieved if ids[k]['kind'] == 'formal' and k not in omit_pack}
+            available = {k for k, _ in candidates}
+            required = BASE_EVIDENCE | {'REG-C240'}
+            # Look up catalog metadata only after the register is visible to this request.
+            if 'REG-C240' in available:
+                required |= set(ids['REG-C240']['fields']['required'])
+            next_ids = sorted(required - context_ids)
+            if next_ids:
+                retrieved.extend(item for item in candidates if item[0] in next_ids)
+                rounds += 1
     packed = [key for key,_ in retrieved if ids[key]['kind'] == 'formal' and key not in omit_pack]
     dropped = [
         [key, '组包故障注入' if key in omit_pack else '仅供参考']
@@ -129,7 +142,7 @@ def pipeline(docs, req, omit_search=(), omit_pack=(), corrupt_scope=False, route
         'request': req.__dict__, 'route': route, 'query': raw_query,
         'index_ids': list(ids), 'query_exclusions': list(omit_search),
         'candidates': retrieved, 'pack_ids': packed, 'dropped': dropped,
-        'query_rounds': 0 if route in {'closed','full','ideal'} else (2 if route == 'expand' else 1),
+        'query_rounds': rounds, 'followup_ids': next_ids,
         'pack_chars': sum(len(ids[key]['text']) for key in packed),
         'evidence': {key:ids[key] for key in packed},
         'answer': evaluate(packed, ids, req, corrupt_scope),
@@ -166,10 +179,48 @@ def c240(data):
     assert 'C-240-A1' not in [x for x,_ in scenarios['search_fault']['candidates']]
     assert scenarios['search_fault']['answer'] == scenarios['assembly_fault']['answer']
     routes = {r:pipeline(docs,req,route=r) for r in ['closed','full','top5','expand','ideal']}
-    return {'scenarios':scenarios,'routes':routes}
+    required = BASE_EVIDENCE | {'REG-C240'} | set(next(x for x in docs if x['id']=='REG-C240')['fields']['required'])
+    sweep = []
+    for limit in range(1, 9):
+        trace = pipeline(docs, req, limit=limit)
+        gaps = sorted(required.difference(trace['pack_ids']))
+        sweep.append({'limit':limit,'coverage':len(required)-len(gaps),'required':len(required),
+                      'gaps':gaps,'pack_chars':trace['pack_chars'],'outcome':trace['answer']['status']})
+    first_answer = next(x['limit'] for x in sweep if x['outcome']=='answered')
+    assert first_answer == 8
+    checks = replay_changes(docs)
+    return {'scenarios':scenarios,'routes':routes,'budget_sweep':sweep,'regression':checks}
 
 
-def embedding_baseline(data):
+def replay_changes(docs):
+    req = Request()
+    normal = pipeline(docs, req)
+    catalog = {row['id']:row for row in docs}
+    rows = []
+    for name, as_of, mutation, outcome in [
+        ('a1_posted_register_pending','2026-08-22',{},'registry_unconfirmed'),
+        ('completion_after_register','2026-08-23',{},'answered'),
+        ('wrong_incident','2026-08-24',{'incident':'2026-08-19'},'incident_mismatch'),
+        ('unmapped_fault','2026-08-24',{'fault':'F99'},'unmapped_fault'),
+        ('missing_labor_amount','2026-08-24',{'labor':None},'invalid_charge'),
+    ]:
+        changed = [row | {'fields':row['fields'] | mutation} if row['id']=='S-LW-819' else row for row in docs]
+        trace = pipeline(changed, replace(req, as_of=as_of))
+        assert trace['answer']['status'] == outcome, (name, trace['answer'])
+        rows.append({'name':name,'expected':outcome,'found':trace['answer']['status'],'trace':trace})
+    repaired = evaluate(normal['pack_ids'], catalog, req)
+    fault = evaluate(normal['pack_ids'], catalog, req, corrupt_scope=True)
+    for charge in ('parts','labor'):
+        for source in repaired['charges'][charge]['sources']:
+            assert source.split('#')[0] in normal['pack_ids']
+    assert repaired['charges']['parts'] == fault['charges']['parts']
+    assert repaired['charges']['labor']['amount'] == fault['charges']['labor']['amount']
+    assert repaired['charges']['labor']['payer'] != fault['charges']['labor']['payer']
+    assert repaired['executor'] == fault['executor']
+    return {'cases':rows,'scope_pair':{'same_pack':normal['pack_ids'],'before':fault,'after':repaired}}
+
+
+def embedding_baseline(data, queries=None):
     docs = data['terminology']
     glossary = data['aliases']
     freq = Counter(w for val in docs.values() for w in set(tokens(val)))
@@ -184,7 +235,7 @@ def embedding_baseline(data):
     results={}
     for name in ('lexical','aliases'):
         rows=[]
-        for question in data['term_queries']:
+        for question in data['term_queries'] if queries is None else queries:
             query=question['query']
             added=[]
             if name=='aliases':
@@ -231,14 +282,49 @@ def high_risk(data):
     return output
 
 
+def routing_stress(data):
+    results = {}
+    for mode, budget in [('fixed_2',2), ('adaptive_2',2), ('adaptive_3',3), ('without_qualification',3)]:
+        rows = []
+        for case in data['routing_stress']:
+            needs = set(case['needs'])
+            covered = set()
+            trace = []
+            for index, evidence in enumerate(case['chain'][:budget], start=1):
+                rejected=[]
+                if evidence.get('version','v2')!='v2':rejected.append('旧版')
+                if not evidence.get('formal',True):rejected.append('非正式')
+                if evidence.get('group','target')!='target':rejected.append('适用对象不一致')
+                if evidence.get('conflict',False):rejected.append('有未解决冲突')
+                accepted = not rejected or mode=='without_qualification'
+                if accepted:
+                    covered.update(evidence['fields'])
+                trace.append({'step':index,'source':evidence['source'],'accepted':accepted,
+                              'rejected':rejected,'missing':sorted(needs-covered)})
+                if mode!='fixed_2' and needs<=covered:
+                    break
+            predicted=needs<=covered
+            rows.append({'id':case['id'],'group':case['group'],'expected':case['answerable'],
+                         'answered':predicted,'attempts':len(trace),'trace':trace})
+        results[mode]={'rows':rows,'total':len(rows),
+                       'correct':sum(row['expected']==row['answered'] for row in rows),
+                       'false_answers':sum(row['answered'] and not row['expected'] for row in rows),
+                       'false_abstain':sum(not row['answered'] and row['expected'] for row in rows),
+                       'attempts':sum(row['attempts'] for row in rows)}
+    return results
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,default=HERE/'results.json')
     args=parser.parse_args()
     cases=load()
+    extra=json.loads((HERE/'optimization_cases.json').read_text('utf-8'))
     result={'environment':{'python':platform.python_version(),'platform':platform.system(),
                            'dependencies':'Python standard library','model_calls':0},
-            'c240':c240(cases),'term_retrieval':embedding_baseline(cases),'routing':high_risk(cases)}
+            'c240':c240(cases),'term_retrieval':embedding_baseline(cases),'routing':high_risk(cases),
+            'term_validation':embedding_baseline(cases,extra['term_validation']),
+            'routing_stress':routing_stress(extra)}
     args.out.parent.mkdir(parents=True,exist_ok=True)
     args.out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(args.out)

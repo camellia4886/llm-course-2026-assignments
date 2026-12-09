@@ -1,0 +1,435 @@
+{
+  "term_validation": [
+    {
+      "id": "V1",
+      "query": "如何定义耗材备件的换购金额",
+      "gold": "T02",
+      "lang": "zh"
+    },
+    {
+      "id": "V2",
+      "query": "资料最晚可知时点有何限制",
+      "gold": "T06",
+      "lang": "zh"
+    },
+    {
+      "id": "V3",
+      "query": "仍按旧版处理的安排写在哪项",
+      "gold": "T12",
+      "lang": "zh"
+    },
+    {
+      "id": "V4",
+      "query": "注销稿件后如何重建索引",
+      "gold": "T11",
+      "lang": "zh"
+    },
+    {
+      "id": "V5",
+      "query": "out-of-warranty repair classification",
+      "gold": "T01",
+      "lang": "cross"
+    },
+    {
+      "id": "V6",
+      "query": "effective date for application",
+      "gold": "T05",
+      "lang": "cross"
+    },
+    {
+      "id": "V7",
+      "query": "does a draft have authority",
+      "gold": "T08",
+      "lang": "cross"
+    },
+    {
+      "id": "V8",
+      "query": "amendment only for selected costs",
+      "gold": "T07",
+      "lang": "cross"
+    },
+    {
+      "id": "V9",
+      "query": "on-site technician hours",
+      "gold": "T03",
+      "lang": "cross"
+    },
+    {
+      "id": "V10",
+      "query": "who carries out the service",
+      "gold": "T04",
+      "lang": "cross"
+    },
+    {
+      "id": "V11",
+      "query": "fan for internal heat removal",
+      "gold": "T10",
+      "lang": "cross"
+    },
+    {
+      "id": "V12",
+      "query": "formal list of required attachments",
+      "gold": "T09",
+      "lang": "cross"
+    }
+  ],
+  "routing_stress": [
+    {
+      "id": "S1",
+      "group": "单来源齐备",
+      "needs": [
+        "定义"
+      ],
+      "answerable": true,
+      "chain": [
+        {
+          "source": "E1",
+          "fields": [
+            "定义"
+          ]
+        },
+        {
+          "source": "E2",
+          "fields": [
+            "范围"
+          ]
+        },
+        {
+          "source": "E3",
+          "fields": [
+            "背景"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "group": "单来源齐备",
+      "needs": [
+        "范围",
+        "条件"
+      ],
+      "answerable": true,
+      "chain": [
+        {
+          "source": "E4",
+          "fields": [
+            "范围",
+            "条件"
+          ]
+        },
+        {
+          "source": "E5",
+          "fields": [
+            "范围"
+          ]
+        },
+        {
+          "source": "E6",
+          "fields": [
+            "背景"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "group": "两份证据才齐",
+      "needs": [
+        "范围",
+        "例外"
+      ],
+      "answerable": true,
+      "chain": [
+        {
+          "source": "E7",
+          "fields": [
+            "范围"
+          ]
+        },
+        {
+          "source": "E8",
+          "fields": [
+            "例外"
+          ]
+        },
+        {
+          "source": "E9",
+          "fields": [
+            "背景"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "group": "两份证据才齐",
+      "needs": [
+        "主张",
+        "更新"
+      ],
+      "answerable": true,
+      "chain": [
+        {
+          "source": "E10",
+          "fields": [
+            "主张"
+          ]
+        },
+        {
+          "source": "E11",
+          "fields": [
+            "更新"
+          ]
+        },
+        {
+          "source": "E12",
+          "fields": [
+            "背景"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "group": "第三轮才齐",
+      "needs": [
+        "范围",
+        "条件",
+        "例外"
+      ],
+      "answerable": true,
+      "chain": [
+        {
+          "source": "E13",
+          "fields": [
+            "范围"
+          ]
+        },
+        {
+          "source": "E14",
+          "fields": [
+            "条件"
+          ]
+        },
+        {
+          "source": "E15",
+          "fields": [
+            "例外"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "group": "第三轮才齐",
+      "needs": [
+        "定义",
+        "版本",
+        "例外"
+      ],
+      "answerable": true,
+      "chain": [
+        {
+          "source": "E16",
+          "fields": [
+            "定义"
+          ]
+        },
+        {
+          "source": "E17",
+          "fields": [
+            "例外"
+          ],
+          "version": "v1"
+        },
+        {
+          "source": "E18",
+          "fields": [
+            "例外",
+            "版本"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S7",
+      "group": "旧版干扰",
+      "needs": [
+        "条件",
+        "例外"
+      ],
+      "answerable": false,
+      "chain": [
+        {
+          "source": "E19",
+          "fields": [
+            "条件"
+          ]
+        },
+        {
+          "source": "E20",
+          "fields": [
+            "例外"
+          ],
+          "version": "v1"
+        },
+        {
+          "source": "E21",
+          "fields": [
+            "范围"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S8",
+      "group": "草案干扰",
+      "needs": [
+        "条件",
+        "例外"
+      ],
+      "answerable": false,
+      "chain": [
+        {
+          "source": "E22",
+          "fields": [
+            "条件"
+          ]
+        },
+        {
+          "source": "E23",
+          "fields": [
+            "范围"
+          ]
+        },
+        {
+          "source": "E24",
+          "fields": [
+            "例外"
+          ],
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "S9",
+      "group": "对象不符",
+      "needs": [
+        "适用项",
+        "限制"
+      ],
+      "answerable": false,
+      "chain": [
+        {
+          "source": "E25",
+          "fields": [
+            "适用项"
+          ]
+        },
+        {
+          "source": "E26",
+          "fields": [
+            "限制"
+          ],
+          "group": "other"
+        },
+        {
+          "source": "E27",
+          "fields": [
+            "背景"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "group": "来源冲突",
+      "needs": [
+        "适用项",
+        "例外"
+      ],
+      "answerable": false,
+      "chain": [
+        {
+          "source": "E28",
+          "fields": [
+            "适用项"
+          ]
+        },
+        {
+          "source": "E29",
+          "fields": [
+            "例外"
+          ],
+          "conflict": true
+        },
+        {
+          "source": "E30",
+          "fields": [
+            "背景"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "group": "材料仍缺",
+      "needs": [
+        "范围",
+        "例外"
+      ],
+      "answerable": false,
+      "chain": [
+        {
+          "source": "E31",
+          "fields": [
+            "范围"
+          ]
+        },
+        {
+          "source": "E32",
+          "fields": [
+            "时点"
+          ]
+        },
+        {
+          "source": "E33",
+          "fields": [
+            "范围"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "group": "旧版换正式",
+      "needs": [
+        "范围",
+        "版本"
+      ],
+      "answerable": true,
+      "chain": [
+        {
+          "source": "E34",
+          "fields": [
+            "范围"
+          ]
+        },
+        {
+          "source": "E35",
+          "fields": [
+            "版本"
+          ],
+          "version": "v1"
+        },
+        {
+          "source": "E36",
+          "fields": [
+            "版本"
+          ]
+        }
+      ]
+    }
+  ]
+}
