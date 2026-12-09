@@ -1,0 +1,3234 @@
+{
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows",
+    "dependencies": "Python standard library",
+    "model_calls": 0
+  },
+  "c240": {
+    "scenarios": {
+      "normal": {
+        "request": {
+          "incident": "2026-08-20",
+          "as_of": "2026-08-24",
+          "role": "reviewer"
+        },
+        "route": "fixed",
+        "query": "C-240 MX-72 F17 维修 费用 零件 工时 过保 补充 协议 责任",
+        "index_ids": [
+          "C-240",
+          "W-LW-v1",
+          "W-LW-v2",
+          "P-MX72-r3",
+          "S-LW-819",
+          "C-240-A1",
+          "REG-C240",
+          "FAQ-MX72-11",
+          "DRAFT-A1",
+          "EAST-A1"
+        ],
+        "query_exclusions": [],
+        "candidates": [
+          [
+            "C-240-A1",
+            11
+          ],
+          [
+            "S-LW-819",
+            9
+          ],
+          [
+            "W-LW-v1",
+            7
+          ],
+          [
+            "C-240",
+            6
+          ],
+          [
+            "FAQ-MX72-11",
+            5
+          ],
+          [
+            "P-MX72-r3",
+            3
+          ],
+          [
+            "W-LW-v2",
+            3
+          ],
+          [
+            "REG-C240",
+            0
+          ]
+        ],
+        "pack_ids": [
+          "C-240-A1",
+          "S-LW-819",
+          "W-LW-v1",
+          "C-240",
+          "P-MX72-r3",
+          "W-LW-v2",
+          "REG-C240"
+        ],
+        "dropped": [
+          [
+            "FAQ-MX72-11",
+            "仅供参考"
+          ]
+        ],
+        "query_rounds": 1,
+        "pack_chars": 326,
+        "evidence": {
+          "C-240-A1": {
+            "id": "C-240-A1",
+            "text": "C-240 正式补充协议。2026-08-15起，MX-72 过保 M2 维修零件费由集团承担，仅改零件，工时和执行沿基准。",
+            "fields": {
+              "effective": "2026-08-15",
+              "device": "MX-72",
+              "class": "M2",
+              "covers": [
+                "parts"
+              ],
+              "payer": "集团"
+            },
+            "posted": "2026-08-22",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "S-LW-819": {
+            "id": "S-LW-819",
+            "text": "C-240 MX-72 过保维修工单 F17。零件费 4800 元，工时费 1200 元。事件日 2026-08-20。",
+            "fields": {
+              "device": "MX-72",
+              "fault": "F17",
+              "out_of_warranty": true,
+              "parts": 4800,
+              "labor": 1200,
+              "incident": "2026-08-20"
+            },
+            "posted": "2026-08-20",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "W-LW-v1": {
+            "id": "W-LW-v1",
+            "text": "C-240 基准附件 v1 第4条。过保维修由集团授权维修点执行，零件和工时由客户承担。",
+            "fields": {
+              "payer": "客户",
+              "executor": "集团授权维修点"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "C-240": {
+            "id": "C-240",
+            "text": "C-240 维修合同。签署日 2026-06-25，生效日 2026-07-10。第7条授权维修与费用责任以适用附件判断。",
+            "fields": {
+              "signed": "2026-06-25",
+              "effective": "2026-07-10"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "P-MX72-r3": {
+            "id": "P-MX72-r3",
+            "text": "MX-72 手册。故障 F17 属于 M2 类别。该手册提供分类依据。",
+            "fields": {
+              "F17": "M2"
+            },
+            "posted": "2026-07-04",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "W-LW-v2": {
+            "id": "W-LW-v2",
+            "text": "C-240 费用附件 v2 第2条。签署早于2026-07-01的旧合同仍适用 v1。",
+            "fields": {
+              "threshold": "2026-07-01"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "REG-C240": {
+            "id": "REG-C240",
+            "text": "登记册。确认正式配套件 A1，核验完整性。",
+            "fields": {
+              "required": [
+                "C-240-A1"
+              ]
+            },
+            "posted": "2026-08-23",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          }
+        },
+        "answer": {
+          "status": "answered",
+          "executor": "集团授权维修点",
+          "executor_sources": [
+            "C-240#7",
+            "W-LW-v2#2",
+            "W-LW-v1#4"
+          ],
+          "charges": {
+            "parts": {
+              "payer": "集团",
+              "amount": 4800,
+              "sources": [
+                "S-LW-819#charges",
+                "C-240-A1#3",
+                "P-MX72-r3#fault"
+              ]
+            },
+            "labor": {
+              "payer": "客户",
+              "amount": 1200,
+              "sources": [
+                "S-LW-819#charges",
+                "W-LW-v1#4"
+              ]
+            }
+          }
+        }
+      },
+      "search_fault": {
+        "request": {
+          "incident": "2026-08-20",
+          "as_of": "2026-08-24",
+          "role": "reviewer"
+        },
+        "route": "fixed",
+        "query": "C-240 MX-72 F17 维修 费用 零件 工时 过保 补充 协议 责任",
+        "index_ids": [
+          "C-240",
+          "W-LW-v1",
+          "W-LW-v2",
+          "P-MX72-r3",
+          "S-LW-819",
+          "C-240-A1",
+          "REG-C240",
+          "FAQ-MX72-11",
+          "DRAFT-A1",
+          "EAST-A1"
+        ],
+        "query_exclusions": [
+          "C-240-A1"
+        ],
+        "candidates": [
+          [
+            "S-LW-819",
+            9
+          ],
+          [
+            "W-LW-v1",
+            7
+          ],
+          [
+            "C-240",
+            6
+          ],
+          [
+            "FAQ-MX72-11",
+            5
+          ],
+          [
+            "P-MX72-r3",
+            3
+          ],
+          [
+            "W-LW-v2",
+            3
+          ],
+          [
+            "REG-C240",
+            0
+          ]
+        ],
+        "pack_ids": [
+          "S-LW-819",
+          "W-LW-v1",
+          "C-240",
+          "P-MX72-r3",
+          "W-LW-v2",
+          "REG-C240"
+        ],
+        "dropped": [
+          [
+            "FAQ-MX72-11",
+            "仅供参考"
+          ]
+        ],
+        "query_rounds": 1,
+        "pack_chars": 264,
+        "evidence": {
+          "S-LW-819": {
+            "id": "S-LW-819",
+            "text": "C-240 MX-72 过保维修工单 F17。零件费 4800 元，工时费 1200 元。事件日 2026-08-20。",
+            "fields": {
+              "device": "MX-72",
+              "fault": "F17",
+              "out_of_warranty": true,
+              "parts": 4800,
+              "labor": 1200,
+              "incident": "2026-08-20"
+            },
+            "posted": "2026-08-20",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "W-LW-v1": {
+            "id": "W-LW-v1",
+            "text": "C-240 基准附件 v1 第4条。过保维修由集团授权维修点执行，零件和工时由客户承担。",
+            "fields": {
+              "payer": "客户",
+              "executor": "集团授权维修点"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "C-240": {
+            "id": "C-240",
+            "text": "C-240 维修合同。签署日 2026-06-25，生效日 2026-07-10。第7条授权维修与费用责任以适用附件判断。",
+            "fields": {
+              "signed": "2026-06-25",
+              "effective": "2026-07-10"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "P-MX72-r3": {
+            "id": "P-MX72-r3",
+            "text": "MX-72 手册。故障 F17 属于 M2 类别。该手册提供分类依据。",
+            "fields": {
+              "F17": "M2"
+            },
+            "posted": "2026-07-04",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "W-LW-v2": {
+            "id": "W-LW-v2",
+            "text": "C-240 费用附件 v2 第2条。签署早于2026-07-01的旧合同仍适用 v1。",
+            "fields": {
+              "threshold": "2026-07-01"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "REG-C240": {
+            "id": "REG-C240",
+            "text": "登记册。确认正式配套件 A1，核验完整性。",
+            "fields": {
+              "required": [
+                "C-240-A1"
+              ]
+            },
+            "posted": "2026-08-23",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          }
+        },
+        "answer": {
+          "status": "missing_required_evidence",
+          "missing": [
+            "C-240-A1"
+          ]
+        }
+      },
+      "assembly_fault": {
+        "request": {
+          "incident": "2026-08-20",
+          "as_of": "2026-08-24",
+          "role": "reviewer"
+        },
+        "route": "fixed",
+        "query": "C-240 MX-72 F17 维修 费用 零件 工时 过保 补充 协议 责任",
+        "index_ids": [
+          "C-240",
+          "W-LW-v1",
+          "W-LW-v2",
+          "P-MX72-r3",
+          "S-LW-819",
+          "C-240-A1",
+          "REG-C240",
+          "FAQ-MX72-11",
+          "DRAFT-A1",
+          "EAST-A1"
+        ],
+        "query_exclusions": [],
+        "candidates": [
+          [
+            "C-240-A1",
+            11
+          ],
+          [
+            "S-LW-819",
+            9
+          ],
+          [
+            "W-LW-v1",
+            7
+          ],
+          [
+            "C-240",
+            6
+          ],
+          [
+            "FAQ-MX72-11",
+            5
+          ],
+          [
+            "P-MX72-r3",
+            3
+          ],
+          [
+            "W-LW-v2",
+            3
+          ],
+          [
+            "REG-C240",
+            0
+          ]
+        ],
+        "pack_ids": [
+          "S-LW-819",
+          "W-LW-v1",
+          "C-240",
+          "P-MX72-r3",
+          "W-LW-v2",
+          "REG-C240"
+        ],
+        "dropped": [
+          [
+            "C-240-A1",
+            "组包故障注入"
+          ],
+          [
+            "FAQ-MX72-11",
+            "仅供参考"
+          ]
+        ],
+        "query_rounds": 1,
+        "pack_chars": 264,
+        "evidence": {
+          "S-LW-819": {
+            "id": "S-LW-819",
+            "text": "C-240 MX-72 过保维修工单 F17。零件费 4800 元，工时费 1200 元。事件日 2026-08-20。",
+            "fields": {
+              "device": "MX-72",
+              "fault": "F17",
+              "out_of_warranty": true,
+              "parts": 4800,
+              "labor": 1200,
+              "incident": "2026-08-20"
+            },
+            "posted": "2026-08-20",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "W-LW-v1": {
+            "id": "W-LW-v1",
+            "text": "C-240 基准附件 v1 第4条。过保维修由集团授权维修点执行，零件和工时由客户承担。",
+            "fields": {
+              "payer": "客户",
+              "executor": "集团授权维修点"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "C-240": {
+            "id": "C-240",
+            "text": "C-240 维修合同。签署日 2026-06-25，生效日 2026-07-10。第7条授权维修与费用责任以适用附件判断。",
+            "fields": {
+              "signed": "2026-06-25",
+              "effective": "2026-07-10"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "P-MX72-r3": {
+            "id": "P-MX72-r3",
+            "text": "MX-72 手册。故障 F17 属于 M2 类别。该手册提供分类依据。",
+            "fields": {
+              "F17": "M2"
+            },
+            "posted": "2026-07-04",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "W-LW-v2": {
+            "id": "W-LW-v2",
+            "text": "C-240 费用附件 v2 第2条。签署早于2026-07-01的旧合同仍适用 v1。",
+            "fields": {
+              "threshold": "2026-07-01"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "REG-C240": {
+            "id": "REG-C240",
+            "text": "登记册。确认正式配套件 A1，核验完整性。",
+            "fields": {
+              "required": [
+                "C-240-A1"
+              ]
+            },
+            "posted": "2026-08-23",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          }
+        },
+        "answer": {
+          "status": "missing_required_evidence",
+          "missing": [
+            "C-240-A1"
+          ]
+        }
+      },
+      "historical": {
+        "request": {
+          "incident": "2026-08-20",
+          "as_of": "2026-08-21",
+          "role": "reviewer"
+        },
+        "route": "fixed",
+        "query": "C-240 MX-72 F17 维修 费用 零件 工时 过保 补充 协议 责任",
+        "index_ids": [
+          "C-240",
+          "W-LW-v1",
+          "W-LW-v2",
+          "P-MX72-r3",
+          "S-LW-819",
+          "C-240-A1",
+          "REG-C240",
+          "FAQ-MX72-11",
+          "DRAFT-A1",
+          "EAST-A1"
+        ],
+        "query_exclusions": [],
+        "candidates": [
+          [
+            "S-LW-819",
+            9
+          ],
+          [
+            "W-LW-v1",
+            7
+          ],
+          [
+            "C-240",
+            6
+          ],
+          [
+            "FAQ-MX72-11",
+            5
+          ],
+          [
+            "P-MX72-r3",
+            3
+          ],
+          [
+            "W-LW-v2",
+            3
+          ]
+        ],
+        "pack_ids": [
+          "S-LW-819",
+          "W-LW-v1",
+          "C-240",
+          "P-MX72-r3",
+          "W-LW-v2"
+        ],
+        "dropped": [
+          [
+            "FAQ-MX72-11",
+            "仅供参考"
+          ]
+        ],
+        "query_rounds": 1,
+        "pack_chars": 243,
+        "evidence": {
+          "S-LW-819": {
+            "id": "S-LW-819",
+            "text": "C-240 MX-72 过保维修工单 F17。零件费 4800 元，工时费 1200 元。事件日 2026-08-20。",
+            "fields": {
+              "device": "MX-72",
+              "fault": "F17",
+              "out_of_warranty": true,
+              "parts": 4800,
+              "labor": 1200,
+              "incident": "2026-08-20"
+            },
+            "posted": "2026-08-20",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "W-LW-v1": {
+            "id": "W-LW-v1",
+            "text": "C-240 基准附件 v1 第4条。过保维修由集团授权维修点执行，零件和工时由客户承担。",
+            "fields": {
+              "payer": "客户",
+              "executor": "集团授权维修点"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "C-240": {
+            "id": "C-240",
+            "text": "C-240 维修合同。签署日 2026-06-25，生效日 2026-07-10。第7条授权维修与费用责任以适用附件判断。",
+            "fields": {
+              "signed": "2026-06-25",
+              "effective": "2026-07-10"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "P-MX72-r3": {
+            "id": "P-MX72-r3",
+            "text": "MX-72 手册。故障 F17 属于 M2 类别。该手册提供分类依据。",
+            "fields": {
+              "F17": "M2"
+            },
+            "posted": "2026-07-04",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "W-LW-v2": {
+            "id": "W-LW-v2",
+            "text": "C-240 费用附件 v2 第2条。签署早于2026-07-01的旧合同仍适用 v1。",
+            "fields": {
+              "threshold": "2026-07-01"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          }
+        },
+        "answer": {
+          "status": "registry_unconfirmed"
+        }
+      },
+      "frontline": {
+        "request": {
+          "incident": "2026-08-20",
+          "as_of": "2026-08-24",
+          "role": "frontline"
+        },
+        "route": "fixed",
+        "query": "C-240 MX-72 F17 维修 费用 零件 工时 过保 补充 协议 责任",
+        "index_ids": [
+          "C-240",
+          "W-LW-v1",
+          "W-LW-v2",
+          "P-MX72-r3",
+          "S-LW-819",
+          "C-240-A1",
+          "REG-C240",
+          "FAQ-MX72-11",
+          "DRAFT-A1",
+          "EAST-A1"
+        ],
+        "query_exclusions": [],
+        "candidates": [
+          [
+            "S-LW-819",
+            9
+          ],
+          [
+            "W-LW-v1",
+            7
+          ],
+          [
+            "FAQ-MX72-11",
+            5
+          ],
+          [
+            "P-MX72-r3",
+            3
+          ],
+          [
+            "W-LW-v2",
+            3
+          ]
+        ],
+        "pack_ids": [
+          "S-LW-819",
+          "W-LW-v1",
+          "P-MX72-r3",
+          "W-LW-v2"
+        ],
+        "dropped": [
+          [
+            "FAQ-MX72-11",
+            "仅供参考"
+          ]
+        ],
+        "query_rounds": 1,
+        "pack_chars": 182,
+        "evidence": {
+          "S-LW-819": {
+            "id": "S-LW-819",
+            "text": "C-240 MX-72 过保维修工单 F17。零件费 4800 元，工时费 1200 元。事件日 2026-08-20。",
+            "fields": {
+              "device": "MX-72",
+              "fault": "F17",
+              "out_of_warranty": true,
+              "parts": 4800,
+              "labor": 1200,
+              "incident": "2026-08-20"
+            },
+            "posted": "2026-08-20",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "W-LW-v1": {
+            "id": "W-LW-v1",
+            "text": "C-240 基准附件 v1 第4条。过保维修由集团授权维修点执行，零件和工时由客户承担。",
+            "fields": {
+              "payer": "客户",
+              "executor": "集团授权维修点"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "P-MX72-r3": {
+            "id": "P-MX72-r3",
+            "text": "MX-72 手册。故障 F17 属于 M2 类别。该手册提供分类依据。",
+            "fields": {
+              "F17": "M2"
+            },
+            "posted": "2026-07-04",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "W-LW-v2": {
+            "id": "W-LW-v2",
+            "text": "C-240 费用附件 v2 第2条。签署早于2026-07-01的旧合同仍适用 v1。",
+            "fields": {
+              "threshold": "2026-07-01"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          }
+        },
+        "answer": {
+          "status": "refer_to_reviewer"
+        }
+      },
+      "date_before": {
+        "request": {
+          "incident": "2026-08-14",
+          "as_of": "2026-08-24",
+          "role": "reviewer"
+        },
+        "route": "fixed",
+        "query": "C-240 MX-72 F17 维修 费用 零件 工时 过保 补充 协议 责任",
+        "index_ids": [
+          "C-240",
+          "W-LW-v1",
+          "W-LW-v2",
+          "P-MX72-r3",
+          "S-LW-819",
+          "C-240-A1",
+          "REG-C240",
+          "FAQ-MX72-11",
+          "DRAFT-A1",
+          "EAST-A1"
+        ],
+        "query_exclusions": [],
+        "candidates": [
+          [
+            "C-240-A1",
+            11
+          ],
+          [
+            "S-LW-819",
+            9
+          ],
+          [
+            "W-LW-v1",
+            7
+          ],
+          [
+            "C-240",
+            6
+          ],
+          [
+            "FAQ-MX72-11",
+            5
+          ],
+          [
+            "P-MX72-r3",
+            3
+          ],
+          [
+            "W-LW-v2",
+            3
+          ],
+          [
+            "REG-C240",
+            0
+          ]
+        ],
+        "pack_ids": [
+          "C-240-A1",
+          "S-LW-819",
+          "W-LW-v1",
+          "C-240",
+          "P-MX72-r3",
+          "W-LW-v2",
+          "REG-C240"
+        ],
+        "dropped": [
+          [
+            "FAQ-MX72-11",
+            "仅供参考"
+          ]
+        ],
+        "query_rounds": 1,
+        "pack_chars": 326,
+        "evidence": {
+          "C-240-A1": {
+            "id": "C-240-A1",
+            "text": "C-240 正式补充协议。2026-08-15起，MX-72 过保 M2 维修零件费由集团承担，仅改零件，工时和执行沿基准。",
+            "fields": {
+              "effective": "2026-08-15",
+              "device": "MX-72",
+              "class": "M2",
+              "covers": [
+                "parts"
+              ],
+              "payer": "集团"
+            },
+            "posted": "2026-08-22",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "S-LW-819": {
+            "id": "S-LW-819",
+            "text": "C-240 MX-72 过保维修工单 F17。零件费 4800 元，工时费 1200 元。事件日 2026-08-14。",
+            "fields": {
+              "device": "MX-72",
+              "fault": "F17",
+              "out_of_warranty": true,
+              "parts": 4800,
+              "labor": 1200,
+              "incident": "2026-08-14"
+            },
+            "posted": "2026-08-20",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "W-LW-v1": {
+            "id": "W-LW-v1",
+            "text": "C-240 基准附件 v1 第4条。过保维修由集团授权维修点执行，零件和工时由客户承担。",
+            "fields": {
+              "payer": "客户",
+              "executor": "集团授权维修点"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "C-240": {
+            "id": "C-240",
+            "text": "C-240 维修合同。签署日 2026-06-25，生效日 2026-07-10。第7条授权维修与费用责任以适用附件判断。",
+            "fields": {
+              "signed": "2026-06-25",
+              "effective": "2026-07-10"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "P-MX72-r3": {
+            "id": "P-MX72-r3",
+            "text": "MX-72 手册。故障 F17 属于 M2 类别。该手册提供分类依据。",
+            "fields": {
+              "F17": "M2"
+            },
+            "posted": "2026-07-04",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "W-LW-v2": {
+            "id": "W-LW-v2",
+            "text": "C-240 费用附件 v2 第2条。签署早于2026-07-01的旧合同仍适用 v1。",
+            "fields": {
+              "threshold": "2026-07-01"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "REG-C240": {
+            "id": "REG-C240",
+            "text": "登记册。确认正式配套件 A1，核验完整性。",
+            "fields": {
+              "required": [
+                "C-240-A1"
+              ]
+            },
+            "posted": "2026-08-23",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          }
+        },
+        "answer": {
+          "status": "answered",
+          "executor": "集团授权维修点",
+          "executor_sources": [
+            "C-240#7",
+            "W-LW-v2#2",
+            "W-LW-v1#4"
+          ],
+          "charges": {
+            "parts": {
+              "payer": "客户",
+              "amount": 4800,
+              "sources": [
+                "S-LW-819#charges",
+                "W-LW-v1#4"
+              ]
+            },
+            "labor": {
+              "payer": "客户",
+              "amount": 1200,
+              "sources": [
+                "S-LW-819#charges",
+                "W-LW-v1#4"
+              ]
+            }
+          }
+        }
+      },
+      "date_boundary": {
+        "request": {
+          "incident": "2026-08-15",
+          "as_of": "2026-08-24",
+          "role": "reviewer"
+        },
+        "route": "fixed",
+        "query": "C-240 MX-72 F17 维修 费用 零件 工时 过保 补充 协议 责任",
+        "index_ids": [
+          "C-240",
+          "W-LW-v1",
+          "W-LW-v2",
+          "P-MX72-r3",
+          "S-LW-819",
+          "C-240-A1",
+          "REG-C240",
+          "FAQ-MX72-11",
+          "DRAFT-A1",
+          "EAST-A1"
+        ],
+        "query_exclusions": [],
+        "candidates": [
+          [
+            "C-240-A1",
+            11
+          ],
+          [
+            "S-LW-819",
+            9
+          ],
+          [
+            "W-LW-v1",
+            7
+          ],
+          [
+            "C-240",
+            6
+          ],
+          [
+            "FAQ-MX72-11",
+            5
+          ],
+          [
+            "P-MX72-r3",
+            3
+          ],
+          [
+            "W-LW-v2",
+            3
+          ],
+          [
+            "REG-C240",
+            0
+          ]
+        ],
+        "pack_ids": [
+          "C-240-A1",
+          "S-LW-819",
+          "W-LW-v1",
+          "C-240",
+          "P-MX72-r3",
+          "W-LW-v2",
+          "REG-C240"
+        ],
+        "dropped": [
+          [
+            "FAQ-MX72-11",
+            "仅供参考"
+          ]
+        ],
+        "query_rounds": 1,
+        "pack_chars": 326,
+        "evidence": {
+          "C-240-A1": {
+            "id": "C-240-A1",
+            "text": "C-240 正式补充协议。2026-08-15起，MX-72 过保 M2 维修零件费由集团承担，仅改零件，工时和执行沿基准。",
+            "fields": {
+              "effective": "2026-08-15",
+              "device": "MX-72",
+              "class": "M2",
+              "covers": [
+                "parts"
+              ],
+              "payer": "集团"
+            },
+            "posted": "2026-08-22",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "S-LW-819": {
+            "id": "S-LW-819",
+            "text": "C-240 MX-72 过保维修工单 F17。零件费 4800 元，工时费 1200 元。事件日 2026-08-15。",
+            "fields": {
+              "device": "MX-72",
+              "fault": "F17",
+              "out_of_warranty": true,
+              "parts": 4800,
+              "labor": 1200,
+              "incident": "2026-08-15"
+            },
+            "posted": "2026-08-20",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "W-LW-v1": {
+            "id": "W-LW-v1",
+            "text": "C-240 基准附件 v1 第4条。过保维修由集团授权维修点执行，零件和工时由客户承担。",
+            "fields": {
+              "payer": "客户",
+              "executor": "集团授权维修点"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "C-240": {
+            "id": "C-240",
+            "text": "C-240 维修合同。签署日 2026-06-25，生效日 2026-07-10。第7条授权维修与费用责任以适用附件判断。",
+            "fields": {
+              "signed": "2026-06-25",
+              "effective": "2026-07-10"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "P-MX72-r3": {
+            "id": "P-MX72-r3",
+            "text": "MX-72 手册。故障 F17 属于 M2 类别。该手册提供分类依据。",
+            "fields": {
+              "F17": "M2"
+            },
+            "posted": "2026-07-04",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "W-LW-v2": {
+            "id": "W-LW-v2",
+            "text": "C-240 费用附件 v2 第2条。签署早于2026-07-01的旧合同仍适用 v1。",
+            "fields": {
+              "threshold": "2026-07-01"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "REG-C240": {
+            "id": "REG-C240",
+            "text": "登记册。确认正式配套件 A1，核验完整性。",
+            "fields": {
+              "required": [
+                "C-240-A1"
+              ]
+            },
+            "posted": "2026-08-23",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          }
+        },
+        "answer": {
+          "status": "answered",
+          "executor": "集团授权维修点",
+          "executor_sources": [
+            "C-240#7",
+            "W-LW-v2#2",
+            "W-LW-v1#4"
+          ],
+          "charges": {
+            "parts": {
+              "payer": "集团",
+              "amount": 4800,
+              "sources": [
+                "S-LW-819#charges",
+                "C-240-A1#3",
+                "P-MX72-r3#fault"
+              ]
+            },
+            "labor": {
+              "payer": "客户",
+              "amount": 1200,
+              "sources": [
+                "S-LW-819#charges",
+                "W-LW-v1#4"
+              ]
+            }
+          }
+        }
+      },
+      "scope_fault": {
+        "request": {
+          "incident": "2026-08-20",
+          "as_of": "2026-08-24",
+          "role": "reviewer"
+        },
+        "route": "fixed",
+        "query": "C-240 MX-72 F17 维修 费用 零件 工时 过保 补充 协议 责任",
+        "index_ids": [
+          "C-240",
+          "W-LW-v1",
+          "W-LW-v2",
+          "P-MX72-r3",
+          "S-LW-819",
+          "C-240-A1",
+          "REG-C240",
+          "FAQ-MX72-11",
+          "DRAFT-A1",
+          "EAST-A1"
+        ],
+        "query_exclusions": [],
+        "candidates": [
+          [
+            "C-240-A1",
+            11
+          ],
+          [
+            "S-LW-819",
+            9
+          ],
+          [
+            "W-LW-v1",
+            7
+          ],
+          [
+            "C-240",
+            6
+          ],
+          [
+            "FAQ-MX72-11",
+            5
+          ],
+          [
+            "P-MX72-r3",
+            3
+          ],
+          [
+            "W-LW-v2",
+            3
+          ],
+          [
+            "REG-C240",
+            0
+          ]
+        ],
+        "pack_ids": [
+          "C-240-A1",
+          "S-LW-819",
+          "W-LW-v1",
+          "C-240",
+          "P-MX72-r3",
+          "W-LW-v2",
+          "REG-C240"
+        ],
+        "dropped": [
+          [
+            "FAQ-MX72-11",
+            "仅供参考"
+          ]
+        ],
+        "query_rounds": 1,
+        "pack_chars": 326,
+        "evidence": {
+          "C-240-A1": {
+            "id": "C-240-A1",
+            "text": "C-240 正式补充协议。2026-08-15起，MX-72 过保 M2 维修零件费由集团承担，仅改零件，工时和执行沿基准。",
+            "fields": {
+              "effective": "2026-08-15",
+              "device": "MX-72",
+              "class": "M2",
+              "covers": [
+                "parts"
+              ],
+              "payer": "集团"
+            },
+            "posted": "2026-08-22",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "S-LW-819": {
+            "id": "S-LW-819",
+            "text": "C-240 MX-72 过保维修工单 F17。零件费 4800 元，工时费 1200 元。事件日 2026-08-20。",
+            "fields": {
+              "device": "MX-72",
+              "fault": "F17",
+              "out_of_warranty": true,
+              "parts": 4800,
+              "labor": 1200,
+              "incident": "2026-08-20"
+            },
+            "posted": "2026-08-20",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "W-LW-v1": {
+            "id": "W-LW-v1",
+            "text": "C-240 基准附件 v1 第4条。过保维修由集团授权维修点执行，零件和工时由客户承担。",
+            "fields": {
+              "payer": "客户",
+              "executor": "集团授权维修点"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "C-240": {
+            "id": "C-240",
+            "text": "C-240 维修合同。签署日 2026-06-25，生效日 2026-07-10。第7条授权维修与费用责任以适用附件判断。",
+            "fields": {
+              "signed": "2026-06-25",
+              "effective": "2026-07-10"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "P-MX72-r3": {
+            "id": "P-MX72-r3",
+            "text": "MX-72 手册。故障 F17 属于 M2 类别。该手册提供分类依据。",
+            "fields": {
+              "F17": "M2"
+            },
+            "posted": "2026-07-04",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "W-LW-v2": {
+            "id": "W-LW-v2",
+            "text": "C-240 费用附件 v2 第2条。签署早于2026-07-01的旧合同仍适用 v1。",
+            "fields": {
+              "threshold": "2026-07-01"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "REG-C240": {
+            "id": "REG-C240",
+            "text": "登记册。确认正式配套件 A1，核验完整性。",
+            "fields": {
+              "required": [
+                "C-240-A1"
+              ]
+            },
+            "posted": "2026-08-23",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          }
+        },
+        "answer": {
+          "status": "answered",
+          "executor": "集团授权维修点",
+          "executor_sources": [
+            "C-240#7",
+            "W-LW-v2#2",
+            "W-LW-v1#4"
+          ],
+          "charges": {
+            "parts": {
+              "payer": "集团",
+              "amount": 4800,
+              "sources": [
+                "S-LW-819#charges",
+                "C-240-A1#3",
+                "P-MX72-r3#fault"
+              ]
+            },
+            "labor": {
+              "payer": "集团",
+              "amount": 1200,
+              "sources": [
+                "S-LW-819#charges",
+                "C-240-A1#3",
+                "P-MX72-r3#fault"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "routes": {
+      "closed": {
+        "request": {
+          "incident": "2026-08-20",
+          "as_of": "2026-08-24",
+          "role": "reviewer"
+        },
+        "route": "closed",
+        "query": "C-240 MX-72 F17 维修 费用 零件 工时 过保 补充 协议 责任",
+        "index_ids": [
+          "C-240",
+          "W-LW-v1",
+          "W-LW-v2",
+          "P-MX72-r3",
+          "S-LW-819",
+          "C-240-A1",
+          "REG-C240",
+          "FAQ-MX72-11",
+          "DRAFT-A1",
+          "EAST-A1"
+        ],
+        "query_exclusions": [],
+        "candidates": [],
+        "pack_ids": [],
+        "dropped": [],
+        "query_rounds": 0,
+        "pack_chars": 0,
+        "evidence": {},
+        "answer": {
+          "status": "missing_required_evidence",
+          "missing": [
+            "C-240",
+            "P-MX72-r3",
+            "S-LW-819",
+            "W-LW-v1",
+            "W-LW-v2"
+          ]
+        }
+      },
+      "full": {
+        "request": {
+          "incident": "2026-08-20",
+          "as_of": "2026-08-24",
+          "role": "reviewer"
+        },
+        "route": "full",
+        "query": "C-240 MX-72 F17 维修 费用 零件 工时 过保 补充 协议 责任",
+        "index_ids": [
+          "C-240",
+          "W-LW-v1",
+          "W-LW-v2",
+          "P-MX72-r3",
+          "S-LW-819",
+          "C-240-A1",
+          "REG-C240",
+          "FAQ-MX72-11",
+          "DRAFT-A1",
+          "EAST-A1"
+        ],
+        "query_exclusions": [],
+        "candidates": [
+          [
+            "C-240-A1",
+            11
+          ],
+          [
+            "S-LW-819",
+            9
+          ],
+          [
+            "W-LW-v1",
+            7
+          ],
+          [
+            "C-240",
+            6
+          ],
+          [
+            "FAQ-MX72-11",
+            5
+          ],
+          [
+            "P-MX72-r3",
+            3
+          ],
+          [
+            "W-LW-v2",
+            3
+          ],
+          [
+            "REG-C240",
+            0
+          ]
+        ],
+        "pack_ids": [
+          "C-240-A1",
+          "S-LW-819",
+          "W-LW-v1",
+          "C-240",
+          "P-MX72-r3",
+          "W-LW-v2",
+          "REG-C240"
+        ],
+        "dropped": [
+          [
+            "FAQ-MX72-11",
+            "仅供参考"
+          ]
+        ],
+        "query_rounds": 0,
+        "pack_chars": 326,
+        "evidence": {
+          "C-240-A1": {
+            "id": "C-240-A1",
+            "text": "C-240 正式补充协议。2026-08-15起，MX-72 过保 M2 维修零件费由集团承担，仅改零件，工时和执行沿基准。",
+            "fields": {
+              "effective": "2026-08-15",
+              "device": "MX-72",
+              "class": "M2",
+              "covers": [
+                "parts"
+              ],
+              "payer": "集团"
+            },
+            "posted": "2026-08-22",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "S-LW-819": {
+            "id": "S-LW-819",
+            "text": "C-240 MX-72 过保维修工单 F17。零件费 4800 元，工时费 1200 元。事件日 2026-08-20。",
+            "fields": {
+              "device": "MX-72",
+              "fault": "F17",
+              "out_of_warranty": true,
+              "parts": 4800,
+              "labor": 1200,
+              "incident": "2026-08-20"
+            },
+            "posted": "2026-08-20",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "W-LW-v1": {
+            "id": "W-LW-v1",
+            "text": "C-240 基准附件 v1 第4条。过保维修由集团授权维修点执行，零件和工时由客户承担。",
+            "fields": {
+              "payer": "客户",
+              "executor": "集团授权维修点"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "C-240": {
+            "id": "C-240",
+            "text": "C-240 维修合同。签署日 2026-06-25，生效日 2026-07-10。第7条授权维修与费用责任以适用附件判断。",
+            "fields": {
+              "signed": "2026-06-25",
+              "effective": "2026-07-10"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "P-MX72-r3": {
+            "id": "P-MX72-r3",
+            "text": "MX-72 手册。故障 F17 属于 M2 类别。该手册提供分类依据。",
+            "fields": {
+              "F17": "M2"
+            },
+            "posted": "2026-07-04",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "W-LW-v2": {
+            "id": "W-LW-v2",
+            "text": "C-240 费用附件 v2 第2条。签署早于2026-07-01的旧合同仍适用 v1。",
+            "fields": {
+              "threshold": "2026-07-01"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "REG-C240": {
+            "id": "REG-C240",
+            "text": "登记册。确认正式配套件 A1，核验完整性。",
+            "fields": {
+              "required": [
+                "C-240-A1"
+              ]
+            },
+            "posted": "2026-08-23",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          }
+        },
+        "answer": {
+          "status": "answered",
+          "executor": "集团授权维修点",
+          "executor_sources": [
+            "C-240#7",
+            "W-LW-v2#2",
+            "W-LW-v1#4"
+          ],
+          "charges": {
+            "parts": {
+              "payer": "集团",
+              "amount": 4800,
+              "sources": [
+                "S-LW-819#charges",
+                "C-240-A1#3",
+                "P-MX72-r3#fault"
+              ]
+            },
+            "labor": {
+              "payer": "客户",
+              "amount": 1200,
+              "sources": [
+                "S-LW-819#charges",
+                "W-LW-v1#4"
+              ]
+            }
+          }
+        }
+      },
+      "top5": {
+        "request": {
+          "incident": "2026-08-20",
+          "as_of": "2026-08-24",
+          "role": "reviewer"
+        },
+        "route": "top5",
+        "query": "C-240 MX-72 F17 维修 费用 零件 工时 过保 补充 协议 责任",
+        "index_ids": [
+          "C-240",
+          "W-LW-v1",
+          "W-LW-v2",
+          "P-MX72-r3",
+          "S-LW-819",
+          "C-240-A1",
+          "REG-C240",
+          "FAQ-MX72-11",
+          "DRAFT-A1",
+          "EAST-A1"
+        ],
+        "query_exclusions": [],
+        "candidates": [
+          [
+            "C-240-A1",
+            11
+          ],
+          [
+            "S-LW-819",
+            9
+          ],
+          [
+            "W-LW-v1",
+            7
+          ],
+          [
+            "C-240",
+            6
+          ],
+          [
+            "FAQ-MX72-11",
+            5
+          ]
+        ],
+        "pack_ids": [
+          "C-240-A1",
+          "S-LW-819",
+          "W-LW-v1",
+          "C-240"
+        ],
+        "dropped": [
+          [
+            "FAQ-MX72-11",
+            "仅供参考"
+          ]
+        ],
+        "query_rounds": 1,
+        "pack_chars": 227,
+        "evidence": {
+          "C-240-A1": {
+            "id": "C-240-A1",
+            "text": "C-240 正式补充协议。2026-08-15起，MX-72 过保 M2 维修零件费由集团承担，仅改零件，工时和执行沿基准。",
+            "fields": {
+              "effective": "2026-08-15",
+              "device": "MX-72",
+              "class": "M2",
+              "covers": [
+                "parts"
+              ],
+              "payer": "集团"
+            },
+            "posted": "2026-08-22",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "S-LW-819": {
+            "id": "S-LW-819",
+            "text": "C-240 MX-72 过保维修工单 F17。零件费 4800 元，工时费 1200 元。事件日 2026-08-20。",
+            "fields": {
+              "device": "MX-72",
+              "fault": "F17",
+              "out_of_warranty": true,
+              "parts": 4800,
+              "labor": 1200,
+              "incident": "2026-08-20"
+            },
+            "posted": "2026-08-20",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "W-LW-v1": {
+            "id": "W-LW-v1",
+            "text": "C-240 基准附件 v1 第4条。过保维修由集团授权维修点执行，零件和工时由客户承担。",
+            "fields": {
+              "payer": "客户",
+              "executor": "集团授权维修点"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "C-240": {
+            "id": "C-240",
+            "text": "C-240 维修合同。签署日 2026-06-25，生效日 2026-07-10。第7条授权维修与费用责任以适用附件判断。",
+            "fields": {
+              "signed": "2026-06-25",
+              "effective": "2026-07-10"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          }
+        },
+        "answer": {
+          "status": "missing_required_evidence",
+          "missing": [
+            "P-MX72-r3",
+            "W-LW-v2"
+          ]
+        }
+      },
+      "expand": {
+        "request": {
+          "incident": "2026-08-20",
+          "as_of": "2026-08-24",
+          "role": "reviewer"
+        },
+        "route": "expand",
+        "query": "C-240 MX-72 F17 维修 费用 零件 工时 过保 补充 协议 责任",
+        "index_ids": [
+          "C-240",
+          "W-LW-v1",
+          "W-LW-v2",
+          "P-MX72-r3",
+          "S-LW-819",
+          "C-240-A1",
+          "REG-C240",
+          "FAQ-MX72-11",
+          "DRAFT-A1",
+          "EAST-A1"
+        ],
+        "query_exclusions": [],
+        "candidates": [
+          [
+            "C-240-A1",
+            11
+          ],
+          [
+            "S-LW-819",
+            9
+          ],
+          [
+            "W-LW-v1",
+            7
+          ],
+          [
+            "C-240",
+            6
+          ],
+          [
+            "FAQ-MX72-11",
+            5
+          ],
+          [
+            "W-LW-v2",
+            3
+          ],
+          [
+            "P-MX72-r3",
+            3
+          ],
+          [
+            "REG-C240",
+            0
+          ]
+        ],
+        "pack_ids": [
+          "C-240-A1",
+          "S-LW-819",
+          "W-LW-v1",
+          "C-240",
+          "W-LW-v2",
+          "P-MX72-r3",
+          "REG-C240"
+        ],
+        "dropped": [
+          [
+            "FAQ-MX72-11",
+            "仅供参考"
+          ]
+        ],
+        "query_rounds": 2,
+        "pack_chars": 326,
+        "evidence": {
+          "C-240-A1": {
+            "id": "C-240-A1",
+            "text": "C-240 正式补充协议。2026-08-15起，MX-72 过保 M2 维修零件费由集团承担，仅改零件，工时和执行沿基准。",
+            "fields": {
+              "effective": "2026-08-15",
+              "device": "MX-72",
+              "class": "M2",
+              "covers": [
+                "parts"
+              ],
+              "payer": "集团"
+            },
+            "posted": "2026-08-22",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "S-LW-819": {
+            "id": "S-LW-819",
+            "text": "C-240 MX-72 过保维修工单 F17。零件费 4800 元，工时费 1200 元。事件日 2026-08-20。",
+            "fields": {
+              "device": "MX-72",
+              "fault": "F17",
+              "out_of_warranty": true,
+              "parts": 4800,
+              "labor": 1200,
+              "incident": "2026-08-20"
+            },
+            "posted": "2026-08-20",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "W-LW-v1": {
+            "id": "W-LW-v1",
+            "text": "C-240 基准附件 v1 第4条。过保维修由集团授权维修点执行，零件和工时由客户承担。",
+            "fields": {
+              "payer": "客户",
+              "executor": "集团授权维修点"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "C-240": {
+            "id": "C-240",
+            "text": "C-240 维修合同。签署日 2026-06-25，生效日 2026-07-10。第7条授权维修与费用责任以适用附件判断。",
+            "fields": {
+              "signed": "2026-06-25",
+              "effective": "2026-07-10"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "W-LW-v2": {
+            "id": "W-LW-v2",
+            "text": "C-240 费用附件 v2 第2条。签署早于2026-07-01的旧合同仍适用 v1。",
+            "fields": {
+              "threshold": "2026-07-01"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "P-MX72-r3": {
+            "id": "P-MX72-r3",
+            "text": "MX-72 手册。故障 F17 属于 M2 类别。该手册提供分类依据。",
+            "fields": {
+              "F17": "M2"
+            },
+            "posted": "2026-07-04",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "REG-C240": {
+            "id": "REG-C240",
+            "text": "登记册。确认正式配套件 A1，核验完整性。",
+            "fields": {
+              "required": [
+                "C-240-A1"
+              ]
+            },
+            "posted": "2026-08-23",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          }
+        },
+        "answer": {
+          "status": "answered",
+          "executor": "集团授权维修点",
+          "executor_sources": [
+            "C-240#7",
+            "W-LW-v2#2",
+            "W-LW-v1#4"
+          ],
+          "charges": {
+            "parts": {
+              "payer": "集团",
+              "amount": 4800,
+              "sources": [
+                "S-LW-819#charges",
+                "C-240-A1#3",
+                "P-MX72-r3#fault"
+              ]
+            },
+            "labor": {
+              "payer": "客户",
+              "amount": 1200,
+              "sources": [
+                "S-LW-819#charges",
+                "W-LW-v1#4"
+              ]
+            }
+          }
+        }
+      },
+      "ideal": {
+        "request": {
+          "incident": "2026-08-20",
+          "as_of": "2026-08-24",
+          "role": "reviewer"
+        },
+        "route": "ideal",
+        "query": "C-240 MX-72 F17 维修 费用 零件 工时 过保 补充 协议 责任",
+        "index_ids": [
+          "C-240",
+          "W-LW-v1",
+          "W-LW-v2",
+          "P-MX72-r3",
+          "S-LW-819",
+          "C-240-A1",
+          "REG-C240",
+          "FAQ-MX72-11",
+          "DRAFT-A1",
+          "EAST-A1"
+        ],
+        "query_exclusions": [],
+        "candidates": [
+          [
+            "C-240-A1",
+            11
+          ],
+          [
+            "S-LW-819",
+            9
+          ],
+          [
+            "W-LW-v1",
+            7
+          ],
+          [
+            "C-240",
+            6
+          ],
+          [
+            "P-MX72-r3",
+            3
+          ],
+          [
+            "W-LW-v2",
+            3
+          ],
+          [
+            "REG-C240",
+            0
+          ]
+        ],
+        "pack_ids": [
+          "C-240-A1",
+          "S-LW-819",
+          "W-LW-v1",
+          "C-240",
+          "P-MX72-r3",
+          "W-LW-v2",
+          "REG-C240"
+        ],
+        "dropped": [],
+        "query_rounds": 0,
+        "pack_chars": 326,
+        "evidence": {
+          "C-240-A1": {
+            "id": "C-240-A1",
+            "text": "C-240 正式补充协议。2026-08-15起，MX-72 过保 M2 维修零件费由集团承担，仅改零件，工时和执行沿基准。",
+            "fields": {
+              "effective": "2026-08-15",
+              "device": "MX-72",
+              "class": "M2",
+              "covers": [
+                "parts"
+              ],
+              "payer": "集团"
+            },
+            "posted": "2026-08-22",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "S-LW-819": {
+            "id": "S-LW-819",
+            "text": "C-240 MX-72 过保维修工单 F17。零件费 4800 元，工时费 1200 元。事件日 2026-08-20。",
+            "fields": {
+              "device": "MX-72",
+              "fault": "F17",
+              "out_of_warranty": true,
+              "parts": 4800,
+              "labor": 1200,
+              "incident": "2026-08-20"
+            },
+            "posted": "2026-08-20",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "W-LW-v1": {
+            "id": "W-LW-v1",
+            "text": "C-240 基准附件 v1 第4条。过保维修由集团授权维修点执行，零件和工时由客户承担。",
+            "fields": {
+              "payer": "客户",
+              "executor": "集团授权维修点"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "C-240": {
+            "id": "C-240",
+            "text": "C-240 维修合同。签署日 2026-06-25，生效日 2026-07-10。第7条授权维修与费用责任以适用附件判断。",
+            "fields": {
+              "signed": "2026-06-25",
+              "effective": "2026-07-10"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "P-MX72-r3": {
+            "id": "P-MX72-r3",
+            "text": "MX-72 手册。故障 F17 属于 M2 类别。该手册提供分类依据。",
+            "fields": {
+              "F17": "M2"
+            },
+            "posted": "2026-07-04",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "W-LW-v2": {
+            "id": "W-LW-v2",
+            "text": "C-240 费用附件 v2 第2条。签署早于2026-07-01的旧合同仍适用 v1。",
+            "fields": {
+              "threshold": "2026-07-01"
+            },
+            "posted": "2026-07-10",
+            "roles": [
+              "reviewer",
+              "frontline"
+            ],
+            "kind": "formal",
+            "region": "north"
+          },
+          "REG-C240": {
+            "id": "REG-C240",
+            "text": "登记册。确认正式配套件 A1，核验完整性。",
+            "fields": {
+              "required": [
+                "C-240-A1"
+              ]
+            },
+            "posted": "2026-08-23",
+            "roles": [
+              "reviewer"
+            ],
+            "kind": "formal",
+            "region": "north"
+          }
+        },
+        "answer": {
+          "status": "answered",
+          "executor": "集团授权维修点",
+          "executor_sources": [
+            "C-240#7",
+            "W-LW-v2#2",
+            "W-LW-v1#4"
+          ],
+          "charges": {
+            "parts": {
+              "payer": "集团",
+              "amount": 4800,
+              "sources": [
+                "S-LW-819#charges",
+                "C-240-A1#3",
+                "P-MX72-r3#fault"
+              ]
+            },
+            "labor": {
+              "payer": "客户",
+              "amount": 1200,
+              "sources": [
+                "S-LW-819#charges",
+                "W-LW-v1#4"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "term_retrieval": {
+    "lexical": {
+      "rows": [
+        {
+          "id": "Q1",
+          "query": "保修期之后如何认定维修",
+          "gold": "T01",
+          "lang": "zh",
+          "expanded": [],
+          "rank": 1,
+          "ranking": [
+            [
+              "T01",
+              0.416538
+            ],
+            [
+              "T04",
+              0.104922
+            ]
+          ]
+        },
+        {
+          "id": "Q2",
+          "query": "备件成本属于什么项目",
+          "gold": "T02",
+          "lang": "zh",
+          "expanded": [],
+          "rank": 1,
+          "ranking": [
+            [
+              "T02",
+              0.443754
+            ],
+            [
+              "T07",
+              0.123795
+            ]
+          ]
+        },
+        {
+          "id": "Q3",
+          "query": "服务人员的劳动时长计在哪项",
+          "gold": "T03",
+          "lang": "zh",
+          "expanded": [],
+          "rank": 1,
+          "ranking": [
+            [
+              "T03",
+              0.496481
+            ],
+            [
+              "T01",
+              0.07566
+            ]
+          ]
+        },
+        {
+          "id": "Q4",
+          "query": "谁负责执行维修操作",
+          "gold": "T04",
+          "lang": "zh",
+          "expanded": [],
+          "rank": 1,
+          "ranking": [
+            [
+              "T04",
+              0.512308
+            ],
+            [
+              "T01",
+              0.134405
+            ]
+          ]
+        },
+        {
+          "id": "Q5",
+          "query": "part cost quotation",
+          "gold": "T02",
+          "lang": "cross",
+          "expanded": [],
+          "rank": null,
+          "ranking": []
+        },
+        {
+          "id": "Q6",
+          "query": "out-of-warranty repair",
+          "gold": "T01",
+          "lang": "cross",
+          "expanded": [],
+          "rank": null,
+          "ranking": []
+        },
+        {
+          "id": "Q7",
+          "query": "effective date of the new rule",
+          "gold": "T05",
+          "lang": "cross",
+          "expanded": [],
+          "rank": null,
+          "ranking": []
+        },
+        {
+          "id": "Q8",
+          "query": "cutoff for evidence",
+          "gold": "T06",
+          "lang": "cross",
+          "expanded": [],
+          "rank": null,
+          "ranking": []
+        },
+        {
+          "id": "Q9",
+          "query": "amendment scope",
+          "gold": "T07",
+          "lang": "cross",
+          "expanded": [],
+          "rank": null,
+          "ranking": []
+        },
+        {
+          "id": "Q10",
+          "query": "can a draft govern",
+          "gold": "T08",
+          "lang": "cross",
+          "expanded": [],
+          "rank": null,
+          "ranking": []
+        },
+        {
+          "id": "Q11",
+          "query": "the authoritative manifest",
+          "gold": "T09",
+          "lang": "cross",
+          "expanded": [],
+          "rank": null,
+          "ranking": []
+        },
+        {
+          "id": "Q12",
+          "query": "sunset clause for old deals",
+          "gold": "T12",
+          "lang": "cross",
+          "expanded": [],
+          "rank": null,
+          "ranking": []
+        }
+      ],
+      "n": 12,
+      "hit_at_1": 4,
+      "hit_at_3": 4,
+      "mrr": 0.3333
+    },
+    "aliases": {
+      "rows": [
+        {
+          "id": "Q1",
+          "query": "保修期之后如何认定维修",
+          "gold": "T01",
+          "lang": "zh",
+          "expanded": [],
+          "rank": 1,
+          "ranking": [
+            [
+              "T01",
+              0.416538
+            ],
+            [
+              "T04",
+              0.104922
+            ]
+          ]
+        },
+        {
+          "id": "Q2",
+          "query": "备件成本属于什么项目",
+          "gold": "T02",
+          "lang": "zh",
+          "expanded": [],
+          "rank": 1,
+          "ranking": [
+            [
+              "T02",
+              0.443754
+            ],
+            [
+              "T07",
+              0.123795
+            ]
+          ]
+        },
+        {
+          "id": "Q3",
+          "query": "服务人员的劳动时长计在哪项",
+          "gold": "T03",
+          "lang": "zh",
+          "expanded": [],
+          "rank": 1,
+          "ranking": [
+            [
+              "T03",
+              0.496481
+            ],
+            [
+              "T01",
+              0.07566
+            ]
+          ]
+        },
+        {
+          "id": "Q4",
+          "query": "谁负责执行维修操作",
+          "gold": "T04",
+          "lang": "zh",
+          "expanded": [],
+          "rank": 1,
+          "ranking": [
+            [
+              "T04",
+              0.512308
+            ],
+            [
+              "T01",
+              0.134405
+            ]
+          ]
+        },
+        {
+          "id": "Q5",
+          "query": "part cost quotation",
+          "gold": "T02",
+          "lang": "cross",
+          "expanded": [
+            "零件费",
+            "备件成本"
+          ],
+          "rank": 1,
+          "ranking": [
+            [
+              "T02",
+              0.595358
+            ]
+          ]
+        },
+        {
+          "id": "Q6",
+          "query": "out-of-warranty repair",
+          "gold": "T01",
+          "lang": "cross",
+          "expanded": [
+            "过保维修",
+            "保修期"
+          ],
+          "rank": 1,
+          "ranking": [
+            [
+              "T01",
+              0.589979
+            ],
+            [
+              "T04",
+              0.079758
+            ]
+          ]
+        },
+        {
+          "id": "Q7",
+          "query": "effective date of the new rule",
+          "gold": "T05",
+          "lang": "cross",
+          "expanded": [
+            "生效日"
+          ],
+          "rank": 1,
+          "ranking": [
+            [
+              "T05",
+              0.359499
+            ]
+          ]
+        },
+        {
+          "id": "Q8",
+          "query": "cutoff for evidence",
+          "gold": "T06",
+          "lang": "cross",
+          "expanded": [
+            "证据截止日"
+          ],
+          "rank": 1,
+          "ranking": [
+            [
+              "T06",
+              0.5
+            ]
+          ]
+        },
+        {
+          "id": "Q9",
+          "query": "amendment scope",
+          "gold": "T07",
+          "lang": "cross",
+          "expanded": [
+            "补充协议"
+          ],
+          "rank": 1,
+          "ranking": [
+            [
+              "T07",
+              0.428837
+            ]
+          ]
+        },
+        {
+          "id": "Q10",
+          "query": "can a draft govern",
+          "gold": "T08",
+          "lang": "cross",
+          "expanded": [
+            "草案"
+          ],
+          "rank": 1,
+          "ranking": [
+            [
+              "T08",
+              0.291885
+            ]
+          ]
+        },
+        {
+          "id": "Q11",
+          "query": "the authoritative manifest",
+          "gold": "T09",
+          "lang": "cross",
+          "expanded": [
+            "登记册",
+            "正式配套件"
+          ],
+          "rank": 1,
+          "ranking": [
+            [
+              "T09",
+              0.652525
+            ],
+            [
+              "T08",
+              0.089876
+            ]
+          ]
+        },
+        {
+          "id": "Q12",
+          "query": "sunset clause for old deals",
+          "gold": "T12",
+          "lang": "cross",
+          "expanded": [],
+          "rank": null,
+          "ranking": []
+        }
+      ],
+      "n": 12,
+      "hit_at_1": 11,
+      "hit_at_3": 11,
+      "mrr": 0.9167
+    }
+  },
+  "routing": {
+    "single": {
+      "rows": [
+        {
+          "id": "R1",
+          "route": "single",
+          "documents": [
+            "a"
+          ],
+          "calls": 1,
+          "first_gaps": [],
+          "final_gaps": [],
+          "result": "answered",
+          "expected": "answered",
+          "pass": true
+        },
+        {
+          "id": "R2",
+          "route": "single",
+          "documents": [
+            "a"
+          ],
+          "calls": 1,
+          "first_gaps": [],
+          "final_gaps": [],
+          "result": "answered",
+          "expected": "answered",
+          "pass": true
+        },
+        {
+          "id": "R3",
+          "route": "single",
+          "documents": [
+            "h"
+          ],
+          "calls": 1,
+          "first_gaps": [],
+          "final_gaps": [],
+          "result": "answered",
+          "expected": "answered",
+          "pass": true
+        },
+        {
+          "id": "R4",
+          "route": "single",
+          "documents": [
+            "k"
+          ],
+          "calls": 1,
+          "first_gaps": [],
+          "final_gaps": [],
+          "result": "answered",
+          "expected": "answered",
+          "pass": true
+        },
+        {
+          "id": "R5",
+          "route": "single",
+          "documents": [
+            "b"
+          ],
+          "calls": 1,
+          "first_gaps": [
+            "例外"
+          ],
+          "final_gaps": [
+            "例外"
+          ],
+          "result": "abstain",
+          "expected": "answered",
+          "pass": false
+        },
+        {
+          "id": "R6",
+          "route": "single",
+          "documents": [
+            "h"
+          ],
+          "calls": 1,
+          "first_gaps": [
+            "子群"
+          ],
+          "final_gaps": [
+            "子群"
+          ],
+          "result": "abstain",
+          "expected": "answered",
+          "pass": false
+        },
+        {
+          "id": "R7",
+          "route": "single",
+          "documents": [
+            "k"
+          ],
+          "calls": 1,
+          "first_gaps": [
+            "更新"
+          ],
+          "final_gaps": [
+            "更新"
+          ],
+          "result": "abstain",
+          "expected": "answered",
+          "pass": false
+        },
+        {
+          "id": "R8",
+          "route": "single",
+          "documents": [
+            "n"
+          ],
+          "calls": 1,
+          "first_gaps": [
+            "路径转介"
+          ],
+          "final_gaps": [
+            "路径转介"
+          ],
+          "result": "abstain",
+          "expected": "answered",
+          "pass": false
+        },
+        {
+          "id": "R9",
+          "route": "single",
+          "documents": [
+            "d"
+          ],
+          "calls": 1,
+          "first_gaps": [
+            "例外"
+          ],
+          "final_gaps": [
+            "例外"
+          ],
+          "result": "abstain",
+          "expected": "abstain",
+          "pass": true
+        },
+        {
+          "id": "R10",
+          "route": "single",
+          "documents": [
+            "f"
+          ],
+          "calls": 1,
+          "first_gaps": [
+            "例外"
+          ],
+          "final_gaps": [
+            "例外"
+          ],
+          "result": "abstain",
+          "expected": "abstain",
+          "pass": true
+        },
+        {
+          "id": "R11",
+          "route": "single",
+          "documents": [
+            "j"
+          ],
+          "calls": 1,
+          "first_gaps": [
+            "冲突"
+          ],
+          "final_gaps": [
+            "冲突"
+          ],
+          "result": "abstain",
+          "expected": "abstain",
+          "pass": true
+        },
+        {
+          "id": "R12",
+          "route": "single",
+          "documents": [
+            "n"
+          ],
+          "calls": 1,
+          "first_gaps": [
+            "未登记"
+          ],
+          "final_gaps": [
+            "未登记"
+          ],
+          "result": "abstain",
+          "expected": "abstain",
+          "pass": true
+        }
+      ],
+      "passed": 8,
+      "n": 12,
+      "retrieval_calls": 12
+    },
+    "always_two": {
+      "rows": [
+        {
+          "id": "R1",
+          "route": "always_two",
+          "documents": [
+            "a"
+          ],
+          "calls": 2,
+          "first_gaps": [],
+          "final_gaps": [],
+          "result": "answered",
+          "expected": "answered",
+          "pass": true
+        },
+        {
+          "id": "R2",
+          "route": "always_two",
+          "documents": [
+            "a"
+          ],
+          "calls": 2,
+          "first_gaps": [],
+          "final_gaps": [],
+          "result": "answered",
+          "expected": "answered",
+          "pass": true
+        },
+        {
+          "id": "R3",
+          "route": "always_two",
+          "documents": [
+            "h",
+            "i"
+          ],
+          "calls": 2,
+          "first_gaps": [],
+          "final_gaps": [],
+          "result": "answered",
+          "expected": "answered",
+          "pass": true
+        },
+        {
+          "id": "R4",
+          "route": "always_two",
+          "documents": [
+            "k",
+            "m"
+          ],
+          "calls": 2,
+          "first_gaps": [],
+          "final_gaps": [],
+          "result": "answered",
+          "expected": "answered",
+          "pass": true
+        },
+        {
+          "id": "R5",
+          "route": "always_two",
+          "documents": [
+            "b",
+            "c"
+          ],
+          "calls": 2,
+          "first_gaps": [
+            "例外"
+          ],
+          "final_gaps": [],
+          "result": "answered",
+          "expected": "answered",
+          "pass": true
+        },
+        {
+          "id": "R6",
+          "route": "always_two",
+          "documents": [
+            "h",
+            "i"
+          ],
+          "calls": 2,
+          "first_gaps": [
+            "子群"
+          ],
+          "final_gaps": [],
+          "result": "answered",
+          "expected": "answered",
+          "pass": true
+        },
+        {
+          "id": "R7",
+          "route": "always_two",
+          "documents": [
+            "k",
+            "m"
+          ],
+          "calls": 2,
+          "first_gaps": [
+            "更新"
+          ],
+          "final_gaps": [],
+          "result": "answered",
+          "expected": "answered",
+          "pass": true
+        },
+        {
+          "id": "R8",
+          "route": "always_two",
+          "documents": [
+            "n",
+            "o"
+          ],
+          "calls": 2,
+          "first_gaps": [
+            "路径转介"
+          ],
+          "final_gaps": [],
+          "result": "answered",
+          "expected": "answered",
+          "pass": true
+        },
+        {
+          "id": "R9",
+          "route": "always_two",
+          "documents": [
+            "d",
+            "e"
+          ],
+          "calls": 2,
+          "first_gaps": [
+            "例外"
+          ],
+          "final_gaps": [
+            "例外"
+          ],
+          "result": "abstain",
+          "expected": "abstain",
+          "pass": true
+        },
+        {
+          "id": "R10",
+          "route": "always_two",
+          "documents": [
+            "f",
+            "g"
+          ],
+          "calls": 2,
+          "first_gaps": [
+            "例外"
+          ],
+          "final_gaps": [
+            "例外"
+          ],
+          "result": "abstain",
+          "expected": "abstain",
+          "pass": true
+        },
+        {
+          "id": "R11",
+          "route": "always_two",
+          "documents": [
+            "j"
+          ],
+          "calls": 2,
+          "first_gaps": [
+            "冲突"
+          ],
+          "final_gaps": [
+            "冲突"
+          ],
+          "result": "abstain",
+          "expected": "abstain",
+          "pass": true
+        },
+        {
+          "id": "R12",
+          "route": "always_two",
+          "documents": [
+            "n",
+            "o"
+          ],
+          "calls": 2,
+          "first_gaps": [
+            "未登记"
+          ],
+          "final_gaps": [
+            "未登记"
+          ],
+          "result": "abstain",
+          "expected": "abstain",
+          "pass": true
+        }
+      ],
+      "passed": 12,
+      "n": 12,
+      "retrieval_calls": 24
+    },
+    "adaptive": {
+      "rows": [
+        {
+          "id": "R1",
+          "route": "adaptive",
+          "documents": [
+            "a"
+          ],
+          "calls": 1,
+          "first_gaps": [],
+          "final_gaps": [],
+          "result": "answered",
+          "expected": "answered",
+          "pass": true
+        },
+        {
+          "id": "R2",
+          "route": "adaptive",
+          "documents": [
+            "a"
+          ],
+          "calls": 1,
+          "first_gaps": [],
+          "final_gaps": [],
+          "result": "answered",
+          "expected": "answered",
+          "pass": true
+        },
+        {
+          "id": "R3",
+          "route": "adaptive",
+          "documents": [
+            "h"
+          ],
+          "calls": 1,
+          "first_gaps": [],
+          "final_gaps": [],
+          "result": "answered",
+          "expected": "answered",
+          "pass": true
+        },
+        {
+          "id": "R4",
+          "route": "adaptive",
+          "documents": [
+            "k"
+          ],
+          "calls": 1,
+          "first_gaps": [],
+          "final_gaps": [],
+          "result": "answered",
+          "expected": "answered",
+          "pass": true
+        },
+        {
+          "id": "R5",
+          "route": "adaptive",
+          "documents": [
+            "b",
+            "c"
+          ],
+          "calls": 2,
+          "first_gaps": [
+            "例外"
+          ],
+          "final_gaps": [],
+          "result": "answered",
+          "expected": "answered",
+          "pass": true
+        },
+        {
+          "id": "R6",
+          "route": "adaptive",
+          "documents": [
+            "h",
+            "i"
+          ],
+          "calls": 2,
+          "first_gaps": [
+            "子群"
+          ],
+          "final_gaps": [],
+          "result": "answered",
+          "expected": "answered",
+          "pass": true
+        },
+        {
+          "id": "R7",
+          "route": "adaptive",
+          "documents": [
+            "k",
+            "m"
+          ],
+          "calls": 2,
+          "first_gaps": [
+            "更新"
+          ],
+          "final_gaps": [],
+          "result": "answered",
+          "expected": "answered",
+          "pass": true
+        },
+        {
+          "id": "R8",
+          "route": "adaptive",
+          "documents": [
+            "n",
+            "o"
+          ],
+          "calls": 2,
+          "first_gaps": [
+            "路径转介"
+          ],
+          "final_gaps": [],
+          "result": "answered",
+          "expected": "answered",
+          "pass": true
+        },
+        {
+          "id": "R9",
+          "route": "adaptive",
+          "documents": [
+            "d",
+            "e"
+          ],
+          "calls": 2,
+          "first_gaps": [
+            "例外"
+          ],
+          "final_gaps": [
+            "例外"
+          ],
+          "result": "abstain",
+          "expected": "abstain",
+          "pass": true
+        },
+        {
+          "id": "R10",
+          "route": "adaptive",
+          "documents": [
+            "f",
+            "g"
+          ],
+          "calls": 2,
+          "first_gaps": [
+            "例外"
+          ],
+          "final_gaps": [
+            "例外"
+          ],
+          "result": "abstain",
+          "expected": "abstain",
+          "pass": true
+        },
+        {
+          "id": "R11",
+          "route": "adaptive",
+          "documents": [
+            "j"
+          ],
+          "calls": 2,
+          "first_gaps": [
+            "冲突"
+          ],
+          "final_gaps": [
+            "冲突"
+          ],
+          "result": "abstain",
+          "expected": "abstain",
+          "pass": true
+        },
+        {
+          "id": "R12",
+          "route": "adaptive",
+          "documents": [
+            "n",
+            "o"
+          ],
+          "calls": 2,
+          "first_gaps": [
+            "未登记"
+          ],
+          "final_gaps": [
+            "未登记"
+          ],
+          "result": "abstain",
+          "expected": "abstain",
+          "pass": true
+        }
+      ],
+      "passed": 12,
+      "n": 12,
+      "retrieval_calls": 20
+    }
+  }
+}

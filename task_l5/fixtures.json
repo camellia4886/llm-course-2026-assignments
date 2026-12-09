@@ -1,0 +1,491 @@
+{
+  "contract_docs": [
+    {
+      "id": "C-240",
+      "text": "C-240 维修合同。签署日 2026-06-25，生效日 2026-07-10。第7条授权维修与费用责任以适用附件判断。",
+      "fields": {
+        "signed": "2026-06-25",
+        "effective": "2026-07-10"
+      },
+      "posted": "2026-07-10",
+      "roles": [
+        "reviewer"
+      ],
+      "kind": "formal",
+      "region": "north"
+    },
+    {
+      "id": "W-LW-v1",
+      "text": "C-240 基准附件 v1 第4条。过保维修由集团授权维修点执行，零件和工时由客户承担。",
+      "fields": {
+        "payer": "客户",
+        "executor": "集团授权维修点"
+      },
+      "posted": "2026-07-10",
+      "roles": [
+        "reviewer",
+        "frontline"
+      ],
+      "kind": "formal",
+      "region": "north"
+    },
+    {
+      "id": "W-LW-v2",
+      "text": "C-240 费用附件 v2 第2条。签署早于2026-07-01的旧合同仍适用 v1。",
+      "fields": {
+        "threshold": "2026-07-01"
+      },
+      "posted": "2026-07-10",
+      "roles": [
+        "reviewer",
+        "frontline"
+      ],
+      "kind": "formal",
+      "region": "north"
+    },
+    {
+      "id": "P-MX72-r3",
+      "text": "MX-72 手册。故障 F17 属于 M2 类别。该手册提供分类依据。",
+      "fields": {
+        "F17": "M2"
+      },
+      "posted": "2026-07-04",
+      "roles": [
+        "reviewer",
+        "frontline"
+      ],
+      "kind": "formal",
+      "region": "north"
+    },
+    {
+      "id": "S-LW-819",
+      "text": "C-240 MX-72 过保维修工单 F17。零件费 4800 元，工时费 1200 元。事件日 2026-08-20。",
+      "fields": {
+        "device": "MX-72",
+        "fault": "F17",
+        "out_of_warranty": true,
+        "parts": 4800,
+        "labor": 1200,
+        "incident": "2026-08-20"
+      },
+      "posted": "2026-08-20",
+      "roles": [
+        "reviewer",
+        "frontline"
+      ],
+      "kind": "formal",
+      "region": "north"
+    },
+    {
+      "id": "C-240-A1",
+      "text": "C-240 正式补充协议。2026-08-15起，MX-72 过保 M2 维修零件费由集团承担，仅改零件，工时和执行沿基准。",
+      "fields": {
+        "effective": "2026-08-15",
+        "device": "MX-72",
+        "class": "M2",
+        "covers": [
+          "parts"
+        ],
+        "payer": "集团"
+      },
+      "posted": "2026-08-22",
+      "roles": [
+        "reviewer"
+      ],
+      "kind": "formal",
+      "region": "north"
+    },
+    {
+      "id": "REG-C240",
+      "text": "登记册。确认正式配套件 A1，核验完整性。",
+      "fields": {
+        "required": [
+          "C-240-A1"
+        ]
+      },
+      "posted": "2026-08-23",
+      "roles": [
+        "reviewer"
+      ],
+      "kind": "formal",
+      "region": "north"
+    },
+    {
+      "id": "FAQ-MX72-11",
+      "text": "MX-72 F17 旧版维修常见问题。费用仅供参考。",
+      "fields": {},
+      "posted": "2026-07-10",
+      "roles": [
+        "reviewer",
+        "frontline"
+      ],
+      "kind": "reference",
+      "region": "north"
+    },
+    {
+      "id": "DRAFT-A1",
+      "text": "C-240 MX-72 过保 F17 零件 工时 维修补充协议草案。",
+      "fields": {},
+      "posted": "2026-08-19",
+      "roles": [
+        "reviewer"
+      ],
+      "kind": "draft",
+      "region": "north"
+    },
+    {
+      "id": "EAST-A1",
+      "text": "C-240 MX-72 过保 F17 零件 工时 维修补充协议东区附件。",
+      "fields": {},
+      "posted": "2026-08-19",
+      "roles": [
+        "reviewer"
+      ],
+      "kind": "formal",
+      "region": "east"
+    }
+  ],
+  "terminology": {
+    "T01": "过保维修指已超过保修期的维修服务。按合同指定角色验收。",
+    "T02": "零件费是用于更换备件的材料费用，也称备件成本。",
+    "T03": "现场工时费依现场服务劳动时长核算。",
+    "T04": "授权维修点负责执行操作，承担者由费用条款另定。",
+    "T05": "规则生效日决定事件何时适用新版条文。",
+    "T06": "证据截止日限制当时可查的已入库资料。",
+    "T07": "补充协议只覆盖列出的费用项目，其余依基准。",
+    "T08": "草案状态的文档没有正式效力。",
+    "T09": "登记册列出核验所需的正式配套件。",
+    "T10": "部件冷却风扇用于机箱散热，不计现场工时。",
+    "T11": "稿件撤回意味着取消资格并重建相关索引。",
+    "T12": "过渡条款按主合同签署日决定继续沿用哪个版本。"
+  },
+  "aliases": {
+    "out-of-warranty": [
+      "过保维修",
+      "保修期"
+    ],
+    "part cost": [
+      "零件费",
+      "备件成本"
+    ],
+    "effective date": [
+      "生效日"
+    ],
+    "cutoff": [
+      "证据截止日"
+    ],
+    "amendment": [
+      "补充协议"
+    ],
+    "draft": [
+      "草案"
+    ],
+    "manifest": [
+      "登记册",
+      "正式配套件"
+    ]
+  },
+  "term_queries": [
+    {
+      "id": "Q1",
+      "query": "保修期之后如何认定维修",
+      "gold": "T01",
+      "lang": "zh"
+    },
+    {
+      "id": "Q2",
+      "query": "备件成本属于什么项目",
+      "gold": "T02",
+      "lang": "zh"
+    },
+    {
+      "id": "Q3",
+      "query": "服务人员的劳动时长计在哪项",
+      "gold": "T03",
+      "lang": "zh"
+    },
+    {
+      "id": "Q4",
+      "query": "谁负责执行维修操作",
+      "gold": "T04",
+      "lang": "zh"
+    },
+    {
+      "id": "Q5",
+      "query": "part cost quotation",
+      "gold": "T02",
+      "lang": "cross"
+    },
+    {
+      "id": "Q6",
+      "query": "out-of-warranty repair",
+      "gold": "T01",
+      "lang": "cross"
+    },
+    {
+      "id": "Q7",
+      "query": "effective date of the new rule",
+      "gold": "T05",
+      "lang": "cross"
+    },
+    {
+      "id": "Q8",
+      "query": "cutoff for evidence",
+      "gold": "T06",
+      "lang": "cross"
+    },
+    {
+      "id": "Q9",
+      "query": "amendment scope",
+      "gold": "T07",
+      "lang": "cross"
+    },
+    {
+      "id": "Q10",
+      "query": "can a draft govern",
+      "gold": "T08",
+      "lang": "cross"
+    },
+    {
+      "id": "Q11",
+      "query": "the authoritative manifest",
+      "gold": "T09",
+      "lang": "cross"
+    },
+    {
+      "id": "Q12",
+      "query": "sunset clause for old deals",
+      "gold": "T12",
+      "lang": "cross"
+    }
+  ],
+  "routing_docs": {
+    "a": {
+      "fields": [
+        "范围",
+        "定义"
+      ],
+      "formal": true,
+      "version": "v2",
+      "next": "x"
+    },
+    "b": {
+      "fields": [
+        "范围"
+      ],
+      "formal": true,
+      "version": "v2",
+      "next": "c"
+    },
+    "c": {
+      "fields": [
+        "例外"
+      ],
+      "formal": true,
+      "version": "v2"
+    },
+    "d": {
+      "fields": [
+        "范围"
+      ],
+      "formal": true,
+      "version": "v2",
+      "next": "e"
+    },
+    "e": {
+      "fields": [
+        "例外"
+      ],
+      "formal": true,
+      "version": "v1"
+    },
+    "f": {
+      "fields": [
+        "定义"
+      ],
+      "formal": true,
+      "version": "v2",
+      "next": "g"
+    },
+    "g": {
+      "fields": [
+        "例外"
+      ],
+      "formal": false,
+      "version": "v2"
+    },
+    "h": {
+      "fields": [
+        "版本",
+        "定义"
+      ],
+      "formal": true,
+      "version": "v2",
+      "next": "i"
+    },
+    "i": {
+      "fields": [
+        "子群"
+      ],
+      "formal": true,
+      "version": "v2"
+    },
+    "j": {
+      "fields": [
+        "范围"
+      ],
+      "formal": true,
+      "version": "v2"
+    },
+    "k": {
+      "fields": [
+        "范围",
+        "适用人群"
+      ],
+      "formal": true,
+      "version": "v2",
+      "next": "m"
+    },
+    "m": {
+      "fields": [
+        "更新"
+      ],
+      "formal": true,
+      "version": "v2"
+    },
+    "n": {
+      "fields": [
+        "儿童规则"
+      ],
+      "formal": true,
+      "version": "v2",
+      "next": "o"
+    },
+    "o": {
+      "fields": [
+        "路径转介"
+      ],
+      "formal": true,
+      "version": "v2"
+    }
+  },
+  "routing_cases": [
+    {
+      "id": "R1",
+      "start": "a",
+      "needs": [
+        "范围"
+      ],
+      "answerable": true,
+      "version": "v2"
+    },
+    {
+      "id": "R2",
+      "start": "a",
+      "needs": [
+        "范围",
+        "定义"
+      ],
+      "answerable": true,
+      "version": "v2"
+    },
+    {
+      "id": "R3",
+      "start": "h",
+      "needs": [
+        "定义"
+      ],
+      "answerable": true,
+      "version": "v2"
+    },
+    {
+      "id": "R4",
+      "start": "k",
+      "needs": [
+        "适用人群"
+      ],
+      "answerable": true,
+      "version": "v2"
+    },
+    {
+      "id": "R5",
+      "start": "b",
+      "needs": [
+        "范围",
+        "例外"
+      ],
+      "answerable": true,
+      "version": "v2"
+    },
+    {
+      "id": "R6",
+      "start": "h",
+      "needs": [
+        "版本",
+        "子群"
+      ],
+      "answerable": true,
+      "version": "v2"
+    },
+    {
+      "id": "R7",
+      "start": "k",
+      "needs": [
+        "适用人群",
+        "更新"
+      ],
+      "answerable": true,
+      "version": "v2"
+    },
+    {
+      "id": "R8",
+      "start": "n",
+      "needs": [
+        "儿童规则",
+        "路径转介"
+      ],
+      "answerable": true,
+      "version": "v2"
+    },
+    {
+      "id": "R9",
+      "start": "d",
+      "needs": [
+        "范围",
+        "例外"
+      ],
+      "answerable": false,
+      "version": "v2"
+    },
+    {
+      "id": "R10",
+      "start": "f",
+      "needs": [
+        "定义",
+        "例外"
+      ],
+      "answerable": false,
+      "version": "v2"
+    },
+    {
+      "id": "R11",
+      "start": "j",
+      "needs": [
+        "范围",
+        "冲突"
+      ],
+      "answerable": false,
+      "version": "v2"
+    },
+    {
+      "id": "R12",
+      "start": "n",
+      "needs": [
+        "儿童规则",
+        "未登记"
+      ],
+      "answerable": false,
+      "version": "v2"
+    }
+  ]
+}
