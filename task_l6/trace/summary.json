@@ -1,0 +1,76 @@
+[
+  {
+    "name": "normal",
+    "calls": 1,
+    "executed": 1,
+    "expectedFailures": 0,
+    "before": [],
+    "after": []
+  },
+  {
+    "name": "missing",
+    "calls": 1,
+    "executed": 0,
+    "expectedFailures": 1,
+    "before": [],
+    "after": [
+      "call-1"
+    ]
+  },
+  {
+    "name": "coerced-number",
+    "calls": 1,
+    "executed": 1,
+    "expectedFailures": 0,
+    "before": [],
+    "after": []
+  },
+  {
+    "name": "wrong-type",
+    "calls": 1,
+    "executed": 0,
+    "expectedFailures": 1,
+    "before": [],
+    "after": [
+      "call-1"
+    ]
+  },
+  {
+    "name": "execute-error",
+    "calls": 1,
+    "executed": 1,
+    "expectedFailures": 1,
+    "before": [
+      "call-1"
+    ],
+    "after": [
+      "call-1"
+    ]
+  },
+  {
+    "name": "mixed-sequential",
+    "calls": 4,
+    "executed": 3,
+    "expectedFailures": 2,
+    "before": [
+      "call-3"
+    ],
+    "after": [
+      "call-2",
+      "call-3"
+    ]
+  },
+  {
+    "name": "mixed-parallel",
+    "calls": 4,
+    "executed": 3,
+    "expectedFailures": 2,
+    "before": [
+      "call-3"
+    ],
+    "after": [
+      "call-2",
+      "call-3"
+    ]
+  }
+]

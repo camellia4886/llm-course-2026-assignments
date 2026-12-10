@@ -1,0 +1,82 @@
+{
+  "fixture": {
+    "name": "execute-error",
+    "mode": "sequential",
+    "arguments": [
+      {
+        "value": "throw"
+      }
+    ],
+    "executed": [
+      "call-1"
+    ],
+    "failures": [
+      "call-1"
+    ]
+  },
+  "executed": [
+    "call-1"
+  ],
+  "reports": [
+    "call-1"
+  ],
+  "resultMessages": [
+    {
+      "id": "call-1",
+      "error": true
+    }
+  ],
+  "modelInputs": [
+    [],
+    [
+      {
+        "id": "call-1",
+        "error": true
+      }
+    ]
+  ],
+  "elapsedMs": 0.419,
+  "trace": [
+    {
+      "stage": "tool_execution_start",
+      "id": "call-1",
+      "content": {
+        "value": "throw"
+      }
+    },
+    {
+      "stage": "execute",
+      "id": "call-1"
+    },
+    {
+      "stage": "afterToolCall",
+      "id": "call-1",
+      "error": true
+    },
+    {
+      "stage": "tool_execution_end",
+      "id": "call-1",
+      "error": true,
+      "content": [
+        {
+          "type": "text",
+          "text": "controlled echo failure"
+        }
+      ]
+    },
+    {
+      "stage": "toolResult",
+      "id": "call-1",
+      "error": true
+    },
+    {
+      "stage": "turn_end"
+    },
+    {
+      "stage": "turn_end"
+    },
+    {
+      "stage": "agent_end"
+    }
+  ]
+}

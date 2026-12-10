@@ -1,0 +1,66 @@
+
+ RUN  v4.1.12 <PI_SOURCE>/packages/agent
+
+ ✓ course-l6-uVhR7y/tool-failure.test.ts > records final errors for 'normal' 8ms
+ × course-l6-uVhR7y/tool-failure.test.ts > records final errors for 'missing' 9ms
+   → expected [] to deeply equal [ 'call-1' ]
+ ✓ course-l6-uVhR7y/tool-failure.test.ts > records final errors for 'coerced-number' 2ms
+ × course-l6-uVhR7y/tool-failure.test.ts > records final errors for 'wrong-type' 4ms
+   → expected [] to deeply equal [ 'call-1' ]
+ ✓ course-l6-uVhR7y/tool-failure.test.ts > records final errors for 'execute-error' 2ms
+ × course-l6-uVhR7y/tool-failure.test.ts > records final errors for 'mixed-sequential' 2ms
+   → expected [ 'call-3' ] to deeply equal [ 'call-2', 'call-3' ]
+ × course-l6-uVhR7y/tool-failure.test.ts > records final errors for 'mixed-parallel' 3ms
+   → expected [ 'call-3' ] to deeply equal [ 'call-2', 'call-3' ]
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 3 passed (7)
+   Start at  20:01:53
+   Duration  765ms (transform 448ms, setup 0ms, import 561ms, tests 31ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  course-l6-uVhR7y/tool-failure.test.ts > records final errors for 'missing'
+ FAIL  course-l6-uVhR7y/tool-failure.test.ts > records final errors for 'wrong-type'
+AssertionError: expected [] to deeply equal [ 'call-1' ]
+
+- Expected
++ Received
+
+- [
+-   "call-1",
+- ]
++ []
+
+ ❯ course-l6-uVhR7y/tool-failure.test.ts:100:18
+     98|  }));
+     99|  expect(modelInputs).toEqual([[], resultMessages]);
+    100|  expect(reports).toEqual(fixture.failures);
+       |                  ^
+    101| });
+    102|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  course-l6-uVhR7y/tool-failure.test.ts > records final errors for 'mixed-sequential'
+ FAIL  course-l6-uVhR7y/tool-failure.test.ts > records final errors for 'mixed-parallel'
+AssertionError: expected [ 'call-3' ] to deeply equal [ 'call-2', 'call-3' ]
+
+- Expected
++ Received
+
+  [
+-   "call-2",
+    "call-3",
+  ]
+
+ ❯ course-l6-uVhR7y/tool-failure.test.ts:100:18
+     98|  }));
+     99|  expect(modelInputs).toEqual([[], resultMessages]);
+    100|  expect(reports).toEqual(fixture.failures);
+       |                  ^
+    101| });
+    102|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯

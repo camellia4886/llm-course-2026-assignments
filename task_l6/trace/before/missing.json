@@ -1,0 +1,63 @@
+{
+  "fixture": {
+    "name": "missing",
+    "mode": "sequential",
+    "arguments": [
+      {}
+    ],
+    "executed": [],
+    "failures": [
+      "call-1"
+    ]
+  },
+  "executed": [],
+  "reports": [],
+  "resultMessages": [
+    {
+      "id": "call-1",
+      "error": true
+    }
+  ],
+  "modelInputs": [
+    [],
+    [
+      {
+        "id": "call-1",
+        "error": true
+      }
+    ]
+  ],
+  "elapsedMs": 1.055,
+  "trace": [
+    {
+      "stage": "tool_execution_start",
+      "id": "call-1",
+      "content": {}
+    },
+    {
+      "stage": "tool_execution_end",
+      "id": "call-1",
+      "error": true,
+      "content": [
+        {
+          "type": "text",
+          "text": "Validation failed for tool \"echo\":\n  - value: missing\n\nReceived arguments:\n{}"
+        }
+      ]
+    },
+    {
+      "stage": "toolResult",
+      "id": "call-1",
+      "error": true
+    },
+    {
+      "stage": "turn_end"
+    },
+    {
+      "stage": "turn_end"
+    },
+    {
+      "stage": "agent_end"
+    }
+  ]
+}

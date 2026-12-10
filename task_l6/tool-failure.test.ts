@@ -1,0 +1,101 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { createAssistantMessageEventStream, type AssistantMessage, type Message, type Model } from "@earendil-works/pi-ai";
+import { obj, str } from "@earendil-works/pi-schema";
+import { expect, it } from "vitest";
+import { runAgentLoop } from "../src/agent-loop.ts";
+import type { AgentTool } from "../src/types.ts";
+import fixtures from "./fixtures.json";
+import { createToolFailureObserver } from "./observer.ts";
+
+const model: Model<"openai-responses"> = {
+	id: "mock", name: "mock", api: "openai-responses", provider: "openai",
+	baseUrl: "https://example.invalid", reasoning: false, input: ["text"],
+	cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }, contextWindow: 8192, maxTokens: 2048,
+};
+const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, totalTokens: 0, cost: { ...model.cost, total: 0 } };
+const parameters = obj({ value: str() });
+
+it.each(fixtures.cases)("records final errors for $name", async (fixture) => {
+	const observer = createToolFailureObserver();
+	const trace: Array<{ stage: string; id?: string; error?: boolean; content?: unknown }> = [];
+	const executed: string[] = [];
+	const modelInputs: Array<Array<{ id: string; error: boolean }>> = [];
+	const tool: AgentTool<typeof parameters> = {
+		name: "echo",
+		label: "Echo",
+		description: "Echo a string in memory",
+		parameters,
+		async execute(id, { value }) {
+			executed.push(id);
+			trace.push({ stage: "execute", id });
+			if (value === "throw") throw new Error("controlled echo failure");
+			return { content: [{ type: "text", text: value }], details: {} };
+		},
+	};
+
+	const clock = performance.now();
+	const messages = await runAgentLoop(
+		[{ role: "user", content: "Run the echo fixture", timestamp: 0 }],
+		{ messages: [], tools: [tool] },
+		{
+			model,
+			toolExecution: fixture.mode === "parallel" ? "parallel" : "sequential",
+			convertToLlm: (messages) => messages as Message[],
+			afterToolCall(context, signal) {
+				trace.push({ stage: "afterToolCall", id: context.toolCall.id, error: context.isError });
+				return observer.hooks.afterToolCall?.(context, signal);
+			},
+		},
+		(event) => {
+			observer.onEvent(event);
+			if (event.type === "tool_execution_start") {
+				trace.push({ stage: event.type, id: event.toolCallId, content: event.args });
+			} else if (event.type === "tool_execution_end") {
+				trace.push({ stage: event.type, id: event.toolCallId, error: event.isError, content: event.result.content });
+			} else if (event.type === "message_end" && event.message.role === "toolResult") {
+				trace.push({ stage: "toolResult", id: event.message.toolCallId, error: event.message.isError });
+			} else if (event.type === "turn_end" || event.type === "agent_end") {
+				trace.push({ stage: event.type });
+			}
+		},
+		undefined,
+		(_model, context) => {
+			const first = modelInputs.length === 0;
+			modelInputs.push(context.messages.flatMap((message) => message.role === "toolResult"
+				? [{ id: message.toolCallId, error: message.isError }] : []));
+			const output = createAssistantMessageEventStream();
+			const message: AssistantMessage = {
+				role: "assistant", api: model.api, provider: model.provider, model: model.id, usage, timestamp: 0,
+				content: first ? fixture.arguments.map((args, index) => ({
+					type: "toolCall", id: `call-${index + 1}`, name: tool.name, arguments: args,
+				})) : [{ type: "text", text: "done" }],
+				stopReason: first ? "toolUse" : "stop",
+			};
+			output.push({ type: "done", reason: first ? "toolUse" : "stop", message });
+			return output;
+		},
+	);
+
+	const resultMessages = messages.flatMap((message) => message.role === "toolResult"
+		? [{ id: message.toolCallId, error: message.isError }] : []);
+	const reports = [...observer.failures.keys()].sort();
+	const elapsedMs = Number((performance.now() - clock).toFixed(3));
+	const traceDir = process.env.L6_TRACE_DIR;
+	if (traceDir) {
+		mkdirSync(traceDir, { recursive: true });
+		const record = JSON.stringify({
+			fixture, executed, reports, resultMessages, modelInputs, elapsedMs, trace,
+		}, null, 2);
+		writeFileSync(join(traceDir, `${fixture.name}.json`), `${record}\n`);
+	}
+	expect([...executed].sort()).toEqual(fixture.executed);
+	expect(trace.filter((entry) => entry.stage === "tool_execution_end").map((entry) => entry.id).sort())
+		.toEqual(fixture.arguments.map((_, index) => `call-${index + 1}`));
+	expect(resultMessages).toEqual(fixture.arguments.map((_, index) => {
+		const id = `call-${index + 1}`;
+		return { id, error: fixture.failures.includes(id) };
+	}));
+	expect(modelInputs).toEqual([[], resultMessages]);
+	expect(reports).toEqual(fixture.failures);
+});

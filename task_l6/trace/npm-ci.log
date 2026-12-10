@@ -1,0 +1,16 @@
+npm warn Unknown project config "min-release-age". This will stop working in the next major version of npm.
+npm warn Unknown project config "min-release-age-exclude". This will stop working in the next major version of npm.
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: '@earendil-works/p3@0.0.1',
+npm warn EBADENGINE   required: { node: '>=26.3.1' },
+npm warn EBADENGINE   current: { node: 'v24.22.3', npm: '11.6.2' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: '@earendil-works/p3@0.0.1',
+npm warn EBADENGINE   required: { node: '>=26.3.1' },
+npm warn EBADENGINE   current: { node: 'v24.22.3', npm: '11.6.2' }
+npm warn EBADENGINE }
+npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 335 packages in 25s

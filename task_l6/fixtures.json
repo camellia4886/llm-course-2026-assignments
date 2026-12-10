@@ -1,0 +1,11 @@
+{
+  "cases": [
+    {"name":"normal","mode":"sequential","arguments":[{"value":"hello"}],"executed":["call-1"],"failures":[]},
+    {"name":"missing","mode":"sequential","arguments":[{}],"executed":[],"failures":["call-1"]},
+    {"name":"coerced-number","mode":"sequential","arguments":[{"value":42}],"executed":["call-1"],"failures":[]},
+    {"name":"wrong-type","mode":"sequential","arguments":[{"value":{"text":"hello"}}],"executed":[],"failures":["call-1"]},
+    {"name":"execute-error","mode":"sequential","arguments":[{"value":"throw"}],"executed":["call-1"],"failures":["call-1"]},
+    {"name":"mixed-sequential","mode":"sequential","arguments":[{"value":"hello"},{},{"value":"throw"},{"value":"world"}],"executed":["call-1","call-3","call-4"],"failures":["call-2","call-3"]},
+    {"name":"mixed-parallel","mode":"parallel","arguments":[{"value":"hello"},{},{"value":"throw"},{"value":"world"}],"executed":["call-1","call-3","call-4"],"failures":["call-2","call-3"]}
+  ]
+}

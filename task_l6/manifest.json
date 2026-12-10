@@ -1,0 +1,14 @@
+{
+  "project": "https://github.com/earendil-works/pi",
+  "tag": "v1.6.0",
+  "commit": "faac585884ae2c013a6b1400f3e9e77f10b34bac",
+  "node": "24.22.3",
+  "npm": "11.6.2",
+  "vitest": "4.1.12",
+  "host": "Windows",
+  "sourceSha256": {
+    "package-lock.json": "c4d229ab0a1a17106c4d570f18e8406762cf0c706c21c4d07d91167d16ef535a",
+    "packages/agent/src/agent-loop.ts": "a2c7dc92644bae8655a263e1f5b6ecca6a0d3057002f978e709ed27ec8dd5a92",
+    "packages/agent/test/agent-loop.test.ts": "eb766af0aac26afb16956811a235ec6d83a73f1948c5cdb14fb004522478dc86"
+  }
+}

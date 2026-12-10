@@ -1,0 +1,22 @@
+{
+  "upstream": {
+    "status": 0,
+    "elapsedMs": 1661.4
+  },
+  "reverse": {
+    "status": 0,
+    "elapsedMs": 43.01
+  },
+  "before": {
+    "status": 1,
+    "elapsedMs": 1139.39
+  },
+  "apply": {
+    "status": 0,
+    "elapsedMs": 51.58
+  },
+  "after": {
+    "status": 0,
+    "elapsedMs": 1116.78
+  }
+}

@@ -1,0 +1,33 @@
+# L6-P178 智能体系统的代码研读与改造
+
+实验使用 Pi v1.6.0 的真实 `runAgentLoop`。固定替身返回内存用的 `echo` 调用；真实代码负责参数准备、校验、工具执行、结束事件和下一轮上下文。补丁只修改课程观测器 `observer.ts`，将失败统计从 `afterToolCall` 移至 `tool_execution_end`。开源主系统取课件指定提交；架构对读见 `architecture.md`。
+
+## 一次复现
+
+在具备 Git、Node.js 24.22.3、npm 11.6.2 的工作区执行。准备 Pi 源码时，Windows Git 可用 `git -c core.autocrlf=false clone` 保留源文件换行；也可解压固定提交的 GitHub 源码归档。依赖准备需要访问 npm。测试本身使用替身流，不需要模型凭据、API 或 GPU。
+
+```sh
+git clone https://github.com/earendil-works/pi.git pi-l6
+git -C pi-l6 checkout --detach faac585884ae2c013a6b1400f3e9e77f10b34bac
+npm --prefix pi-l6 ci --ignore-scripts --no-audit --no-fund
+node task_l6/replay.mjs pi-l6 l6-replay
+```
+
+从实验材料 ZIP 解压后，在包含 `replay.mjs` 的目录运行时，把命令中的 `task_l6/replay.mjs` 改为 `replay.mjs`。输出目录应尚不存在。脚本验证锁文件及两份上游代码的 SHA-256（LF），复制课程夹具至 Pi 的临时子目录，先运行原始定向套件，再以反向与正向补丁重放原版与修复版。每次使用独立临时名称，保留日志和临时代码便于复查。独立从 Pi 的 `packages/agent` 运行官方定向测试的命令为 `node ../../node_modules/vitest/dist/cli.js run test/agent-loop.test.ts --reporter=verbose`。
+
+| 产物 | 可核对内容 |
+|---|---|
+| `manifest.json` | 上游版本、环境和源码 SHA-256 |
+| `fixtures.json`、`tool-failure.test.ts` | 固定参数、模式、预期执行 ID 和错误 ID |
+| `observer.patch`、`observer.ts` | 可反向重建的最小补丁与修复后的实现 |
+| `trace/upstream.log` | 原始套件 40/40 |
+| `trace/before.log`、`trace/after.log` | 同一课程套件补丁前 3/7，补丁后 7/7 |
+| `trace/{before,after}/*.json` | 工具启动、执行体、回调、结束事件、模型收到的结果 |
+| `trace/summary.json`、`trace/runs.json` | 逐例统计与本次进程耗时 |
+| `trace/exploration-number.json` | 初期把数字输入预判为失败的反例轨迹 |
+| `trace/SHA256SUMS` | 交付证据文件校验清单 |
+| `personal-review.md` | A、B 独立验证、技术取舍及自评记录表 |
+
+最终 `isError=true` 的调用有 7 次，旧观测器捕获 3 次，新观测器捕获 7 次。13 次工具请求中执行体实际进入 9 次。补丁前后逐事件比较，执行 ID、事件内容、结果消息顺序及第二轮提供给替身模型的结果完全相同。耗时为单次测量，包含测试进程启动，不能作为性能结论。每个观测实例仅服务一次运行，按该运行内的工具调用 ID 统计。实验覆盖顶层调用，外部工具、嵌套调用和持久化上报未纳入。
+
+小组 80 分部分的复现材料已备齐。每人 20 分部分依课件第 194 页，用本人运行结果与自评分填写报告末尾。

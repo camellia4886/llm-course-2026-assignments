@@ -1,0 +1,25 @@
+diff --git a/observer.ts b/observer.ts
+--- a/observer.ts
++++ b/observer.ts
+@@ -4,16 +4,14 @@
+ /** Keep the final failures of one agent loop, keyed by the model's tool-call ID. */
+ export function createToolFailureObserver() {
+ 	const failures = new Map<string, string>();
+-	const hooks: ToolCallHooks = {
+-		afterToolCall({ toolCall, isError }) {
+-			if (isError) failures.set(toolCall.id, toolCall.name);
+-		},
+-	};
++	const hooks: ToolCallHooks = {};
+ 
+ 	return {
+ 		hooks,
+-		onEvent(_event: AgentEvent) {
+-			// The initial observer reads only the post-execution hook.
++		onEvent(event: AgentEvent) {
++			if (event.type === "tool_execution_end" && event.isError) {
++				failures.set(event.toolCallId, event.toolName);
++			}
+ 		},
+ 		failures,
+ 	};

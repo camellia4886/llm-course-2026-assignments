@@ -1,0 +1,78 @@
+{
+  "fixture": {
+    "name": "normal",
+    "mode": "sequential",
+    "arguments": [
+      {
+        "value": "hello"
+      }
+    ],
+    "executed": [
+      "call-1"
+    ],
+    "failures": []
+  },
+  "executed": [
+    "call-1"
+  ],
+  "reports": [],
+  "resultMessages": [
+    {
+      "id": "call-1",
+      "error": false
+    }
+  ],
+  "modelInputs": [
+    [],
+    [
+      {
+        "id": "call-1",
+        "error": false
+      }
+    ]
+  ],
+  "elapsedMs": 4.121,
+  "trace": [
+    {
+      "stage": "tool_execution_start",
+      "id": "call-1",
+      "content": {
+        "value": "hello"
+      }
+    },
+    {
+      "stage": "execute",
+      "id": "call-1"
+    },
+    {
+      "stage": "afterToolCall",
+      "id": "call-1",
+      "error": false
+    },
+    {
+      "stage": "tool_execution_end",
+      "id": "call-1",
+      "error": false,
+      "content": [
+        {
+          "type": "text",
+          "text": "hello"
+        }
+      ]
+    },
+    {
+      "stage": "toolResult",
+      "id": "call-1",
+      "error": false
+    },
+    {
+      "stage": "turn_end"
+    },
+    {
+      "stage": "turn_end"
+    },
+    {
+      "stage": "agent_end"
+    }
+  ]
+}
