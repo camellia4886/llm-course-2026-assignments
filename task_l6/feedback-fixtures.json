@@ -1,0 +1,22 @@
+{
+  "cases": [
+    {
+      "name": "original-status",
+      "mode": "sequential",
+      "arguments": [{"value":"hello"}, {"value":"throw"}],
+      "executed": ["call-1", "call-2"],
+      "failures": ["call-2"],
+      "flipFinalStatus": false,
+      "expectedFeedback": ["hello", "controlled echo failure"]
+    },
+    {
+      "name": "revised-status",
+      "mode": "sequential",
+      "arguments": [{"value":"hello"}, {"value":"throw"}],
+      "executed": ["call-1", "call-2"],
+      "failures": ["call-1"],
+      "flipFinalStatus": true,
+      "expectedFeedback": ["rejected during review", "recovered during review"]
+    }
+  ]
+}

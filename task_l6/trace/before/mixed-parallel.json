@@ -71,7 +71,7 @@
       }
     ]
   ],
-  "elapsedMs": 0.956,
+  "elapsedMs": 0.397,
   "trace": [
     {
       "stage": "tool_execution_start",
@@ -199,5 +199,11 @@
     {
       "stage": "agent_end"
     }
+  ],
+  "feedbackText": [
+    "hello",
+    "Validation failed for tool \"echo\":\n  - value: missing\n\nReceived arguments:\n{}",
+    "controlled echo failure",
+    "world"
   ]
 }

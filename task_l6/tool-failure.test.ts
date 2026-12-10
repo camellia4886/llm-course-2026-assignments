@@ -6,6 +6,7 @@ import { expect, it } from "vitest";
 import { runAgentLoop } from "../src/agent-loop.ts";
 import type { AgentTool } from "../src/types.ts";
 import fixtures from "./fixtures.json";
+import feedbackFixtures from "./feedback-fixtures.json";
 import { createToolFailureObserver } from "./observer.ts";
 
 const model: Model<"openai-responses"> = {
@@ -16,11 +17,13 @@ const model: Model<"openai-responses"> = {
 const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, totalTokens: 0, cost: { ...model.cost, total: 0 } };
 const parameters = obj({ value: str() });
 
-it.each(fixtures.cases)("records final errors for $name", async (fixture) => {
+const cases = process.env.L6_SUITE === "feedback" ? feedbackFixtures.cases : fixtures.cases;
+it.each(cases)("records final errors for $name", async (fixture) => {
 	const observer = createToolFailureObserver();
 	const trace: Array<{ stage: string; id?: string; error?: boolean; content?: unknown }> = [];
 	const executed: string[] = [];
 	const modelInputs: Array<Array<{ id: string; error: boolean }>> = [];
+	const feedbackText: string[] = [];
 	const tool: AgentTool<typeof parameters> = {
 		name: "echo",
 		label: "Echo",
@@ -42,9 +45,14 @@ it.each(fixtures.cases)("records final errors for $name", async (fixture) => {
 			model,
 			toolExecution: fixture.mode === "parallel" ? "parallel" : "sequential",
 			convertToLlm: (messages) => messages as Message[],
-			afterToolCall(context, signal) {
+			async afterToolCall(context, signal) {
 				trace.push({ stage: "afterToolCall", id: context.toolCall.id, error: context.isError });
-				return observer.hooks.afterToolCall?.(context, signal);
+				const observed = await observer.hooks.afterToolCall?.(context, signal);
+				if ("flipFinalStatus" in fixture && fixture.flipFinalStatus === true) {
+					const text = context.isError ? "recovered during review" : "rejected during review";
+					return { isError: !context.isError, content: [{ type: "text", text }] };
+				}
+				return observed;
 			},
 		},
 		(event) => {
@@ -62,6 +70,13 @@ it.each(fixtures.cases)("records final errors for $name", async (fixture) => {
 		undefined,
 		(_model, context) => {
 			const first = modelInputs.length === 0;
+			for (const message of context.messages) {
+				if (message.role === "toolResult") {
+					for (const item of message.content) {
+						if (item.type === "text") feedbackText.push(item.text);
+					}
+				}
+			}
 			modelInputs.push(context.messages.flatMap((message) => message.role === "toolResult"
 				? [{ id: message.toolCallId, error: message.isError }] : []));
 			const output = createAssistantMessageEventStream();
@@ -85,7 +100,7 @@ it.each(fixtures.cases)("records final errors for $name", async (fixture) => {
 	if (traceDir) {
 		mkdirSync(traceDir, { recursive: true });
 		const record = JSON.stringify({
-			fixture, executed, reports, resultMessages, modelInputs, elapsedMs, trace,
+			fixture, executed, reports, resultMessages, modelInputs, elapsedMs, trace, feedbackText,
 		}, null, 2);
 		writeFileSync(join(traceDir, `${fixture.name}.json`), `${record}\n`);
 	}
@@ -97,5 +112,6 @@ it.each(fixtures.cases)("records final errors for $name", async (fixture) => {
 		return { id, error: fixture.failures.includes(id) };
 	}));
 	expect(modelInputs).toEqual([[], resultMessages]);
+	if ("expectedFeedback" in fixture) expect(feedbackText).toEqual(fixture.expectedFeedback);
 	expect(reports).toEqual(fixture.failures);
 });

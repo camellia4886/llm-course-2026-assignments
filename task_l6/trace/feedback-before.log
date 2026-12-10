@@ -1,0 +1,35 @@
+
+ RUN  v4.1.12 <PI_SOURCE>/packages/agent
+
+ ✓ course-l6-Pjc4R7/tool-failure.test.ts > records final errors for 'original-status' 5ms
+ × course-l6-Pjc4R7/tool-failure.test.ts > records final errors for 'revised-status' 5ms
+   → expected [ 'call-2' ] to deeply equal [ 'call-1' ]
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  20:49:59
+   Duration  752ms (transform 441ms, setup 0ms, import 559ms, tests 11ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  course-l6-Pjc4R7/tool-failure.test.ts > records final errors for 'revised-status'
+AssertionError: expected [ 'call-2' ] to deeply equal [ 'call-1' ]
+
+- Expected
++ Received
+
+  [
+-   "call-1",
++   "call-2",
+  ]
+
+ ❯ course-l6-Pjc4R7/tool-failure.test.ts:116:18
+    114|  expect(modelInputs).toEqual([[], resultMessages]);
+    115|  if ("expectedFeedback" in fixture) expect(feedbackText).toEqual(fixtu…
+    116|  expect(reports).toEqual(fixture.failures);
+       |                  ^
+    117| });
+    118|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯

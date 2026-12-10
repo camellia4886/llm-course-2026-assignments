@@ -31,7 +31,7 @@
       }
     ]
   ],
-  "elapsedMs": 0.383,
+  "elapsedMs": 0.206,
   "trace": [
     {
       "stage": "tool_execution_start",
@@ -74,5 +74,8 @@
     {
       "stage": "agent_end"
     }
+  ],
+  "feedbackText": [
+    "42"
   ]
 }

@@ -42,7 +42,7 @@ for (const fixture of fixtures) {
 	const after = json(`after/${fixture.name}.json`);
 	assert.deepEqual(before.fixture, fixture);
 	assert.deepEqual(after.fixture, fixture);
-	for (const field of ["executed", "trace", "resultMessages", "modelInputs"]) {
+	for (const field of ["executed", "trace", "resultMessages", "modelInputs", "feedbackText"]) {
 		assert.deepEqual(before[field], after[field], fixture.name + " " + field);
 	}
 	const errors = after.trace.filter((e) => e.stage === "tool_execution_end" && e.error).map((e) => e.id).sort();
@@ -65,4 +65,20 @@ assert.deepEqual(normal.trace.slice(0, 2).map((e) => e.stage), ["tool_execution_
 assert.deepEqual(rejected.trace.slice(0, 2).map((e) => e.stage), ["tool_execution_start", "tool_execution_end"]);
 assert.equal(normal.trace[0].id, rejected.trace[0].id);
 assert.match(rejected.trace[1].content[0].text, /value: missing/);
-console.log(JSON.stringify({ filesVerified: entries.size, testCounts, totals, firstDivergence: ["execute", "tool_execution_end"] }, null, 2));
+assert.deepEqual([run.feedbackBefore.status, run.feedbackAfter.status], [1, 0]);
+const extra = JSON.parse(readFileSync(new URL("./feedback-fixtures.json", import.meta.url))).cases;
+for (const fixture of extra) {
+	const old = json(`feedback-before/${fixture.name}.json`);
+	const fixed = json(`feedback-after/${fixture.name}.json`);
+	for (const field of ["fixture", "executed", "trace", "resultMessages", "modelInputs", "feedbackText"]) {
+		assert.deepEqual(old[field], fixed[field], fixture.name + " " + field);
+	}
+	assert.deepEqual(fixed.fixture, fixture);
+	assert.deepEqual(fixed.executed, fixture.executed);
+	assert.deepEqual(fixed.modelInputs, [[], fixed.resultMessages]);
+	assert.deepEqual(fixed.modelInputs[1].filter((m) => m.error).map((m) => m.id), fixture.failures);
+	assert.deepEqual(fixed.feedbackText, fixture.expectedFeedback);
+	assert.deepEqual(old.reports, ["call-2"]);
+	assert.deepEqual(fixed.reports, fixture.failures);
+}
+console.log(JSON.stringify({ filesVerified: entries.size, testCounts, totals, feedbackCasesVerified: extra.length, firstDivergence: ["execute", "tool_execution_end"] }, null, 2));

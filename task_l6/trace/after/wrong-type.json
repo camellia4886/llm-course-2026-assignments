@@ -33,7 +33,7 @@
       }
     ]
   ],
-  "elapsedMs": 0.435,
+  "elapsedMs": 0.25,
   "trace": [
     {
       "stage": "tool_execution_start",
@@ -69,5 +69,8 @@
     {
       "stage": "agent_end"
     }
+  ],
+  "feedbackText": [
+    "Validation failed for tool \"echo\":\n  - value: expected string, got object\n\nReceived arguments:\n{\n  \"value\": {\n    \"text\": \"hello\"\n  }\n}"
   ]
 }

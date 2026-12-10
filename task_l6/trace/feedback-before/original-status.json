@@ -1,0 +1,136 @@
+{
+  "fixture": {
+    "name": "original-status",
+    "mode": "sequential",
+    "arguments": [
+      {
+        "value": "hello"
+      },
+      {
+        "value": "throw"
+      }
+    ],
+    "executed": [
+      "call-1",
+      "call-2"
+    ],
+    "failures": [
+      "call-2"
+    ],
+    "flipFinalStatus": false,
+    "expectedFeedback": [
+      "hello",
+      "controlled echo failure"
+    ]
+  },
+  "executed": [
+    "call-1",
+    "call-2"
+  ],
+  "reports": [
+    "call-2"
+  ],
+  "resultMessages": [
+    {
+      "id": "call-1",
+      "error": false
+    },
+    {
+      "id": "call-2",
+      "error": true
+    }
+  ],
+  "modelInputs": [
+    [],
+    [
+      {
+        "id": "call-1",
+        "error": false
+      },
+      {
+        "id": "call-2",
+        "error": true
+      }
+    ]
+  ],
+  "elapsedMs": 2.562,
+  "trace": [
+    {
+      "stage": "tool_execution_start",
+      "id": "call-1",
+      "content": {
+        "value": "hello"
+      }
+    },
+    {
+      "stage": "execute",
+      "id": "call-1"
+    },
+    {
+      "stage": "afterToolCall",
+      "id": "call-1",
+      "error": false
+    },
+    {
+      "stage": "tool_execution_end",
+      "id": "call-1",
+      "error": false,
+      "content": [
+        {
+          "type": "text",
+          "text": "hello"
+        }
+      ]
+    },
+    {
+      "stage": "toolResult",
+      "id": "call-1",
+      "error": false
+    },
+    {
+      "stage": "tool_execution_start",
+      "id": "call-2",
+      "content": {
+        "value": "throw"
+      }
+    },
+    {
+      "stage": "execute",
+      "id": "call-2"
+    },
+    {
+      "stage": "afterToolCall",
+      "id": "call-2",
+      "error": true
+    },
+    {
+      "stage": "tool_execution_end",
+      "id": "call-2",
+      "error": true,
+      "content": [
+        {
+          "type": "text",
+          "text": "controlled echo failure"
+        }
+      ]
+    },
+    {
+      "stage": "toolResult",
+      "id": "call-2",
+      "error": true
+    },
+    {
+      "stage": "turn_end"
+    },
+    {
+      "stage": "turn_end"
+    },
+    {
+      "stage": "agent_end"
+    }
+  ],
+  "feedbackText": [
+    "hello",
+    "controlled echo failure"
+  ]
+}

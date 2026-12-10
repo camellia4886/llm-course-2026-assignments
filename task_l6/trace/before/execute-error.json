@@ -35,7 +35,7 @@
       }
     ]
   ],
-  "elapsedMs": 0.357,
+  "elapsedMs": 0.237,
   "trace": [
     {
       "stage": "tool_execution_start",
@@ -78,5 +78,8 @@
     {
       "stage": "agent_end"
     }
+  ],
+  "feedbackText": [
+    "controlled echo failure"
   ]
 }

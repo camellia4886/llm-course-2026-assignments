@@ -19,7 +19,7 @@ for (const [file, hash] of Object.entries(manifest.sourceSha256)) {
 }
 mkdirSync(output);
 const staged = mkdtempSync(join(pkg, "course-l6-"));
-for (const file of ["fixtures.json", "observer.ts", "tool-failure.test.ts"]) {
+for (const file of ["fixtures.json", "feedback-fixtures.json", "observer.ts", "tool-failure.test.ts"]) {
 	copyFileSync(join(lab, file), join(staged, file));
 }
 
@@ -38,8 +38,8 @@ function run(name, executable, args, cwd, extraEnv = {}) {
 const vitest = join(pi, "node_modules", "vitest", "dist", "cli.js");
 const test = relative(pkg, join(staged, "tool-failure.test.ts")).replaceAll("\\", "/");
 const result = {};
-const runTests = (label, files, trace) => run(label, process.execPath,
-	[vitest, "run", ...files, "--reporter=verbose"], pkg, { L6_TRACE_DIR: trace });
+const runTests = (label, files, trace, suite = "original") => run(label, process.execPath,
+	[vitest, "run", ...files, "--reporter=verbose"], pkg, { L6_TRACE_DIR: trace, L6_SUITE: suite });
 result.upstream = runTests("upstream", ["test/agent-loop.test.ts"], "");
 const observer = join(staged, "observer.ts");
 const fixed = readFileSync(observer, "utf8").replaceAll("\r\n", "\n");
@@ -51,11 +51,13 @@ if (result.reverse.status !== 0 || readFileSync(observer, "utf8") === fixed) {
 	throw new Error("Could not reconstruct before variant");
 }
 result.before = runTests("before", [test], join(output, "before"));
+result.feedbackBefore = runTests("feedback-before", [test], join(output, "feedback-before"), "feedback");
 result.apply = run("apply", "git", ["apply", "--verbose", "--no-index", patch], staged, gitEnv);
 if (result.apply.status !== 0 || readFileSync(observer, "utf8").replaceAll("\r\n", "\n") !== fixed) {
 	throw new Error("Could not apply observer patch");
 }
 result.after = runTests("after", [test], join(output, "after"));
+result.feedbackAfter = runTests("feedback-after", [test], join(output, "feedback-after"), "feedback");
 writeFileSync(join(output, "runs.json"), JSON.stringify(result, null, 2) + "\n");
 
 const fixtures = JSON.parse(readFileSync(join(lab, "fixtures.json"), "utf8")).cases;
@@ -63,7 +65,7 @@ const summary = fixtures.map(({ name, failures }) => {
 	const read = (phase) => JSON.parse(readFileSync(join(output, phase, name + ".json"), "utf8"));
 	const before = read("before");
 	const after = read("after");
-	for (const key of ["executed", "resultMessages", "modelInputs", "trace"]) {
+	for (const key of ["executed", "resultMessages", "modelInputs", "trace", "feedbackText"]) {
 		if (JSON.stringify(before[key]) !== JSON.stringify(after[key])) {
 			throw new Error(name + ": different underlying trace field " + key);
 		}
@@ -74,6 +76,7 @@ const summary = fixtures.map(({ name, failures }) => {
 	};
 });
 writeFileSync(join(output, "summary.json"), JSON.stringify(summary, null, 2) + "\n");
-if (result.upstream.status !== 0 || result.before.status !== 1 || result.after.status !== 0) {
+if (result.upstream.status !== 0 || result.before.status !== 1 || result.after.status !== 0 ||
+	result.feedbackBefore.status !== 1 || result.feedbackAfter.status !== 0) {
 	throw new Error("Unexpected test exit status. Inspect the logs.");
 }
