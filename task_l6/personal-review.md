@@ -24,4 +24,6 @@
 - 两到三条取舍和相应证据
 - 自评分（满分 20 分）及理由
 
+各自在实验包副本的 `fixtures.json` 追加一个唯一名称的用例。运行 `node replay.mjs PI_SOURCE NEW_OUTPUT_DIRECTORY` 后，打开输出目录中 `before/<用例名>.json` 和 `after/<用例名>.json` 核对原预测。预测与实测有差异时，保留首次日志、说明对应源码，再修订预期，用另一个输出目录复跑。PowerShell 可用 `Get-FileHash -Algorithm SHA256 <轨迹路径>` 记录证据哈希。
+
 课程固定套件的记录来自小组实验脚本，可用作导航与复算材料。个人栏目等待各人独立确认。

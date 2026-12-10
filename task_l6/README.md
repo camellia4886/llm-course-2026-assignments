@@ -26,7 +26,11 @@ node task_l6/replay.mjs pi-l6 l6-replay
 | `trace/summary.json`、`trace/runs.json` | 逐例统计与本次进程耗时 |
 | `trace/exploration-number.json` | 初期把数字输入预判为失败的反例轨迹 |
 | `trace/SHA256SUMS` | 交付证据文件校验清单 |
+| `trace/p188-upstream.log` | 按 P188 备注单独筛选参数准备原始用例 |
+| `验收索引.md`、`verify-evidence.mjs` | 课件评分项对应证据，离线检查哈希及逐调用结论 |
 | `personal-review.md` | A、B 独立验证、技术取舍及自评记录表 |
+
+解压后可先执行 `node verify-evidence.mjs`。此命令只读取随包证据，不安装依赖。脚本逐条检查哈希、通过数、首次分歧和补丁前后各调用的反馈。
 
 最终 `isError=true` 的调用有 7 次，旧观测器捕获 3 次，新观测器捕获 7 次。13 次工具请求中执行体实际进入 9 次。补丁前后逐事件比较，执行 ID、事件内容、结果消息顺序及第二轮提供给替身模型的结果完全相同。耗时为单次测量，包含测试进程启动，不能作为性能结论。每个观测实例仅服务一次运行，按该运行内的工具调用 ID 统计。实验覆盖顶层调用，外部工具、嵌套调用和持久化上报未纳入。
 
