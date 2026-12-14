@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { evaluate } from "./evaluate.mjs";
+import { checkExample } from "./assisted-example.mjs";
 
 const evidence = fileURLToPath(new URL("./trace/", import.meta.url));
 const read = (file) => readFileSync(join(evidence, file));
@@ -146,4 +147,5 @@ assert.deepEqual(complete.totals, {
 	after: { exactCases: 18, hits: 24, misses: 0, falseAlarms: 0 },
 });
 console.log(JSON.stringify({ filesVerified: entries.size, testCounts, baseline: totals, allCases: complete.totals, feedbackCasesVerified: extra.length,
-	personalCasesVerified: personal.length, firstDivergence: ["execute", "tool_execution_end"] }, null, 2));
+	personalCasesVerified: personal.length, assistedExample: checkExample(join(evidence, "assisted")),
+	firstDivergence: ["execute", "tool_execution_end"] }, null, 2));

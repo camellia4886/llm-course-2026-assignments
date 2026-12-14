@@ -1,0 +1,4 @@
+{
+  "source": "Pi 的 packages/agent/src/agent-loop.ts 中，executeToolCallsSequential（L540）在 L561 分流即时结果。prepareToolCall（L708）于 L736 调用 validateToolArguments，转换配置见 packages/ai/src/utils/validation.ts L15。执行后的结果由 finalizeExecutedToolCall（L862）处理，两条路径经 emitToolExecutionEnd（L922）和 createToolResultMessage（L933）形成终态和反馈。校验对照点为 task_l6/observer.ts L12。",
+  "recordedAt": "2026-12-14T08:59:24.963Z"
+}

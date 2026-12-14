@@ -4,10 +4,12 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmdirSync, unlinkSy
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { evaluate } from "./evaluate.mjs";
+import { exampleFixture, checkExample } from "./assisted-example.mjs";
 
-const personal = process.argv.length === 5 && process.argv[4] === "--personal";
+const example = process.argv.length === 5 && process.argv[4] === "--example";
+const personal = example || (process.argv.length === 5 && process.argv[4] === "--personal");
 if (process.argv.length !== 4 && !personal) {
-	throw new Error("Usage: node replay.mjs PI_SOURCE NEW_OUTPUT_DIRECTORY [--personal]");
+	throw new Error("Usage: node replay.mjs PI_SOURCE NEW_OUTPUT_DIRECTORY [--personal | --example]");
 }
 const pi = resolve(process.argv[2]);
 const output = resolve(process.argv[3]);
@@ -20,7 +22,9 @@ for (const [file, hash] of Object.entries(manifest.sourceSha256)) {
 	if (actual !== hash) throw new Error("Unexpected Pi source file: " + file);
 }
 mkdirSync(output);
-const session = personal ? await (await import("./personal-check.mjs")).predict(output) : null;
+const session = example
+	? { fixture: exampleFixture(), review: () => console.log(checkExample(output)) }
+	: personal ? await (await import("./personal-check.mjs")).predict(output) : null;
 const staged = mkdtempSync(join(pkg, "course-l6-"));
 const inputs = ["fixtures.json", "feedback-fixtures.json", "personal-fixtures.json", "termination-fixtures.json",
 	"observer.ts", "tool-failure.test.ts"];
