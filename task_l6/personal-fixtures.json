@@ -1,0 +1,8 @@
+{
+  "cases": [
+    {"name":"scalar","mode":"sequential","arguments":[{"value":"hello,world"}],"executed":["call-1"],"failures":[]},
+    {"name":"array","mode":"sequential","arguments":[{"value":["hello","world"]}],"executed":[],"failures":["call-1"]},
+    {"name":"order-one","mode":"parallel","arguments":[{},{"value":"throw"},{"value":"ok"},{"value":{"x":1}}],"executed":["call-2","call-3"],"failures":["call-1","call-2","call-4"]},
+    {"name":"order-two","mode":"parallel","arguments":[{"value":"throw"},{"value":"ok"},{"value":{"x":1}},{}],"executed":["call-1","call-2"],"failures":["call-1","call-3","call-4"]}
+  ]
+}

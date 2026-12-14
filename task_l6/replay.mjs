@@ -19,7 +19,7 @@ for (const [file, hash] of Object.entries(manifest.sourceSha256)) {
 }
 mkdirSync(output);
 const staged = mkdtempSync(join(pkg, "course-l6-"));
-for (const file of ["fixtures.json", "feedback-fixtures.json", "observer.ts", "tool-failure.test.ts"]) {
+for (const file of ["fixtures.json", "feedback-fixtures.json", "personal-fixtures.json", "observer.ts", "tool-failure.test.ts"]) {
 	copyFileSync(join(lab, file), join(staged, file));
 }
 
@@ -52,12 +52,14 @@ if (result.reverse.status !== 0 || readFileSync(observer, "utf8") === fixed) {
 }
 result.before = runTests("before", [test], join(output, "before"));
 result.feedbackBefore = runTests("feedback-before", [test], join(output, "feedback-before"), "feedback");
+result.personalBefore = runTests("personal-before", [test], join(output, "personal-before"), "personal");
 result.apply = run("apply", "git", ["apply", "--verbose", "--no-index", patch], staged, gitEnv);
 if (result.apply.status !== 0 || readFileSync(observer, "utf8").replaceAll("\r\n", "\n") !== fixed) {
 	throw new Error("Could not apply observer patch");
 }
 result.after = runTests("after", [test], join(output, "after"));
 result.feedbackAfter = runTests("feedback-after", [test], join(output, "feedback-after"), "feedback");
+result.personalAfter = runTests("personal-after", [test], join(output, "personal-after"), "personal");
 writeFileSync(join(output, "runs.json"), JSON.stringify(result, null, 2) + "\n");
 
 const fixtures = JSON.parse(readFileSync(join(lab, "fixtures.json"), "utf8")).cases;
@@ -77,6 +79,7 @@ const summary = fixtures.map(({ name, failures }) => {
 });
 writeFileSync(join(output, "summary.json"), JSON.stringify(summary, null, 2) + "\n");
 if (result.upstream.status !== 0 || result.before.status !== 1 || result.after.status !== 0 ||
-	result.feedbackBefore.status !== 1 || result.feedbackAfter.status !== 0) {
+	result.feedbackBefore.status !== 1 || result.feedbackAfter.status !== 0 ||
+	result.personalBefore.status !== 1 || result.personalAfter.status !== 0) {
 	throw new Error("Unexpected test exit status. Inspect the logs.");
 }

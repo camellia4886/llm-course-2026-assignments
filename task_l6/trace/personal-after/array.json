@@ -1,0 +1,78 @@
+{
+  "fixture": {
+    "name": "array",
+    "mode": "sequential",
+    "arguments": [
+      {
+        "value": [
+          "hello",
+          "world"
+        ]
+      }
+    ],
+    "executed": [],
+    "failures": [
+      "call-1"
+    ]
+  },
+  "executed": [],
+  "reports": [
+    "call-1"
+  ],
+  "resultMessages": [
+    {
+      "id": "call-1",
+      "error": true
+    }
+  ],
+  "modelInputs": [
+    [],
+    [
+      {
+        "id": "call-1",
+        "error": true
+      }
+    ]
+  ],
+  "elapsedMs": 0.704,
+  "trace": [
+    {
+      "stage": "tool_execution_start",
+      "id": "call-1",
+      "content": {
+        "value": [
+          "hello",
+          "world"
+        ]
+      }
+    },
+    {
+      "stage": "tool_execution_end",
+      "id": "call-1",
+      "error": true,
+      "content": [
+        {
+          "type": "text",
+          "text": "Validation failed for tool \"echo\":\n  - value: expected string, got array\n\nReceived arguments:\n{\n  \"value\": [\n    \"hello\",\n    \"world\"\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "stage": "toolResult",
+      "id": "call-1",
+      "error": true
+    },
+    {
+      "stage": "turn_end"
+    },
+    {
+      "stage": "turn_end"
+    },
+    {
+      "stage": "agent_end"
+    }
+  ],
+  "feedbackText": [
+    "Validation failed for tool \"echo\":\n  - value: expected string, got array\n\nReceived arguments:\n{\n  \"value\": [\n    \"hello\",\n    \"world\"\n  ]\n}"
+  ]
+}

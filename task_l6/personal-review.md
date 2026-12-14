@@ -1,29 +1,35 @@
-# L6 小组成员个人核验记录
+# L6 个人验证与技术取舍
 
-课件 P193–194 要求每人完成代码导航和一项新条件验证，提交 2–3 条关键取舍并独立自评 20 分，汇入 Word 报告最后一节。以下为分工和操作入口，姓名、本人预测、实测记录、技术取舍及自评分由各人填写。
+单人项目覆盖 Pi 源码走读、受控失败、观测器补丁、回归、架构对读与报告。下面两项新条件由 Codex 在固定版本的真实 Pi 循环中代跑，输入与预期见 [个人夹具](personal-fixtures.json)。提交人按 P193–194 核对源码、复验并填写 Word 第 9 页的自评。
 
-## 成员 A · 源码研读与故障定位
+## 参数类型改变后工具会执行吗
 
-1. 在 `packages/agent/src/agent-loop.ts` 定位 `prepareToolCall`、`executeToolCallsSequential` 和 `emitToolExecutionEnd`，标出错误出口。
-2. 选择未包含在小组固定表中的输入，例如 `{value: ["hello", "world"]}`。先预测是否进入执行体、是否进入后置回调以及是否生成错误结果。
-3. 将用例加入本地夹具的副本，写入自己预测的执行 ID、失败 ID。运行同一入口，记录命令、首个分歧、轨迹及哈希。预测错误时保留原断言和修订后的断言。
-4. 记录 2–3 项经本人源码或运行决策的取舍，至少一项说明为何修改建议或修正原预测。
+路径从 [prepareToolCall](https://github.com/earendil-works/pi/blob/faac585884ae2c013a6b1400f3e9e77f10b34bac/packages/agent/src/agent-loop.ts#L708-L792) 到 validateToolArguments。保留工具名 echo、调用 ID call-1 和顺序模式。预测字符串进入执行体一次，双元素数组在校验阶段退出。
 
-## 成员 B · 观测器改造与回归
+| value | 实际执行 | 后置回调 | 旧版登记 | 修复版登记 |
+|---|---:|---:|---|---|
+| `"hello,world"` | 1 | 1 | 无 | 无 |
+| `["hello","world"]` | 0 | 0 | 无 | call-1 |
 
-1. 定位 `executeToolCallsParallel`、`emitToolExecutionEnd` 和课程的失败 ID 记录位置。
-2. 在本地副本增加一个新条件。可在同批中放入两个校验失败和一个执行失败，调整请求顺序，并分别预测终态 ID 集合、执行次数及消息顺序。
-3. 跑补丁前后，按 ID 核对遗漏和重复。贴出失败断言、修复后断言以及对应的轨迹路径和哈希。
-4. 记录 2–3 项经本人源码或运行决策的取舍，至少一项说明为何修改建议或修正原预测。
+数组请求在开始事件后直接出现错误终态。模型下一轮收到 `expected string, got array`。该请求在工具执行前被拒绝。对照见 [字符串](trace/personal-after/scalar.json)、[数组原版](trace/personal-before/array.json)、[数组修复版](trace/personal-after/array.json)。
 
-## 两人分别填写
+## 同一批请求重排会怎样
 
-- 姓名和实际完成的故障追踪或改动
-- 独立输入、原预测及代码理由
-- 执行命令、实际结果、轨迹路径及哈希
-- 两到三条取舍和相应证据
-- 自评分（满分 20 分）及理由
+在 [executeToolCallsParallel](https://github.com/earendil-works/pi/blob/faac585884ae2c013a6b1400f3e9e77f10b34bac/packages/agent/src/agent-loop.ts#L592-L655) 中准备调用。每批含缺字段、执行抛错、成功和对象类型错误。第二批把首项移动到末尾。两批均预测进入工具 2 次、失败 3 次，下一轮按原请求顺序接收结果。表内数字为 call- 的后缀。
 
-各自在实验包副本的 `fixtures.json` 追加一个唯一名称的用例。运行 `node replay.mjs PI_SOURCE NEW_OUTPUT_DIRECTORY` 后，打开输出目录中 `before/<用例名>.json` 和 `after/<用例名>.json` 核对原预测。预测与实测有差异时，保留首次日志、说明对应源码，再修订预期，用另一个输出目录复跑。PowerShell 可用 `Get-FileHash -Algorithm SHA256 <轨迹路径>` 记录证据哈希。
+| 条件 | 实际执行 ID | 终态到达顺序 | 旧版失败 ID | 修复版失败 ID | 下一轮消息顺序 |
+|---|---|---|---|---|---|
+| [order-one](trace/personal-after/order-one.json) | 2、3 | 1、4、2、3 | 2 | 1、2、4 | 1、2、3、4 |
+| [order-two](trace/personal-after/order-two.json) | 1、2 | 3、4、1、2 | 1 | 1、3、4 | 1、2、3、4 |
 
-课程固定套件的记录来自小组实验脚本，可用作导航与复算材料。个人栏目等待各人独立确认。
+旧版只记录进入执行体后抛错的请求，位置改变时 ID 从 call-2 移到 call-1。修复版在每批记录 3 个错误 ID。每个请求各有一条工具结束事件，返回给模型的四条消息都按请求顺序排列。
+
+## 三条技术取舍
+
+1. 修正“类型不同就拒绝”的预判。数字 42 可转换，双元素数组触发拒绝。分别用执行计数和下一轮实际反馈判断转换结果。[数字反例](trace/exploration-number.json)
+2. 用最终事件的 isError 统计失败。执行后回调缺少校验失败，还可能改写最终状态。比较两版对同一失败 ID 的登记。[最小补丁](observer.patch) · [状态改写对照](trace/feedback-after/revised-status.json)
+3. 调用归属按 ID 核对，消息序列按请求顺序核对。并行下的终态到达顺序可变，断言逐 ID 的结束次数、错误集合和返回消息顺序。[测试断言](tool-failure.test.ts)
+
+## 复验
+
+在解压后的实验材料根目录执行 `node replay.mjs pi-l6 solo-replay`，其中 pi-l6 为按 README 安装好依赖的固定源码目录，输出目录使用新名称。运行 `node verify-evidence.mjs` 可离线核对交付包。原始日志见 [修复前 1/4](trace/personal-before.log)、[修复后 4/4](trace/personal-after.log)，完整哈希见 [SHA256SUMS](trace/SHA256SUMS)。

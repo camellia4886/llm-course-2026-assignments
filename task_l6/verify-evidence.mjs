@@ -81,4 +81,29 @@ for (const fixture of extra) {
 	assert.deepEqual(old.reports, ["call-2"]);
 	assert.deepEqual(fixed.reports, fixture.failures);
 }
-console.log(JSON.stringify({ filesVerified: entries.size, testCounts, totals, feedbackCasesVerified: extra.length, firstDivergence: ["execute", "tool_execution_end"] }, null, 2));
+assert.deepEqual([run.personalBefore.status, run.personalAfter.status], [1, 0]);
+const personal = JSON.parse(readFileSync(new URL("./personal-fixtures.json", import.meta.url))).cases;
+assert.deepEqual(personal.map((test) => test.name), ["scalar", "array", "order-one", "order-two"]);
+for (const fixture of personal) {
+	const before = json(`personal-before/${fixture.name}.json`);
+	const after = json(`personal-after/${fixture.name}.json`);
+	for (const field of ["fixture", "executed", "trace", "resultMessages", "modelInputs", "feedbackText"]) {
+		assert.deepEqual(before[field], after[field], fixture.name + " " + field);
+	}
+	assert.deepEqual(after.fixture, fixture);
+	assert.deepEqual(after.executed, fixture.executed);
+	const callbacks = before.trace.filter((event) => event.stage === "afterToolCall");
+	assert.deepEqual(callbacks.map((event) => event.id).sort(), fixture.executed);
+	assert.deepEqual(before.reports, callbacks.filter((event) => event.error).map((event) => event.id).sort());
+	const requests = fixture.arguments.map((_, index) => `call-${index + 1}`);
+	const ends = after.trace.filter((event) => event.stage === "tool_execution_end");
+	assert.deepEqual(ends.map((event) => event.id).sort(), requests);
+	assert.deepEqual(ends.filter((event) => event.error).map((event) => event.id).sort(), fixture.failures);
+	assert.deepEqual(after.reports, fixture.failures);
+	assert.deepEqual(after.resultMessages, requests.map((id) => ({ id, error: fixture.failures.includes(id) })));
+	assert.deepEqual(after.modelInputs, [[], after.resultMessages]);
+}
+assert.match(json("personal-after/array.json").feedbackText[0], /expected string, got array/);
+assert.deepEqual(json("personal-after/scalar.json").feedbackText, ["hello,world"]);
+console.log(JSON.stringify({ filesVerified: entries.size, testCounts, totals, feedbackCasesVerified: extra.length,
+	personalCasesVerified: personal.length, firstDivergence: ["execute", "tool_execution_end"] }, null, 2));

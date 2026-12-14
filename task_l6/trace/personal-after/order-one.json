@@ -1,0 +1,205 @@
+{
+  "fixture": {
+    "name": "order-one",
+    "mode": "parallel",
+    "arguments": [
+      {},
+      {
+        "value": "throw"
+      },
+      {
+        "value": "ok"
+      },
+      {
+        "value": {
+          "x": 1
+        }
+      }
+    ],
+    "executed": [
+      "call-2",
+      "call-3"
+    ],
+    "failures": [
+      "call-1",
+      "call-2",
+      "call-4"
+    ]
+  },
+  "executed": [
+    "call-2",
+    "call-3"
+  ],
+  "reports": [
+    "call-1",
+    "call-2",
+    "call-4"
+  ],
+  "resultMessages": [
+    {
+      "id": "call-1",
+      "error": true
+    },
+    {
+      "id": "call-2",
+      "error": true
+    },
+    {
+      "id": "call-3",
+      "error": false
+    },
+    {
+      "id": "call-4",
+      "error": true
+    }
+  ],
+  "modelInputs": [
+    [],
+    [
+      {
+        "id": "call-1",
+        "error": true
+      },
+      {
+        "id": "call-2",
+        "error": true
+      },
+      {
+        "id": "call-3",
+        "error": false
+      },
+      {
+        "id": "call-4",
+        "error": true
+      }
+    ]
+  ],
+  "elapsedMs": 0.518,
+  "trace": [
+    {
+      "stage": "tool_execution_start",
+      "id": "call-1",
+      "content": {}
+    },
+    {
+      "stage": "tool_execution_end",
+      "id": "call-1",
+      "error": true,
+      "content": [
+        {
+          "type": "text",
+          "text": "Validation failed for tool \"echo\":\n  - value: missing\n\nReceived arguments:\n{}"
+        }
+      ]
+    },
+    {
+      "stage": "tool_execution_start",
+      "id": "call-2",
+      "content": {
+        "value": "throw"
+      }
+    },
+    {
+      "stage": "tool_execution_start",
+      "id": "call-3",
+      "content": {
+        "value": "ok"
+      }
+    },
+    {
+      "stage": "tool_execution_start",
+      "id": "call-4",
+      "content": {
+        "value": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "stage": "tool_execution_end",
+      "id": "call-4",
+      "error": true,
+      "content": [
+        {
+          "type": "text",
+          "text": "Validation failed for tool \"echo\":\n  - value: expected string, got object\n\nReceived arguments:\n{\n  \"value\": {\n    \"x\": 1\n  }\n}"
+        }
+      ]
+    },
+    {
+      "stage": "execute",
+      "id": "call-2"
+    },
+    {
+      "stage": "execute",
+      "id": "call-3"
+    },
+    {
+      "stage": "afterToolCall",
+      "id": "call-2",
+      "error": true
+    },
+    {
+      "stage": "afterToolCall",
+      "id": "call-3",
+      "error": false
+    },
+    {
+      "stage": "tool_execution_end",
+      "id": "call-2",
+      "error": true,
+      "content": [
+        {
+          "type": "text",
+          "text": "controlled echo failure"
+        }
+      ]
+    },
+    {
+      "stage": "tool_execution_end",
+      "id": "call-3",
+      "error": false,
+      "content": [
+        {
+          "type": "text",
+          "text": "ok"
+        }
+      ]
+    },
+    {
+      "stage": "toolResult",
+      "id": "call-1",
+      "error": true
+    },
+    {
+      "stage": "toolResult",
+      "id": "call-2",
+      "error": true
+    },
+    {
+      "stage": "toolResult",
+      "id": "call-3",
+      "error": false
+    },
+    {
+      "stage": "toolResult",
+      "id": "call-4",
+      "error": true
+    },
+    {
+      "stage": "turn_end"
+    },
+    {
+      "stage": "turn_end"
+    },
+    {
+      "stage": "agent_end"
+    }
+  ],
+  "feedbackText": [
+    "Validation failed for tool \"echo\":\n  - value: missing\n\nReceived arguments:\n{}",
+    "controlled echo failure",
+    "ok",
+    "Validation failed for tool \"echo\":\n  - value: expected string, got object\n\nReceived arguments:\n{\n  \"value\": {\n    \"x\": 1\n  }\n}"
+  ]
+}

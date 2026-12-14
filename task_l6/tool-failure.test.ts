@@ -7,6 +7,7 @@ import { runAgentLoop } from "../src/agent-loop.ts";
 import type { AgentTool } from "../src/types.ts";
 import fixtures from "./fixtures.json";
 import feedbackFixtures from "./feedback-fixtures.json";
+import personalFixtures from "./personal-fixtures.json";
 import { createToolFailureObserver } from "./observer.ts";
 
 const model: Model<"openai-responses"> = {
@@ -17,7 +18,12 @@ const model: Model<"openai-responses"> = {
 const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, totalTokens: 0, cost: { ...model.cost, total: 0 } };
 const parameters = obj({ value: str() });
 
-const cases = process.env.L6_SUITE === "feedback" ? feedbackFixtures.cases : fixtures.cases;
+function selectCases(suite: string | undefined) {
+	if (suite === "personal") return personalFixtures.cases;
+	if (suite === "feedback") return feedbackFixtures.cases;
+	return fixtures.cases;
+}
+const cases = selectCases(process.env.L6_SUITE);
 it.each(cases)("records final errors for $name", async (fixture) => {
 	const observer = createToolFailureObserver();
 	const trace: Array<{ stage: string; id?: string; error?: boolean; content?: unknown }> = [];
@@ -112,6 +118,12 @@ it.each(cases)("records final errors for $name", async (fixture) => {
 		return { id, error: fixture.failures.includes(id) };
 	}));
 	expect(modelInputs).toEqual([[], resultMessages]);
+	if (process.env.L6_SUITE === "personal") {
+		const callbacks = trace.filter((e) => e.stage === "afterToolCall").map((e) => e.id);
+		expect(callbacks.sort()).toEqual(fixture.executed);
+		if (fixture.name === "array") expect(feedbackText[0]).toContain("expected string, got array");
+		if (fixture.name === "scalar") expect(feedbackText).toEqual(["hello,world"]);
+	}
 	if ("expectedFeedback" in fixture) expect(feedbackText).toEqual(fixture.expectedFeedback);
 	expect(reports).toEqual(fixture.failures);
 });
