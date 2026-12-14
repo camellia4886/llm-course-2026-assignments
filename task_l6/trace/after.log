@@ -1,15 +1,15 @@
 
  RUN  v4.1.12 <PI_SOURCE>/packages/agent
 
- ✓ course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'normal' 7ms
- ✓ course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'missing' 2ms
- ✓ course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'coerced-number' 1ms
- ✓ course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'wrong-type' 1ms
- ✓ course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'execute-error' 1ms
- ✓ course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'mixed-sequential' 1ms
- ✓ course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'mixed-parallel' 2ms
+ ✓ course-l6-fKYwTQ/tool-failure.test.ts > records final errors for 'normal' 5ms
+ ✓ course-l6-fKYwTQ/tool-failure.test.ts > records final errors for 'missing' 2ms
+ ✓ course-l6-fKYwTQ/tool-failure.test.ts > records final errors for 'coerced-number' 2ms
+ ✓ course-l6-fKYwTQ/tool-failure.test.ts > records final errors for 'wrong-type' 2ms
+ ✓ course-l6-fKYwTQ/tool-failure.test.ts > records final errors for 'execute-error' 1ms
+ ✓ course-l6-fKYwTQ/tool-failure.test.ts > records final errors for 'mixed-sequential' 1ms
+ ✓ course-l6-fKYwTQ/tool-failure.test.ts > records final errors for 'mixed-parallel' 1ms
 
  Test Files  1 passed (1)
       Tests  7 passed (7)
-   Start at  16:34:30
-   Duration  859ms (transform 505ms, setup 0ms, import 636ms, tests 16ms, environment 0ms)
+   Start at  16:52:31
+   Duration  854ms (transform 500ms, setup 0ms, import 627ms, tests 15ms, environment 0ms)

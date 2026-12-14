@@ -10,5 +10,8 @@
     "package-lock.json": "c4d229ab0a1a17106c4d570f18e8406762cf0c706c21c4d07d91167d16ef535a",
     "packages/agent/src/agent-loop.ts": "a2c7dc92644bae8655a263e1f5b6ecca6a0d3057002f978e709ed27ec8dd5a92",
     "packages/agent/test/agent-loop.test.ts": "eb766af0aac26afb16956811a235ec6d83a73f1948c5cdb14fb004522478dc86"
-  }
+  },
+  "typescript": "7.0.2",
+  "biome": "2.3.5",
+  "modelInput": "Fixed in-memory tool calls via a local response stream. No model service or API credentials required."
 }

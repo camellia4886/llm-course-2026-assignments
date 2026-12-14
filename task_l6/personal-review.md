@@ -52,6 +52,19 @@
 
 在解压后的实验材料根目录执行 `node replay.mjs pi-l6 l6-replay`，其中 pi-l6 为按 README 安装好依赖的固定源码目录，输出目录使用新名称。运行 `node verify-evidence.mjs` 可离线核对交付包。原始日志见 [修复前 1/4](trace/personal-before.log)、[修复后 4/4](trace/personal-after.log)，完整哈希见 [SHA256SUMS](trace/SHA256SUMS)。
 
+## 独立变体验证
+
+按 [README](README.md) 准备环境，用 `node replay.mjs pi-l6 ../l6-personal --personal` 从附件目录开始。建议预留 6–8 分钟。前 1–2 分钟独立预测并写下理由，随后查源码，重放、核对并解释。输出目录内按以下顺序保留证据。
+
+| 阶段 | 记录 |
+|---|---|
+| 新输入及独立预测 | question.json、prediction.json |
+| 代码定位 | navigation.json |
+| 新旧结果 | personal-before/variant.json、personal-after/variant.json、comparison.md |
+| 结果解释与两项自评 | review.md |
+
+此项练习与固定回归分开。正式报告中的预设案例用于说明判断方法，独立作答需由本人完成。自评按独立预测与代码定位 10 分、辅助复验与结果解释 10 分汇总。
+
 ## 个人自评参考
 
 建议 18/20。参数误判有反例，调用归属和批次终止有受控对照，关键判断可由固定提交和逐项轨迹复查。预设夹具不能证明本人面对陌生输入时独立完成预测与定位的能力，因此建议保留 2 分。该分值为建议，依据课件 P194 由本人核定。

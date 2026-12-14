@@ -16,6 +16,16 @@
 
 [总表与逐例明细](trace/all-results.json)按实验组、用例和调用 ID 匹配。逐例核对夹具预期、工具终态和循环返回结果。存在下一轮时再核对模型输入。旧版正确记录 6 次，漏记 9 次参数拒绝、8 次前置拒绝和 1 次被回调改写的失败，另误报 1 次。修复版正确记录 24 次，漏报和误报均为 0。两版底层执行与反馈轨迹相同。上游测试另计，P188 单独筛选的用例已包含在 40 项中。
 
+## 个人独立验证
+
+课程 18 例使用固定输入。个人模式单独生成新的四请求组合，先保存独立预测，再重放同一变体的旧版和修复版。两种模式使用同一个入口，个人结果单独保存。请先按下节准备 Pi 和依赖。在解压后的实验材料目录执行以下命令，输出目录需使用新名称。
+
+```sh
+node replay.mjs pi-l6 ../l6-personal --personal
+```
+
+程序先记录请求编号、预测与理由，再提示定位源码。运行后请查看两版轨迹，解释差异，按课件 P194 备注分别给独立预测与代码定位、辅助复验与结果解释打分，每项 10 分。最终记录见输出目录中的 `review.md`。记录只写入本机，不自动上传。使用管道输入的测试记录会明确标注为自动化检查。
+
 ## 一次复现
 
 在具备 Git、Node.js 24.22.3、npm 11.6.2 的工作区执行。准备 Pi 源码时，Windows Git 可用 `git -c core.autocrlf=false clone` 保留源文件换行；也可解压固定提交的 GitHub 源码归档。依赖准备需要访问 npm。测试本身使用替身流，不需要模型凭据、API 或 GPU。
@@ -27,7 +37,7 @@ npm --prefix pi-l6 ci --ignore-scripts --no-audit --no-fund
 node task_l6/replay.mjs pi-l6 l6-replay
 ```
 
-从实验材料 ZIP 解压后，在包含 `replay.mjs` 的目录运行时，把命令中的 `task_l6/replay.mjs` 改为 `replay.mjs`。输出目录应尚不存在。脚本验证锁文件及两份上游代码的 SHA-256（LF），复制课程夹具至 Pi 的临时子目录，先运行原始定向套件，再以反向与正向补丁重放原版与修复版，最后按 Pi 配置运行 Biome。四个旧版套件的退出码均应为 1，保留对应失败断言。修复后均应为 0，重放脚本整体返回 0。每次使用独立临时名称，保留日志和临时代码便于复查。独立从 Pi 的 `packages/agent` 运行官方定向测试的命令为 `node ../../node_modules/vitest/dist/cli.js run test/agent-loop.test.ts --reporter=verbose`。
+从实验材料 ZIP 解压后，在包含 `replay.mjs` 的目录运行时，把命令中的 `task_l6/replay.mjs` 改为 `replay.mjs`。输出目录应尚不存在。脚本验证锁文件及两份上游代码的 SHA-256（LF），复制课程夹具至 Pi 的临时子目录，先运行原始定向套件，再以反向与正向补丁重放原版与修复版，最后按 Pi 配置检查 TypeScript 类型并运行 Biome。四个旧版套件的退出码均应为 1，保留对应失败断言。修复后均应为 0，重放脚本整体返回 0。每次使用独立临时目录，保留输出目录内的日志和轨迹。脚本退出时清理本次生成的测试副本。独立从 Pi 的 `packages/agent` 运行官方定向测试的命令为 `node ../../node_modules/vitest/dist/cli.js run test/agent-loop.test.ts --reporter=verbose`。
 
 | 产物 | 可核对内容 |
 |---|---|
@@ -35,7 +45,7 @@ node task_l6/replay.mjs pi-l6 l6-replay
 | `fixtures.json`、`tool-failure.test.ts` | 固定参数、模式、预期执行 ID 和错误 ID |
 | `observer.patch`、`observer.ts` | 可反向重建的最小补丁与修复后的实现 |
 | `trace/all-results.json`、`evaluate.mjs` | 全部 18 例的旧版、修复版、预期和漏报误报明细 |
-| `trace/scoped-lint.log` | Biome 检查观测器和测试文件 |
+| `trace/scoped-typecheck.log`、`trace/scoped-lint.log` | 按 Pi 配置对观测器和测试执行 TypeScript 类型检查与 Biome 检查 |
 | `termination-fixtures.json`、`trace/termination-after/` | 终止标记组合、预测轮数和返回结果 |
 | `trace/upstream.log` | 原始套件 40/40 |
 | `trace/before.log`、`trace/after.log` | 同一课程套件补丁前 3/7，补丁后 7/7 |
@@ -48,6 +58,10 @@ node task_l6/replay.mjs pi-l6 l6-replay
 | `personal-review.md`、`personal-fixtures.json` | 个人验证的预期、技术取舍与证据路径 |
 
 解压后可先执行 `node verify-evidence.mjs`。此命令只读取随包证据，不安装依赖。脚本逐条检查哈希、通过数、首次分歧和补丁前后各调用的反馈。
+
+## 从官方用例到本次测试
+
+[上游定向测试](https://github.com/earendil-works/pi/blob/faac585884ae2c013a6b1400f3e9e77f10b34bac/packages/agent/test/agent-loop.test.ts#L646-L718) 让 edit 工具把 oldText 和 newText 组装为 edits 数组，并用执行体收到的内容验证参数准备。本实验改用单字段 echo，以隔离校验拒绝和执行异常。数字 42 进入执行体，终态内容和下一轮反馈都必须是字符串 "42"。即使新旧两版同时返回相同的错误文本，离线校验仍会失败。
 
 ## 基础回归与个人验证
 

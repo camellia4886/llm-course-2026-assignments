@@ -1,19 +1,19 @@
 
  RUN  v4.1.12 <PI_SOURCE>/packages/agent
 
- ✓ course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'original-status' 6ms
- × course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'revised-status' 6ms
+ ✓ course-l6-fKYwTQ/tool-failure.test.ts > records final errors for 'original-status' 5ms
+ × course-l6-fKYwTQ/tool-failure.test.ts > records final errors for 'revised-status' 5ms
    → expected [ 'call-2' ] to deeply equal [ 'call-1' ]
 
  Test Files  1 failed (1)
       Tests  1 failed | 1 passed (2)
-   Start at  16:34:26
-   Duration  846ms (transform 505ms, setup 0ms, import 633ms, tests 13ms, environment 0ms)
+   Start at  16:52:26
+   Duration  841ms (transform 480ms, setup 0ms, import 599ms, tests 11ms, environment 0ms)
 
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
 
- FAIL  course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'revised-status'
+ FAIL  course-l6-fKYwTQ/tool-failure.test.ts > records final errors for 'revised-status'
 AssertionError: expected [ 'call-2' ] to deeply equal [ 'call-1' ]
 
 - Expected
@@ -24,12 +24,12 @@ AssertionError: expected [ 'call-2' ] to deeply equal [ 'call-1' ]
 +   "call-2",
   ]
 
- ❯ course-l6-H0nQAS/tool-failure.test.ts:145:18
-    143|  }
-    144|  if ("expectedFeedback" in fixture) expect(feedbackText).toEqual(fixtu…
-    145|  expect(reports).toEqual(fixture.failures);
+ ❯ course-l6-fKYwTQ/tool-failure.test.ts:159:18
+    157|  if (fixture.name === "coerced-number") expect(feedbackText).toEqual([…
+    158|  if ("expectedFeedback" in fixture) expect(feedbackText).toEqual(fixtu…
+    159|  expect(reports).toEqual(fixture.failures);
        |                  ^
-    146| });
-    147|
+    160| });
+    161|
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯

@@ -1,10 +1,10 @@
 
  RUN  v4.1.12 <PI_SOURCE>/packages/agent
 
- ✓ course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'original-status' 6ms
- ✓ course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'revised-status' 1ms
+ ✓ course-l6-fKYwTQ/tool-failure.test.ts > records final errors for 'original-status' 5ms
+ ✓ course-l6-fKYwTQ/tool-failure.test.ts > records final errors for 'revised-status' 1ms
 
  Test Files  1 passed (1)
       Tests  2 passed (2)
-   Start at  16:34:32
-   Duration  897ms (transform 530ms, setup 0ms, import 662ms, tests 8ms, environment 0ms)
+   Start at  16:52:32
+   Duration  904ms (transform 535ms, setup 0ms, import 663ms, tests 8ms, environment 0ms)

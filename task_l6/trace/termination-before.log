@@ -1,28 +1,28 @@
 
  RUN  v4.1.12 <PI_SOURCE>/packages/agent
 
- ✓ course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'allow' 5ms
- × course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'block-00' 5ms
+ ✓ course-l6-fKYwTQ/tool-failure.test.ts > records final errors for 'allow' 5ms
+ × course-l6-fKYwTQ/tool-failure.test.ts > records final errors for 'block-00' 5ms
    → expected [] to deeply equal [ 'call-1', 'call-2' ]
- × course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'block-10' 3ms
+ × course-l6-fKYwTQ/tool-failure.test.ts > records final errors for 'block-10' 2ms
    → expected [] to deeply equal [ 'call-1', 'call-2' ]
- × course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'block-01' 2ms
+ × course-l6-fKYwTQ/tool-failure.test.ts > records final errors for 'block-01' 2ms
    → expected [] to deeply equal [ 'call-1', 'call-2' ]
- × course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'block-11' 1ms
+ × course-l6-fKYwTQ/tool-failure.test.ts > records final errors for 'block-11' 1ms
    → expected [] to deeply equal [ 'call-1', 'call-2' ]
 
  Test Files  1 failed (1)
       Tests  4 failed | 1 passed (5)
-   Start at  16:34:29
-   Duration  883ms (transform 510ms, setup 0ms, import 637ms, tests 17ms, environment 0ms)
+   Start at  16:52:27
+   Duration  860ms (transform 506ms, setup 0ms, import 635ms, tests 16ms, environment 0ms)
 
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
 
- FAIL  course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'block-00'
- FAIL  course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'block-10'
- FAIL  course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'block-01'
- FAIL  course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'block-11'
+ FAIL  course-l6-fKYwTQ/tool-failure.test.ts > records final errors for 'block-00'
+ FAIL  course-l6-fKYwTQ/tool-failure.test.ts > records final errors for 'block-10'
+ FAIL  course-l6-fKYwTQ/tool-failure.test.ts > records final errors for 'block-01'
+ FAIL  course-l6-fKYwTQ/tool-failure.test.ts > records final errors for 'block-11'
 AssertionError: expected [] to deeply equal [ 'call-1', 'call-2' ]
 
 - Expected
@@ -34,12 +34,12 @@ AssertionError: expected [] to deeply equal [ 'call-1', 'call-2' ]
 - ]
 + []
 
- ❯ course-l6-H0nQAS/tool-failure.test.ts:145:18
-    143|  }
-    144|  if ("expectedFeedback" in fixture) expect(feedbackText).toEqual(fixtu…
-    145|  expect(reports).toEqual(fixture.failures);
+ ❯ course-l6-fKYwTQ/tool-failure.test.ts:159:18
+    157|  if (fixture.name === "coerced-number") expect(feedbackText).toEqual([…
+    158|  if ("expectedFeedback" in fixture) expect(feedbackText).toEqual(fixtu…
+    159|  expect(reports).toEqual(fixture.failures);
        |                  ^
-    146| });
-    147|
+    160| });
+    161|
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯

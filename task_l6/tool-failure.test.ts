@@ -1,14 +1,14 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { createAssistantMessageEventStream, type AssistantMessage, type Message, type Model } from "@earendil-works/pi-ai";
+import { createAssistantMessageEventStream, type AssistantMessage, type JsonValue, type Message, type Model } from "@earendil-works/pi-ai";
 import { obj, str } from "@earendil-works/pi-schema";
 import { expect, it } from "vitest";
 import { runAgentLoop } from "../src/agent-loop.ts";
 import type { AgentTool } from "../src/types.ts";
-import fixtures from "./fixtures.json";
-import feedbackFixtures from "./feedback-fixtures.json";
-import personalFixtures from "./personal-fixtures.json";
-import terminationFixtures from "./termination-fixtures.json";
+import fixtures from "./fixtures.json" with { type: "json" };
+import feedbackFixtures from "./feedback-fixtures.json" with { type: "json" };
+import personalFixtures from "./personal-fixtures.json" with { type: "json" };
+import terminationFixtures from "./termination-fixtures.json" with { type: "json" };
 import { createToolFailureObserver } from "./observer.ts";
 
 const model: Model<"openai-responses"> = {
@@ -19,7 +19,19 @@ const model: Model<"openai-responses"> = {
 const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, totalTokens: 0, cost: { ...model.cost, total: 0 } };
 const parameters = obj({ value: str() });
 
-function selectCases(suite: string | undefined) {
+type Case = {
+	name: string;
+	mode: string;
+	arguments: { value?: JsonValue }[];
+	executed: string[];
+	failures: string[];
+	gate?: string;
+	rounds?: number;
+	expectedFeedback?: string[];
+	flipFinalStatus?: boolean;
+};
+
+function selectCases(suite: string | undefined): Case[] {
 	if (suite === "termination") return terminationFixtures.cases;
 	if (suite === "personal") return personalFixtures.cases;
 	if (suite === "feedback") return feedbackFixtures.cases;
@@ -28,6 +40,7 @@ function selectCases(suite: string | undefined) {
 const cases = selectCases(process.env.L6_SUITE);
 it.each(cases)("records final errors for $name", async (fixture) => {
 	const observer = createToolFailureObserver();
+	const gate = fixture.gate;
 	const trace: Array<{ stage: string; id?: string; error?: boolean; content?: unknown }> = [];
 	const executed: string[] = [];
 	const modelInputs: Array<Array<{ id: string; error: boolean }>> = [];
@@ -53,9 +66,9 @@ it.each(cases)("records final errors for $name", async (fixture) => {
 			model,
 			toolExecution: fixture.mode === "parallel" ? "parallel" : "sequential",
 			convertToLlm: (messages) => messages as Message[],
-			beforeToolCall: "gate" in fixture ? async ({ toolCall }) => {
-				const blocked = fixture.gate !== "allow";
-				const terminate = blocked && fixture.gate[Number(toolCall.id.slice(5)) - 1] === "1";
+			beforeToolCall: gate !== undefined ? async ({ toolCall }) => {
+				const blocked = gate !== "allow";
+				const terminate = blocked && gate[Number(toolCall.id.slice(5)) - 1] === "1";
 				trace.push({ stage: "beforeToolCall", id: toolCall.id, content: { blocked, terminate } });
 				if (blocked) return { block: true, reason: `policy blocked ${toolCall.id}`, terminate };
 			} : undefined,
@@ -125,7 +138,7 @@ it.each(cases)("records final errors for $name", async (fixture) => {
 		const id = `call-${index + 1}`;
 		return { id, error: fixture.failures.includes(id) };
 	}));
-	const rounds = "rounds" in fixture ? fixture.rounds : 2;
+	const rounds = fixture.rounds ?? 2;
 	expect(modelInputs).toEqual(rounds === 1 ? [[]] : [[], resultMessages]);
 	expect(trace.filter((e) => e.stage === "turn_end")).toHaveLength(rounds);
 	expect(trace.at(-1)?.stage).toBe("agent_end");
@@ -141,6 +154,7 @@ it.each(cases)("records final errors for $name", async (fixture) => {
 		if (fixture.name === "array") expect(feedbackText[0]).toContain("expected string, got array");
 		if (fixture.name === "scalar") expect(feedbackText).toEqual(["hello,world"]);
 	}
+	if (fixture.name === "coerced-number") expect(feedbackText).toEqual(["42"]);
 	if ("expectedFeedback" in fixture) expect(feedbackText).toEqual(fixture.expectedFeedback);
 	expect(reports).toEqual(fixture.failures);
 });

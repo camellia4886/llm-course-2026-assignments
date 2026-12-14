@@ -26,6 +26,8 @@ for (const [file, hash] of entries) {
 }
 
 const run = json("runs.json");
+assert.equal(run.typecheck.status, 0);
+assert.match(read("scoped-typecheck.log").toString(), /tsc --noEmit .*exit 0/);
 assert.equal(run.lint.status, 0);
 assert.match(read("scoped-lint.log").toString(), /Checked 2 files/);
 assert.deepEqual([run.upstream.status, run.before.status, run.after.status], [0, 1, 0]);
@@ -63,6 +65,9 @@ for (const fixture of fixtures) {
 	totals.after += after.reports.length;
 }
 assert.deepEqual(totals, { requests: 13, executed: 9, errors: 7, before: 3, after: 7 });
+const coerced = json("after/coerced-number.json");
+assert.deepEqual(coerced.feedbackText, ["42"]);
+assert.deepEqual(coerced.trace.find((e) => e.stage === "tool_execution_end").content, [{ type: "text", text: "42" }]);
 const normal = json("before/normal.json");
 const rejected = json("before/missing.json");
 assert.deepEqual(normal.trace.slice(0, 2).map((e) => e.stage), ["tool_execution_start", "execute"]);
