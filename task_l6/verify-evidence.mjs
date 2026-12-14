@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { evaluate } from "./evaluate.mjs";
 
 const evidence = fileURLToPath(new URL("./trace/", import.meta.url));
 const read = (file) => readFileSync(join(evidence, file));
@@ -25,6 +26,8 @@ for (const [file, hash] of entries) {
 }
 
 const run = json("runs.json");
+assert.equal(run.lint.status, 0);
+assert.match(read("scoped-lint.log").toString(), /Checked 2 files/);
 assert.deepEqual([run.upstream.status, run.before.status, run.after.status], [0, 1, 0]);
 const testCounts = ["upstream", "before", "after"].map((name) => {
 	const line = read(name + ".log").toString().split("\n").find((row) => /Tests\s+\d/.test(row));
@@ -33,7 +36,8 @@ const testCounts = ["upstream", "before", "after"].map((name) => {
 });
 assert.deepEqual(testCounts, [40, 3, 7]);
 const focused = read("p188-upstream.log").toString();
-assert.match(focused, /^Exit: 0$/m);
+assert.equal(run.focused.status, 0);
+assert.match(focused, /should prepare tool arguments for validation/);
 assert.match(focused, /Tests\s+1 passed \| 39 skipped/);
 const fixtures = JSON.parse(readFileSync(new URL("./fixtures.json", import.meta.url))).cases;
 const totals = { requests: 0, executed: 0, errors: 0, before: 0, after: 0 };
@@ -105,5 +109,7 @@ for (const fixture of personal) {
 }
 assert.match(json("personal-after/array.json").feedbackText[0], /expected string, got array/);
 assert.deepEqual(json("personal-after/scalar.json").feedbackText, ["hello,world"]);
-console.log(JSON.stringify({ filesVerified: entries.size, testCounts, totals, feedbackCasesVerified: extra.length,
+const complete = evaluate(evidence);
+assert.deepEqual(complete, json("all-results.json"));
+console.log(JSON.stringify({ filesVerified: entries.size, testCounts, baseline: totals, allCases: complete.totals, feedbackCasesVerified: extra.length,
 	personalCasesVerified: personal.length, firstDivergence: ["execute", "tool_execution_end"] }, null, 2));

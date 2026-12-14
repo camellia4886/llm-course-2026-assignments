@@ -1,12 +1,12 @@
 
  RUN  v4.1.12 <PI_SOURCE>/packages/agent
 
- ✓ course-l6-na0Sin/tool-failure.test.ts > records final errors for 'scalar' 7ms
- ✓ course-l6-na0Sin/tool-failure.test.ts > records final errors for 'array' 2ms
- ✓ course-l6-na0Sin/tool-failure.test.ts > records final errors for 'order-one' 2ms
- ✓ course-l6-na0Sin/tool-failure.test.ts > records final errors for 'order-two' 2ms
+ ✓ course-l6-bIwj3I/tool-failure.test.ts > records final errors for 'scalar' 5ms
+ ✓ course-l6-bIwj3I/tool-failure.test.ts > records final errors for 'array' 2ms
+ ✓ course-l6-bIwj3I/tool-failure.test.ts > records final errors for 'order-one' 2ms
+ ✓ course-l6-bIwj3I/tool-failure.test.ts > records final errors for 'order-two' 2ms
 
  Test Files  1 passed (1)
       Tests  4 passed (4)
-   Start at  16:16:03
-   Duration  1.03s (transform 617ms, setup 0ms, import 770ms, tests 13ms, environment 0ms)
+   Start at  16:25:09
+   Duration  848ms (transform 506ms, setup 0ms, import 634ms, tests 11ms, environment 0ms)

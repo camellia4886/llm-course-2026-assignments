@@ -1,6 +1,6 @@
 # L6 个人验证与技术取舍
 
-单人项目覆盖 Pi 源码走读、受控失败、观测器补丁、回归、架构对读与报告。下面两项新条件由 Codex 在固定版本的真实 Pi 循环中代跑，输入与预期见 [个人夹具](personal-fixtures.json)。提交人按 P193–194 核对源码、复验并填写 Word 第 9 页的自评。
+单人项目覆盖 Pi 源码走读、受控失败、观测器补丁、回归、架构对读与报告。以下两项验证与其余实验共用真实 Pi 循环和同一重放入口。输入与预期见 [个人夹具](personal-fixtures.json)。四个用例计入[全部 13 个用例](trace/all-results.json)。模型辅助说明见报告第 7 页，个人自评见第 9 页。
 
 ## 参数类型改变后工具会执行吗
 
@@ -32,4 +32,4 @@
 
 ## 复验
 
-在解压后的实验材料根目录执行 `node replay.mjs pi-l6 solo-replay`，其中 pi-l6 为按 README 安装好依赖的固定源码目录，输出目录使用新名称。运行 `node verify-evidence.mjs` 可离线核对交付包。原始日志见 [修复前 1/4](trace/personal-before.log)、[修复后 4/4](trace/personal-after.log)，完整哈希见 [SHA256SUMS](trace/SHA256SUMS)。
+在解压后的实验材料根目录执行 `node replay.mjs pi-l6 l6-replay`，其中 pi-l6 为按 README 安装好依赖的固定源码目录，输出目录使用新名称。运行 `node verify-evidence.mjs` 可离线核对交付包。原始日志见 [修复前 1/4](trace/personal-before.log)、[修复后 4/4](trace/personal-after.log)，完整哈希见 [SHA256SUMS](trace/SHA256SUMS)。

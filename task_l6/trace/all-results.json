@@ -1,0 +1,251 @@
+{
+  "totals": {
+    "cases": 13,
+    "requests": 27,
+    "executed": 18,
+    "errors": 16,
+    "before": {
+      "exactCases": 5,
+      "hits": 6,
+      "misses": 10,
+      "falseAlarms": 1
+    },
+    "after": {
+      "exactCases": 13,
+      "hits": 16,
+      "misses": 0,
+      "falseAlarms": 0
+    }
+  },
+  "rows": [
+    {
+      "suite": "baseline",
+      "name": "normal",
+      "requests": 1,
+      "executed": 1,
+      "expected": [],
+      "before": [],
+      "after": [],
+      "missed": [],
+      "falseAlarms": []
+    },
+    {
+      "suite": "baseline",
+      "name": "missing",
+      "requests": 1,
+      "executed": 0,
+      "expected": [
+        "call-1"
+      ],
+      "before": [],
+      "after": [
+        "call-1"
+      ],
+      "missed": [
+        "call-1"
+      ],
+      "falseAlarms": []
+    },
+    {
+      "suite": "baseline",
+      "name": "coerced-number",
+      "requests": 1,
+      "executed": 1,
+      "expected": [],
+      "before": [],
+      "after": [],
+      "missed": [],
+      "falseAlarms": []
+    },
+    {
+      "suite": "baseline",
+      "name": "wrong-type",
+      "requests": 1,
+      "executed": 0,
+      "expected": [
+        "call-1"
+      ],
+      "before": [],
+      "after": [
+        "call-1"
+      ],
+      "missed": [
+        "call-1"
+      ],
+      "falseAlarms": []
+    },
+    {
+      "suite": "baseline",
+      "name": "execute-error",
+      "requests": 1,
+      "executed": 1,
+      "expected": [
+        "call-1"
+      ],
+      "before": [
+        "call-1"
+      ],
+      "after": [
+        "call-1"
+      ],
+      "missed": [],
+      "falseAlarms": []
+    },
+    {
+      "suite": "baseline",
+      "name": "mixed-sequential",
+      "requests": 4,
+      "executed": 3,
+      "expected": [
+        "call-2",
+        "call-3"
+      ],
+      "before": [
+        "call-3"
+      ],
+      "after": [
+        "call-2",
+        "call-3"
+      ],
+      "missed": [
+        "call-2"
+      ],
+      "falseAlarms": []
+    },
+    {
+      "suite": "baseline",
+      "name": "mixed-parallel",
+      "requests": 4,
+      "executed": 3,
+      "expected": [
+        "call-2",
+        "call-3"
+      ],
+      "before": [
+        "call-3"
+      ],
+      "after": [
+        "call-2",
+        "call-3"
+      ],
+      "missed": [
+        "call-2"
+      ],
+      "falseAlarms": []
+    },
+    {
+      "suite": "feedback",
+      "name": "original-status",
+      "requests": 2,
+      "executed": 2,
+      "expected": [
+        "call-2"
+      ],
+      "before": [
+        "call-2"
+      ],
+      "after": [
+        "call-2"
+      ],
+      "missed": [],
+      "falseAlarms": []
+    },
+    {
+      "suite": "feedback",
+      "name": "revised-status",
+      "requests": 2,
+      "executed": 2,
+      "expected": [
+        "call-1"
+      ],
+      "before": [
+        "call-2"
+      ],
+      "after": [
+        "call-1"
+      ],
+      "missed": [
+        "call-1"
+      ],
+      "falseAlarms": [
+        "call-2"
+      ]
+    },
+    {
+      "suite": "personal",
+      "name": "scalar",
+      "requests": 1,
+      "executed": 1,
+      "expected": [],
+      "before": [],
+      "after": [],
+      "missed": [],
+      "falseAlarms": []
+    },
+    {
+      "suite": "personal",
+      "name": "array",
+      "requests": 1,
+      "executed": 0,
+      "expected": [
+        "call-1"
+      ],
+      "before": [],
+      "after": [
+        "call-1"
+      ],
+      "missed": [
+        "call-1"
+      ],
+      "falseAlarms": []
+    },
+    {
+      "suite": "personal",
+      "name": "order-one",
+      "requests": 4,
+      "executed": 2,
+      "expected": [
+        "call-1",
+        "call-2",
+        "call-4"
+      ],
+      "before": [
+        "call-2"
+      ],
+      "after": [
+        "call-1",
+        "call-2",
+        "call-4"
+      ],
+      "missed": [
+        "call-1",
+        "call-4"
+      ],
+      "falseAlarms": []
+    },
+    {
+      "suite": "personal",
+      "name": "order-two",
+      "requests": 4,
+      "executed": 2,
+      "expected": [
+        "call-1",
+        "call-3",
+        "call-4"
+      ],
+      "before": [
+        "call-1"
+      ],
+      "after": [
+        "call-1",
+        "call-3",
+        "call-4"
+      ],
+      "missed": [
+        "call-3",
+        "call-4"
+      ],
+      "falseAlarms": []
+    }
+  ]
+}

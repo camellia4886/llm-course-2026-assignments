@@ -1,28 +1,28 @@
 
  RUN  v4.1.12 <PI_SOURCE>/packages/agent
 
- ✓ course-l6-na0Sin/tool-failure.test.ts > records final errors for 'normal' 6ms
- × course-l6-na0Sin/tool-failure.test.ts > records final errors for 'missing' 6ms
+ ✓ course-l6-bIwj3I/tool-failure.test.ts > records final errors for 'normal' 6ms
+ × course-l6-bIwj3I/tool-failure.test.ts > records final errors for 'missing' 5ms
    → expected [] to deeply equal [ 'call-1' ]
- ✓ course-l6-na0Sin/tool-failure.test.ts > records final errors for 'coerced-number' 1ms
- × course-l6-na0Sin/tool-failure.test.ts > records final errors for 'wrong-type' 2ms
+ ✓ course-l6-bIwj3I/tool-failure.test.ts > records final errors for 'coerced-number' 1ms
+ × course-l6-bIwj3I/tool-failure.test.ts > records final errors for 'wrong-type' 2ms
    → expected [] to deeply equal [ 'call-1' ]
- ✓ course-l6-na0Sin/tool-failure.test.ts > records final errors for 'execute-error' 1ms
- × course-l6-na0Sin/tool-failure.test.ts > records final errors for 'mixed-sequential' 2ms
+ ✓ course-l6-bIwj3I/tool-failure.test.ts > records final errors for 'execute-error' 1ms
+ × course-l6-bIwj3I/tool-failure.test.ts > records final errors for 'mixed-sequential' 2ms
    → expected [ 'call-3' ] to deeply equal [ 'call-2', 'call-3' ]
- × course-l6-na0Sin/tool-failure.test.ts > records final errors for 'mixed-parallel' 3ms
+ × course-l6-bIwj3I/tool-failure.test.ts > records final errors for 'mixed-parallel' 2ms
    → expected [ 'call-3' ] to deeply equal [ 'call-2', 'call-3' ]
 
  Test Files  1 failed (1)
       Tests  4 failed | 3 passed (7)
-   Start at  16:15:57
-   Duration  906ms (transform 522ms, setup 0ms, import 651ms, tests 20ms, environment 0ms)
+   Start at  16:25:02
+   Duration  1.03s (transform 580ms, setup 0ms, import 713ms, tests 21ms, environment 0ms)
 
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
 
- FAIL  course-l6-na0Sin/tool-failure.test.ts > records final errors for 'missing'
- FAIL  course-l6-na0Sin/tool-failure.test.ts > records final errors for 'wrong-type'
+ FAIL  course-l6-bIwj3I/tool-failure.test.ts > records final errors for 'missing'
+ FAIL  course-l6-bIwj3I/tool-failure.test.ts > records final errors for 'wrong-type'
 AssertionError: expected [] to deeply equal [ 'call-1' ]
 
 - Expected
@@ -33,7 +33,7 @@ AssertionError: expected [] to deeply equal [ 'call-1' ]
 - ]
 + []
 
- ❯ course-l6-na0Sin/tool-failure.test.ts:128:18
+ ❯ course-l6-bIwj3I/tool-failure.test.ts:128:18
     126|  }
     127|  if ("expectedFeedback" in fixture) expect(feedbackText).toEqual(fixtu…
     128|  expect(reports).toEqual(fixture.failures);
@@ -43,8 +43,8 @@ AssertionError: expected [] to deeply equal [ 'call-1' ]
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
 
- FAIL  course-l6-na0Sin/tool-failure.test.ts > records final errors for 'mixed-sequential'
- FAIL  course-l6-na0Sin/tool-failure.test.ts > records final errors for 'mixed-parallel'
+ FAIL  course-l6-bIwj3I/tool-failure.test.ts > records final errors for 'mixed-sequential'
+ FAIL  course-l6-bIwj3I/tool-failure.test.ts > records final errors for 'mixed-parallel'
 AssertionError: expected [ 'call-3' ] to deeply equal [ 'call-2', 'call-3' ]
 
 - Expected
@@ -55,7 +55,7 @@ AssertionError: expected [ 'call-3' ] to deeply equal [ 'call-2', 'call-3' ]
     "call-3",
   ]
 
- ❯ course-l6-na0Sin/tool-failure.test.ts:128:18
+ ❯ course-l6-bIwj3I/tool-failure.test.ts:128:18
     126|  }
     127|  if ("expectedFeedback" in fixture) expect(feedbackText).toEqual(fixtu…
     128|  expect(reports).toEqual(fixture.failures);

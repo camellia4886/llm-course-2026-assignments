@@ -1,8 +1,9 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { evaluate } from "./evaluate.mjs";
 
 if (process.argv.length !== 4) {
 	throw new Error("Usage: node replay.mjs PI_SOURCE NEW_OUTPUT_DIRECTORY");
@@ -40,6 +41,8 @@ const test = relative(pkg, join(staged, "tool-failure.test.ts")).replaceAll("\\"
 const result = {};
 const runTests = (label, files, trace, suite = "original") => run(label, process.execPath,
 	[vitest, "run", ...files, "--reporter=verbose"], pkg, { L6_TRACE_DIR: trace, L6_SUITE: suite });
+result.focused = runTests("p188-upstream", ["test/agent-loop.test.ts", "-t", "should prepare tool arguments for validation"], "");
+if (result.focused.status !== 0) throw new Error("P188 reference test failed");
 result.upstream = runTests("upstream", ["test/agent-loop.test.ts"], "");
 const observer = join(staged, "observer.ts");
 const fixed = readFileSync(observer, "utf8").replaceAll("\r\n", "\n");
@@ -60,6 +63,23 @@ if (result.apply.status !== 0 || readFileSync(observer, "utf8").replaceAll("\r\n
 result.after = runTests("after", [test], join(output, "after"));
 result.feedbackAfter = runTests("feedback-after", [test], join(output, "feedback-after"), "feedback");
 result.personalAfter = runTests("personal-after", [test], join(output, "personal-after"), "personal");
+// Pi's Biome configuration only includes source and test trees in this package.
+const lintDir = mkdtempSync(join(pkg, "test", "course-l6-"));
+const lintFiles = [];
+try {
+	for (const name of ["observer.ts", "tool-failure.test.ts"]) {
+		const path = join(lintDir, name);
+		copyFileSync(join(staged, name), path);
+		lintFiles.push(path);
+	}
+	result.lint = run("scoped-lint", process.execPath, [
+		join(pi, "node_modules", "@biomejs", "biome", "bin", "biome"), "lint",
+		...lintFiles.map((path) => relative(pi, path)),
+	], pi);
+} finally {
+	for (const path of lintFiles) unlinkSync(path);
+	rmdirSync(lintDir);
+}
 writeFileSync(join(output, "runs.json"), JSON.stringify(result, null, 2) + "\n");
 
 const fixtures = JSON.parse(readFileSync(join(lab, "fixtures.json"), "utf8")).cases;
@@ -78,8 +98,11 @@ const summary = fixtures.map(({ name, failures }) => {
 	};
 });
 writeFileSync(join(output, "summary.json"), JSON.stringify(summary, null, 2) + "\n");
-if (result.upstream.status !== 0 || result.before.status !== 1 || result.after.status !== 0 ||
+if (result.lint.status !== 0 || result.upstream.status !== 0 || result.before.status !== 1 || result.after.status !== 0 ||
 	result.feedbackBefore.status !== 1 || result.feedbackAfter.status !== 0 ||
 	result.personalBefore.status !== 1 || result.personalAfter.status !== 0) {
 	throw new Error("Unexpected test exit status. Inspect the logs.");
 }
+const evaluation = evaluate(output);
+writeFileSync(join(output, "all-results.json"), JSON.stringify(evaluation, null, 2) + "\n");
+console.log(JSON.stringify(evaluation.totals, null, 2));
