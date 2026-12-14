@@ -1,6 +1,6 @@
 # L6 个人验证与技术取舍
 
-单人项目覆盖 Pi 源码走读、受控失败、观测器补丁、回归、架构对读与报告。以下两项验证与其余实验共用真实 Pi 循环和同一重放入口。输入与预期见 [个人夹具](personal-fixtures.json)。四个用例计入[全部 13 个用例](trace/all-results.json)。模型辅助说明见报告第 7 页，个人自评见第 9 页。
+单人项目覆盖 Pi 源码走读、受控失败、观测器补丁、回归、架构对读与报告。以下两项验证与其余实验共用真实 Pi 循环和同一重放入口。输入与预期见 [个人夹具](personal-fixtures.json)。四个用例计入[全部 18 个用例](trace/all-results.json)。模型辅助说明见报告第 7 页，个人自评建议见第 10 页。
 
 ## 参数类型改变后工具会执行吗
 
@@ -24,6 +24,24 @@
 
 旧版只记录进入执行体后抛错的请求，位置改变时 ID 从 call-2 移到 call-1。修复版在每批记录 3 个错误 ID。每个请求各有一条工具结束事件，返回给模型的四条消息都按请求顺序排列。
 
+## 如果没有第二轮，还能查到失败吗
+
+保持 [观测器](observer.ts) 不变，只在测试夹具中改变前置规则。输入是两条合法的并行请求 echo("A") 和 echo("B")。预期与终止标记见 [termination-fixtures.json](termination-fixtures.json)。下表中的 1 表示对应请求要求终止，0 表示继续。放行组不拒绝请求，其他四组均拒绝两条请求。
+
+| 用例 | 预期轮数 | 实测轮数 | 执行次数 | 返回错误数 | 旧版登记 | 新版登记 |
+|---|---:|---:|---:|---:|---:|---:|
+| [放行](trace/termination-after/allow.json) | 2 | 2 | 2 | 0 | 0 | 0 |
+| [00](trace/termination-after/block-00.json) | 2 | 2 | 0 | 2 | 0 | 2 |
+| [10](trace/termination-after/block-10.json) | 2 | 2 | 0 | 2 | 0 | 2 |
+| [01](trace/termination-after/block-01.json) | 2 | 2 | 0 | 2 | 0 | 2 |
+| [11](trace/termination-after/block-11.json) | 1 | 1 | 0 | 2 | 0 | 2 |
+
+### 怎样从日志回到源码
+
+1. 先读 [prepareToolCall 第 754 行](https://github.com/earendil-works/pi/blob/faac585884ae2c013a6b1400f3e9e77f10b34bac/packages/agent/src/agent-loop.ts#L754-L765)。参数合法时仍能被前置规则拒绝。拒绝会生成错误结果，并带上该请求的终止标记。
+2. 比较 10 和 11。[shouldTerminateToolBatch 第 690 行](https://github.com/earendil-works/pi/blob/faac585884ae2c013a6b1400f3e9e77f10b34bac/packages/agent/src/agent-loop.ts#L690-L692) 要求非空批次中的全部结果都标记终止。10 中只有第一条标记，因此仍有第二轮，01 检查位置是否影响结论。
+3. 回到 [第 281 行](https://github.com/earendil-works/pi/blob/faac585884ae2c013a6b1400f3e9e77f10b34bac/packages/agent/src/agent-loop.ts#L277-L288)。11 结束循环，仍向结果集写入两条消息。检查 modelInputs 只有一个空数组，resultMessages 中两个 ID 的 error 都为 true。对比 [旧版](trace/termination-before/block-11.json) 和 [修复版](trace/termination-after/block-11.json)，登记从空集合变成两个 ID。
+
 ## 三条技术取舍
 
 1. 修正“类型不同就拒绝”的预判。数字 42 可转换，双元素数组触发拒绝。分别用执行计数和下一轮实际反馈判断转换结果。[数字反例](trace/exploration-number.json)
@@ -33,3 +51,7 @@
 ## 复验
 
 在解压后的实验材料根目录执行 `node replay.mjs pi-l6 l6-replay`，其中 pi-l6 为按 README 安装好依赖的固定源码目录，输出目录使用新名称。运行 `node verify-evidence.mjs` 可离线核对交付包。原始日志见 [修复前 1/4](trace/personal-before.log)、[修复后 4/4](trace/personal-after.log)，完整哈希见 [SHA256SUMS](trace/SHA256SUMS)。
+
+## 个人自评参考
+
+建议 18/20。参数误判有反例，调用归属和批次终止有受控对照，关键判断可由固定提交和逐项轨迹复查。预设夹具不能证明本人面对陌生输入时独立完成预测与定位的能力，因此建议保留 2 分。该分值为建议，依据课件 P194 由本人核定。

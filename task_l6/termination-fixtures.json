@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {"name":"allow","mode":"parallel","gate":"allow","arguments":[{"value":"A"},{"value":"B"}],"executed":["call-1","call-2"],"failures":[],"rounds":2},
+    {"name":"block-00","mode":"parallel","gate":"00","arguments":[{"value":"A"},{"value":"B"}],"executed":[],"failures":["call-1","call-2"],"rounds":2},
+    {"name":"block-10","mode":"parallel","gate":"10","arguments":[{"value":"A"},{"value":"B"}],"executed":[],"failures":["call-1","call-2"],"rounds":2},
+    {"name":"block-01","mode":"parallel","gate":"01","arguments":[{"value":"A"},{"value":"B"}],"executed":[],"failures":["call-1","call-2"],"rounds":2},
+    {"name":"block-11","mode":"parallel","gate":"11","arguments":[{"value":"A"},{"value":"B"}],"executed":[],"failures":["call-1","call-2"],"rounds":1}
+  ]
+}

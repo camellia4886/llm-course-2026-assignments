@@ -1,23 +1,23 @@
 
  RUN  v4.1.12 <PI_SOURCE>/packages/agent
 
- ✓ course-l6-bIwj3I/tool-failure.test.ts > records final errors for 'scalar' 6ms
- × course-l6-bIwj3I/tool-failure.test.ts > records final errors for 'array' 6ms
+ ✓ course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'scalar' 5ms
+ × course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'array' 6ms
    → expected [] to deeply equal [ 'call-1' ]
- × course-l6-bIwj3I/tool-failure.test.ts > records final errors for 'order-one' 2ms
+ × course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'order-one' 2ms
    → expected [ 'call-2' ] to deeply equal [ 'call-1', 'call-2', 'call-4' ]
- × course-l6-bIwj3I/tool-failure.test.ts > records final errors for 'order-two' 2ms
+ × course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'order-two' 2ms
    → expected [ 'call-1' ] to deeply equal [ 'call-1', 'call-3', 'call-4' ]
 
  Test Files  1 failed (1)
       Tests  3 failed | 1 passed (4)
-   Start at  16:25:05
-   Duration  843ms (transform 496ms, setup 0ms, import 623ms, tests 17ms, environment 0ms)
+   Start at  16:34:28
+   Duration  877ms (transform 505ms, setup 0ms, import 633ms, tests 16ms, environment 0ms)
 
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
 
- FAIL  course-l6-bIwj3I/tool-failure.test.ts > records final errors for 'array'
+ FAIL  course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'array'
 AssertionError: expected [] to deeply equal [ 'call-1' ]
 
 - Expected
@@ -28,17 +28,17 @@ AssertionError: expected [] to deeply equal [ 'call-1' ]
 - ]
 + []
 
- ❯ course-l6-bIwj3I/tool-failure.test.ts:128:18
-    126|  }
-    127|  if ("expectedFeedback" in fixture) expect(feedbackText).toEqual(fixtu…
-    128|  expect(reports).toEqual(fixture.failures);
+ ❯ course-l6-H0nQAS/tool-failure.test.ts:145:18
+    143|  }
+    144|  if ("expectedFeedback" in fixture) expect(feedbackText).toEqual(fixtu…
+    145|  expect(reports).toEqual(fixture.failures);
        |                  ^
-    129| });
-    130|
+    146| });
+    147|
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
 
- FAIL  course-l6-bIwj3I/tool-failure.test.ts > records final errors for 'order-one'
+ FAIL  course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'order-one'
 AssertionError: expected [ 'call-2' ] to deeply equal [ 'call-1', 'call-2', 'call-4' ]
 
 - Expected
@@ -50,17 +50,17 @@ AssertionError: expected [ 'call-2' ] to deeply equal [ 'call-1', 'call-2', 'cal
 -   "call-4",
   ]
 
- ❯ course-l6-bIwj3I/tool-failure.test.ts:128:18
-    126|  }
-    127|  if ("expectedFeedback" in fixture) expect(feedbackText).toEqual(fixtu…
-    128|  expect(reports).toEqual(fixture.failures);
+ ❯ course-l6-H0nQAS/tool-failure.test.ts:145:18
+    143|  }
+    144|  if ("expectedFeedback" in fixture) expect(feedbackText).toEqual(fixtu…
+    145|  expect(reports).toEqual(fixture.failures);
        |                  ^
-    129| });
-    130|
+    146| });
+    147|
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
 
- FAIL  course-l6-bIwj3I/tool-failure.test.ts > records final errors for 'order-two'
+ FAIL  course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'order-two'
 AssertionError: expected [ 'call-1' ] to deeply equal [ 'call-1', 'call-3', 'call-4' ]
 
 - Expected
@@ -72,12 +72,12 @@ AssertionError: expected [ 'call-1' ] to deeply equal [ 'call-1', 'call-3', 'cal
 -   "call-4",
   ]
 
- ❯ course-l6-bIwj3I/tool-failure.test.ts:128:18
-    126|  }
-    127|  if ("expectedFeedback" in fixture) expect(feedbackText).toEqual(fixtu…
-    128|  expect(reports).toEqual(fixture.failures);
+ ❯ course-l6-H0nQAS/tool-failure.test.ts:145:18
+    143|  }
+    144|  if ("expectedFeedback" in fixture) expect(feedbackText).toEqual(fixtu…
+    145|  expect(reports).toEqual(fixture.failures);
        |                  ^
-    129| });
-    130|
+    146| });
+    147|
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯

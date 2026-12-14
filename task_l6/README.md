@@ -11,9 +11,10 @@
 | 基础回归 | 13 | 9 | 7 | 3/7 | 7/7 |
 | 反馈改写 | 4 | 4 | 2 | 1/2 | 2/2 |
 | 参数边界及并行顺序 | 10 | 5 | 7 | 1/4 | 4/4 |
-| 合计 | 27 | 18 | 16 | 5/13 | 13/13 |
+| 前置拒绝与批次终止 | 10 | 2 | 8 | 1/5 | 5/5 |
+| 合计 | 37 | 20 | 24 | 6/18 | 18/18 |
 
-[总表与逐例明细](trace/all-results.json)按实验组、用例和调用 ID 匹配。下一轮模型收到的失败集合必须与夹具预期相符。旧版正确记录 6 次，漏记 9 次参数拒绝和 1 次被回调改写的失败，另误报 1 次。修复版正确记录 16 次，漏报和误报均为 0。两版底层执行与反馈轨迹相同。上游测试另计，P188 单独筛选的用例已包含在 40 项中。
+[总表与逐例明细](trace/all-results.json)按实验组、用例和调用 ID 匹配。逐例核对夹具预期、工具终态和循环返回结果。存在下一轮时再核对模型输入。旧版正确记录 6 次，漏记 9 次参数拒绝、8 次前置拒绝和 1 次被回调改写的失败，另误报 1 次。修复版正确记录 24 次，漏报和误报均为 0。两版底层执行与反馈轨迹相同。上游测试另计，P188 单独筛选的用例已包含在 40 项中。
 
 ## 一次复现
 
@@ -26,15 +27,16 @@ npm --prefix pi-l6 ci --ignore-scripts --no-audit --no-fund
 node task_l6/replay.mjs pi-l6 l6-replay
 ```
 
-从实验材料 ZIP 解压后，在包含 `replay.mjs` 的目录运行时，把命令中的 `task_l6/replay.mjs` 改为 `replay.mjs`。输出目录应尚不存在。脚本验证锁文件及两份上游代码的 SHA-256（LF），复制课程夹具至 Pi 的临时子目录，先运行原始定向套件，再以反向与正向补丁重放原版与修复版，最后按 Pi 配置运行 Biome。三个旧版套件的退出码均应为 1，保留对应失败断言。修复后均应为 0，重放脚本整体返回 0。每次使用独立临时名称，保留日志和临时代码便于复查。独立从 Pi 的 `packages/agent` 运行官方定向测试的命令为 `node ../../node_modules/vitest/dist/cli.js run test/agent-loop.test.ts --reporter=verbose`。
+从实验材料 ZIP 解压后，在包含 `replay.mjs` 的目录运行时，把命令中的 `task_l6/replay.mjs` 改为 `replay.mjs`。输出目录应尚不存在。脚本验证锁文件及两份上游代码的 SHA-256（LF），复制课程夹具至 Pi 的临时子目录，先运行原始定向套件，再以反向与正向补丁重放原版与修复版，最后按 Pi 配置运行 Biome。四个旧版套件的退出码均应为 1，保留对应失败断言。修复后均应为 0，重放脚本整体返回 0。每次使用独立临时名称，保留日志和临时代码便于复查。独立从 Pi 的 `packages/agent` 运行官方定向测试的命令为 `node ../../node_modules/vitest/dist/cli.js run test/agent-loop.test.ts --reporter=verbose`。
 
 | 产物 | 可核对内容 |
 |---|---|
 | `manifest.json` | 上游版本、环境和源码 SHA-256 |
 | `fixtures.json`、`tool-failure.test.ts` | 固定参数、模式、预期执行 ID 和错误 ID |
 | `observer.patch`、`observer.ts` | 可反向重建的最小补丁与修复后的实现 |
-| `trace/all-results.json`、`evaluate.mjs` | 全部 13 例的旧版、修复版、预期和漏报误报明细 |
+| `trace/all-results.json`、`evaluate.mjs` | 全部 18 例的旧版、修复版、预期和漏报误报明细 |
 | `trace/scoped-lint.log` | Biome 检查观测器和测试文件 |
+| `termination-fixtures.json`、`trace/termination-after/` | 终止标记组合、预测轮数和返回结果 |
 | `trace/upstream.log` | 原始套件 40/40 |
 | `trace/before.log`、`trace/after.log` | 同一课程套件补丁前 3/7，补丁后 7/7 |
 | `trace/{before,after}/*.json` | 工具启动、执行体、回调、结束事件、模型收到的结果 |
@@ -51,8 +53,14 @@ node task_l6/replay.mjs pi-l6 l6-replay
 
 基础回归中最终 `isError=true` 的调用有 7 次，旧观测器捕获 3 次，新观测器捕获 7 次。13 次工具请求中执行体实际进入 9 次。补丁前后逐事件比较，执行 ID、事件内容、结果消息顺序及第二轮提供给替身模型的结果完全相同。耗时为单次测量，包含测试进程启动，不能作为性能结论。每个观测实例仅服务一次运行，按该运行内的工具调用 ID 统计。实验覆盖顶层调用，外部工具、嵌套调用和持久化上报未纳入。
 
-本项目按单人方案组织。个人验证覆盖参数边界与并行顺序，共 4 个用例、每版 10 次请求。旧观测器通过 1/4，修复版通过 4/4。运行同一重放命令即可生成 `personal-before`、`personal-after` 目录和日志。报告末页保留一份个人自评栏。
+本项目按单人方案组织。个人验证覆盖参数边界与并行顺序，共 4 个用例、每版 10 次请求。旧观测器通过 1/4，修复版通过 4/4。运行同一重放命令即可生成 `personal-before`、`personal-after` 目录和日志。报告末页列出个人自评建议与依据。
 
 ## 后置回调改写结果的配对实验
 
 额外两组用例共 4 次调用，独立于原 7 组、13 次请求。相同输入的两个执行体分别返回成功和异常。后置回调可以在 Pi 确定终态之前改写内容和 isError。开启改写后，旧版和修复版都记录一次失败，旧版归到 call-2，修复版归到 call-1。测试逐项核对 ID、最终状态和下一轮收到的文本。补充套件为修复前 1/2、修复后 2/2。沿同一 replay.mjs 入口重放，或用 verify-evidence.mjs 离线核对。输入见 feedback-fixtures.json，输出见 trace/feedback-before 与 trace/feedback-after。
+
+## 没有下一轮时如何复核
+
+原有 13 个用例全部进入第二轮。补丁保持不变，增加一组放行对照和四组拒绝条件，检测无下一轮的情况。查看 [10](trace/termination-after/block-10.json) 和 [11](trace/termination-after/block-11.json)。首个请求均标记终止，第二个请求从继续改为终止。两次都返回两个失败结果，模型请求轮数从 2 降为 1。两次的执行体调用和后置回调均为 0。
+
+运行 `node verify-evidence.mjs` 可检查所有预期和实际轮数、工具结果、返回顺序、终态错误 ID、前置规则以及八份新旧测试日志。四组共 18 个用例，每个版本各执行一次。时间仅用于复现记录，未据此判断性能。详见 [个人验证与代码导航](personal-review.md)。

@@ -8,6 +8,7 @@ export function evaluate(directory) {
 		["baseline", "", "fixtures.json"],
 		["feedback", "feedback-", "feedback-fixtures.json"],
 		["personal", "personal-", "personal-fixtures.json"],
+		["termination", "termination-", "termination-fixtures.json"],
 	];
 	const rows = [];
 	for (const [suite, prefix, file] of suites) {
@@ -22,14 +23,25 @@ export function evaluate(directory) {
 				assert.deepEqual(before[field], after[field], fixture.name + " " + field);
 			}
 			assert.deepEqual(after.fixture, fixture);
-			const results = after.modelInputs.at(-1);
-			assert.deepEqual(results, after.resultMessages);
+			// A terminating batch returns tool results without requesting a second response.
+			const results = after.resultMessages;
+			const rounds = fixture.rounds ?? 2;
+			assert.deepEqual(after.modelInputs, rounds === 1 ? [[]] : [[], results]);
+			assert.equal(after.trace.filter((e) => e.stage === "turn_end").length, rounds);
+			assert.equal(after.trace.at(-1).stage, "agent_end");
+			assert.deepEqual([...after.executed].sort(), fixture.executed);
+			assert.deepEqual(results.map((r) => r.id), fixture.arguments.map((_, i) => "call-" + (i + 1)));
+			const records = (stage) => after.trace.filter((e) => e.stage === stage)
+				.map(({ id, error }) => ({ id, error }));
+			assert.deepEqual(records("toolResult"), results);
+			assert.deepEqual(records("tool_execution_end").sort((a, b) => a.id.localeCompare(b.id)), results);
+			assert.deepEqual(before.reports, records("afterToolCall").filter((e) => e.error).map((e) => e.id).sort());
 			assert.equal(results.length, fixture.arguments.length);
 			const expected = results.filter((message) => message.error).map((message) => message.id).sort();
 			assert.deepEqual(expected, fixture.failures);
 			assert.deepEqual(after.reports, expected);
 			rows.push({
-				suite, name: fixture.name, requests: results.length, executed: after.executed.length,
+				suite, name: fixture.name, requests: results.length, executed: after.executed.length, rounds,
 				expected, before: before.reports, after: after.reports,
 				missed: expected.filter((id) => !before.reports.includes(id)),
 				falseAlarms: before.reports.filter((id) => !expected.includes(id)),

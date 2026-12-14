@@ -111,5 +111,34 @@ assert.match(json("personal-after/array.json").feedbackText[0], /expected string
 assert.deepEqual(json("personal-after/scalar.json").feedbackText, ["hello,world"]);
 const complete = evaluate(evidence);
 assert.deepEqual(complete, json("all-results.json"));
+assert.deepEqual([run.terminationBefore.status, run.terminationAfter.status], [1, 0]);
+for (const [prefix, count, correct] of [["", 7, 3], ["feedback-", 2, 1], ["personal-", 4, 1], ["termination-", 5, 1]]) {
+	const normalized = (phase) => read(prefix + phase + ".log").toString().replace(/\s+/g, " ");
+	assert.ok(normalized("before").includes(`Tests ${count - correct} failed | ${correct} passed (${count})`));
+	assert.ok(normalized("after").includes(`Tests ${count} passed (${count})`));
+}
+for (const gate of ["allow", "00", "10", "01", "11"]) {
+	const name = gate === "allow" ? gate : "block-" + gate;
+	const result = json("termination-after/" + name + ".json");
+	assert.equal(result.fixture.gate, gate);
+	assert.deepEqual(result.fixture.arguments, [{ value: "A" }, { value: "B" }]);
+	assert.equal(result.fixture.mode, "parallel");
+	const ids = ["call-1", "call-2"];
+	const blocked = gate !== "allow";
+	assert.deepEqual(result.executed, blocked ? [] : ids);
+	assert.deepEqual(result.reports, blocked ? ids : []);
+	assert.equal(result.modelInputs.length, gate === "11" ? 1 : 2);
+	assert.deepEqual(result.trace.filter((e) => e.stage === "beforeToolCall"), ids.map((id, index) => ({
+		stage: "beforeToolCall", id, content: { blocked, terminate: gate[index] === "1" },
+	})));
+	const text = blocked ? ids.map((id) => "policy blocked " + id) : ["A", "B"];
+	assert.deepEqual(result.trace.filter((e) => e.stage === "tool_execution_end").map((e) => e.content[0].text), text);
+	assert.deepEqual(result.feedbackText, gate === "11" ? [] : text);
+}
+assert.deepEqual(complete.totals, {
+	cases: 18, requests: 37, executed: 20, errors: 24,
+	before: { exactCases: 6, hits: 6, misses: 18, falseAlarms: 1 },
+	after: { exactCases: 18, hits: 24, misses: 0, falseAlarms: 0 },
+});
 console.log(JSON.stringify({ filesVerified: entries.size, testCounts, baseline: totals, allCases: complete.totals, feedbackCasesVerified: extra.length,
 	personalCasesVerified: personal.length, firstDivergence: ["execute", "tool_execution_end"] }, null, 2));

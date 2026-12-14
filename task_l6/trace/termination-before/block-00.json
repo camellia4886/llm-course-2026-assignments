@@ -1,0 +1,124 @@
+{
+  "fixture": {
+    "name": "block-00",
+    "mode": "parallel",
+    "gate": "00",
+    "arguments": [
+      {
+        "value": "A"
+      },
+      {
+        "value": "B"
+      }
+    ],
+    "executed": [],
+    "failures": [
+      "call-1",
+      "call-2"
+    ],
+    "rounds": 2
+  },
+  "executed": [],
+  "reports": [],
+  "resultMessages": [
+    {
+      "id": "call-1",
+      "error": true
+    },
+    {
+      "id": "call-2",
+      "error": true
+    }
+  ],
+  "modelInputs": [
+    [],
+    [
+      {
+        "id": "call-1",
+        "error": true
+      },
+      {
+        "id": "call-2",
+        "error": true
+      }
+    ]
+  ],
+  "elapsedMs": 0.272,
+  "trace": [
+    {
+      "stage": "tool_execution_start",
+      "id": "call-1",
+      "content": {
+        "value": "A"
+      }
+    },
+    {
+      "stage": "beforeToolCall",
+      "id": "call-1",
+      "content": {
+        "blocked": true,
+        "terminate": false
+      }
+    },
+    {
+      "stage": "tool_execution_end",
+      "id": "call-1",
+      "error": true,
+      "content": [
+        {
+          "type": "text",
+          "text": "policy blocked call-1"
+        }
+      ]
+    },
+    {
+      "stage": "tool_execution_start",
+      "id": "call-2",
+      "content": {
+        "value": "B"
+      }
+    },
+    {
+      "stage": "beforeToolCall",
+      "id": "call-2",
+      "content": {
+        "blocked": true,
+        "terminate": false
+      }
+    },
+    {
+      "stage": "tool_execution_end",
+      "id": "call-2",
+      "error": true,
+      "content": [
+        {
+          "type": "text",
+          "text": "policy blocked call-2"
+        }
+      ]
+    },
+    {
+      "stage": "toolResult",
+      "id": "call-1",
+      "error": true
+    },
+    {
+      "stage": "toolResult",
+      "id": "call-2",
+      "error": true
+    },
+    {
+      "stage": "turn_end"
+    },
+    {
+      "stage": "turn_end"
+    },
+    {
+      "stage": "agent_end"
+    }
+  ],
+  "feedbackText": [
+    "policy blocked call-1",
+    "policy blocked call-2"
+  ]
+}

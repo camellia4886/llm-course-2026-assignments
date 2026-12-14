@@ -1,0 +1,145 @@
+{
+  "fixture": {
+    "name": "allow",
+    "mode": "parallel",
+    "gate": "allow",
+    "arguments": [
+      {
+        "value": "A"
+      },
+      {
+        "value": "B"
+      }
+    ],
+    "executed": [
+      "call-1",
+      "call-2"
+    ],
+    "failures": [],
+    "rounds": 2
+  },
+  "executed": [
+    "call-1",
+    "call-2"
+  ],
+  "reports": [],
+  "resultMessages": [
+    {
+      "id": "call-1",
+      "error": false
+    },
+    {
+      "id": "call-2",
+      "error": false
+    }
+  ],
+  "modelInputs": [
+    [],
+    [
+      {
+        "id": "call-1",
+        "error": false
+      },
+      {
+        "id": "call-2",
+        "error": false
+      }
+    ]
+  ],
+  "elapsedMs": 2.326,
+  "trace": [
+    {
+      "stage": "tool_execution_start",
+      "id": "call-1",
+      "content": {
+        "value": "A"
+      }
+    },
+    {
+      "stage": "beforeToolCall",
+      "id": "call-1",
+      "content": {
+        "blocked": false,
+        "terminate": false
+      }
+    },
+    {
+      "stage": "tool_execution_start",
+      "id": "call-2",
+      "content": {
+        "value": "B"
+      }
+    },
+    {
+      "stage": "beforeToolCall",
+      "id": "call-2",
+      "content": {
+        "blocked": false,
+        "terminate": false
+      }
+    },
+    {
+      "stage": "execute",
+      "id": "call-1"
+    },
+    {
+      "stage": "execute",
+      "id": "call-2"
+    },
+    {
+      "stage": "afterToolCall",
+      "id": "call-1",
+      "error": false
+    },
+    {
+      "stage": "afterToolCall",
+      "id": "call-2",
+      "error": false
+    },
+    {
+      "stage": "tool_execution_end",
+      "id": "call-1",
+      "error": false,
+      "content": [
+        {
+          "type": "text",
+          "text": "A"
+        }
+      ]
+    },
+    {
+      "stage": "tool_execution_end",
+      "id": "call-2",
+      "error": false,
+      "content": [
+        {
+          "type": "text",
+          "text": "B"
+        }
+      ]
+    },
+    {
+      "stage": "toolResult",
+      "id": "call-1",
+      "error": false
+    },
+    {
+      "stage": "toolResult",
+      "id": "call-2",
+      "error": false
+    },
+    {
+      "stage": "turn_end"
+    },
+    {
+      "stage": "turn_end"
+    },
+    {
+      "stage": "agent_end"
+    }
+  ],
+  "feedbackText": [
+    "A",
+    "B"
+  ]
+}

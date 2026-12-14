@@ -20,7 +20,7 @@ for (const [file, hash] of Object.entries(manifest.sourceSha256)) {
 }
 mkdirSync(output);
 const staged = mkdtempSync(join(pkg, "course-l6-"));
-for (const file of ["fixtures.json", "feedback-fixtures.json", "personal-fixtures.json", "observer.ts", "tool-failure.test.ts"]) {
+for (const file of ["fixtures.json", "feedback-fixtures.json", "personal-fixtures.json", "termination-fixtures.json", "observer.ts", "tool-failure.test.ts"]) {
 	copyFileSync(join(lab, file), join(staged, file));
 }
 
@@ -56,6 +56,7 @@ if (result.reverse.status !== 0 || readFileSync(observer, "utf8") === fixed) {
 result.before = runTests("before", [test], join(output, "before"));
 result.feedbackBefore = runTests("feedback-before", [test], join(output, "feedback-before"), "feedback");
 result.personalBefore = runTests("personal-before", [test], join(output, "personal-before"), "personal");
+result.terminationBefore = runTests("termination-before", [test], join(output, "termination-before"), "termination");
 result.apply = run("apply", "git", ["apply", "--verbose", "--no-index", patch], staged, gitEnv);
 if (result.apply.status !== 0 || readFileSync(observer, "utf8").replaceAll("\r\n", "\n") !== fixed) {
 	throw new Error("Could not apply observer patch");
@@ -63,6 +64,7 @@ if (result.apply.status !== 0 || readFileSync(observer, "utf8").replaceAll("\r\n
 result.after = runTests("after", [test], join(output, "after"));
 result.feedbackAfter = runTests("feedback-after", [test], join(output, "feedback-after"), "feedback");
 result.personalAfter = runTests("personal-after", [test], join(output, "personal-after"), "personal");
+result.terminationAfter = runTests("termination-after", [test], join(output, "termination-after"), "termination");
 // Pi's Biome configuration only includes source and test trees in this package.
 const lintDir = mkdtempSync(join(pkg, "test", "course-l6-"));
 const lintFiles = [];
@@ -100,7 +102,8 @@ const summary = fixtures.map(({ name, failures }) => {
 writeFileSync(join(output, "summary.json"), JSON.stringify(summary, null, 2) + "\n");
 if (result.lint.status !== 0 || result.upstream.status !== 0 || result.before.status !== 1 || result.after.status !== 0 ||
 	result.feedbackBefore.status !== 1 || result.feedbackAfter.status !== 0 ||
-	result.personalBefore.status !== 1 || result.personalAfter.status !== 0) {
+	result.personalBefore.status !== 1 || result.personalAfter.status !== 0 ||
+	result.terminationBefore.status !== 1 || result.terminationAfter.status !== 0) {
 	throw new Error("Unexpected test exit status. Inspect the logs.");
 }
 const evaluation = evaluate(output);

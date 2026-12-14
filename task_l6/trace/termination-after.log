@@ -1,0 +1,13 @@
+
+ RUN  v4.1.12 <PI_SOURCE>/packages/agent
+
+ ✓ course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'allow' 6ms
+ ✓ course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'block-00' 1ms
+ ✓ course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'block-10' 2ms
+ ✓ course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'block-01' 1ms
+ ✓ course-l6-H0nQAS/tool-failure.test.ts > records final errors for 'block-11' 1ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  16:34:34
+   Duration  861ms (transform 510ms, setup 0ms, import 637ms, tests 13ms, environment 0ms)

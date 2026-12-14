@@ -31,7 +31,7 @@
       }
     ]
   ],
-  "elapsedMs": 3.416,
+  "elapsedMs": 2.254,
   "trace": [
     {
       "stage": "tool_execution_start",

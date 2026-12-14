@@ -8,6 +8,7 @@ import type { AgentTool } from "../src/types.ts";
 import fixtures from "./fixtures.json";
 import feedbackFixtures from "./feedback-fixtures.json";
 import personalFixtures from "./personal-fixtures.json";
+import terminationFixtures from "./termination-fixtures.json";
 import { createToolFailureObserver } from "./observer.ts";
 
 const model: Model<"openai-responses"> = {
@@ -19,6 +20,7 @@ const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, totalTokens: 0
 const parameters = obj({ value: str() });
 
 function selectCases(suite: string | undefined) {
+	if (suite === "termination") return terminationFixtures.cases;
 	if (suite === "personal") return personalFixtures.cases;
 	if (suite === "feedback") return feedbackFixtures.cases;
 	return fixtures.cases;
@@ -51,6 +53,12 @@ it.each(cases)("records final errors for $name", async (fixture) => {
 			model,
 			toolExecution: fixture.mode === "parallel" ? "parallel" : "sequential",
 			convertToLlm: (messages) => messages as Message[],
+			beforeToolCall: "gate" in fixture ? async ({ toolCall }) => {
+				const blocked = fixture.gate !== "allow";
+				const terminate = blocked && fixture.gate[Number(toolCall.id.slice(5)) - 1] === "1";
+				trace.push({ stage: "beforeToolCall", id: toolCall.id, content: { blocked, terminate } });
+				if (blocked) return { block: true, reason: `policy blocked ${toolCall.id}`, terminate };
+			} : undefined,
 			async afterToolCall(context, signal) {
 				trace.push({ stage: "afterToolCall", id: context.toolCall.id, error: context.isError });
 				const observed = await observer.hooks.afterToolCall?.(context, signal);
@@ -117,7 +125,16 @@ it.each(cases)("records final errors for $name", async (fixture) => {
 		const id = `call-${index + 1}`;
 		return { id, error: fixture.failures.includes(id) };
 	}));
-	expect(modelInputs).toEqual([[], resultMessages]);
+	const rounds = "rounds" in fixture ? fixture.rounds : 2;
+	expect(modelInputs).toEqual(rounds === 1 ? [[]] : [[], resultMessages]);
+	expect(trace.filter((e) => e.stage === "turn_end")).toHaveLength(rounds);
+	expect(trace.at(-1)?.stage).toBe("agent_end");
+	if ("gate" in fixture) {
+		expect(trace.filter((e) => e.stage === "beforeToolCall").map((e) => e.id)).toEqual(["call-1", "call-2"]);
+		expect(trace.filter((e) => e.stage === "afterToolCall").map((e) => e.id).sort()).toEqual(fixture.executed);
+		const texts = fixture.gate === "allow" ? ["A", "B"] : ["policy blocked call-1", "policy blocked call-2"];
+		expect(feedbackText).toEqual(rounds === 1 ? [] : texts);
+	}
 	if (process.env.L6_SUITE === "personal") {
 		const callbacks = trace.filter((e) => e.stage === "afterToolCall").map((e) => e.id);
 		expect(callbacks.sort()).toEqual(fixture.executed);

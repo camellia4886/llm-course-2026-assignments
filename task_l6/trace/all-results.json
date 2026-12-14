@@ -1,18 +1,18 @@
 {
   "totals": {
-    "cases": 13,
-    "requests": 27,
-    "executed": 18,
-    "errors": 16,
+    "cases": 18,
+    "requests": 37,
+    "executed": 20,
+    "errors": 24,
     "before": {
-      "exactCases": 5,
+      "exactCases": 6,
       "hits": 6,
-      "misses": 10,
+      "misses": 18,
       "falseAlarms": 1
     },
     "after": {
-      "exactCases": 13,
-      "hits": 16,
+      "exactCases": 18,
+      "hits": 24,
       "misses": 0,
       "falseAlarms": 0
     }
@@ -23,6 +23,7 @@
       "name": "normal",
       "requests": 1,
       "executed": 1,
+      "rounds": 2,
       "expected": [],
       "before": [],
       "after": [],
@@ -34,6 +35,7 @@
       "name": "missing",
       "requests": 1,
       "executed": 0,
+      "rounds": 2,
       "expected": [
         "call-1"
       ],
@@ -51,6 +53,7 @@
       "name": "coerced-number",
       "requests": 1,
       "executed": 1,
+      "rounds": 2,
       "expected": [],
       "before": [],
       "after": [],
@@ -62,6 +65,7 @@
       "name": "wrong-type",
       "requests": 1,
       "executed": 0,
+      "rounds": 2,
       "expected": [
         "call-1"
       ],
@@ -79,6 +83,7 @@
       "name": "execute-error",
       "requests": 1,
       "executed": 1,
+      "rounds": 2,
       "expected": [
         "call-1"
       ],
@@ -96,6 +101,7 @@
       "name": "mixed-sequential",
       "requests": 4,
       "executed": 3,
+      "rounds": 2,
       "expected": [
         "call-2",
         "call-3"
@@ -117,6 +123,7 @@
       "name": "mixed-parallel",
       "requests": 4,
       "executed": 3,
+      "rounds": 2,
       "expected": [
         "call-2",
         "call-3"
@@ -138,6 +145,7 @@
       "name": "original-status",
       "requests": 2,
       "executed": 2,
+      "rounds": 2,
       "expected": [
         "call-2"
       ],
@@ -155,6 +163,7 @@
       "name": "revised-status",
       "requests": 2,
       "executed": 2,
+      "rounds": 2,
       "expected": [
         "call-1"
       ],
@@ -176,6 +185,7 @@
       "name": "scalar",
       "requests": 1,
       "executed": 1,
+      "rounds": 2,
       "expected": [],
       "before": [],
       "after": [],
@@ -187,6 +197,7 @@
       "name": "array",
       "requests": 1,
       "executed": 0,
+      "rounds": 2,
       "expected": [
         "call-1"
       ],
@@ -204,6 +215,7 @@
       "name": "order-one",
       "requests": 4,
       "executed": 2,
+      "rounds": 2,
       "expected": [
         "call-1",
         "call-2",
@@ -228,6 +240,7 @@
       "name": "order-two",
       "requests": 4,
       "executed": 2,
+      "rounds": 2,
       "expected": [
         "call-1",
         "call-3",
@@ -244,6 +257,102 @@
       "missed": [
         "call-3",
         "call-4"
+      ],
+      "falseAlarms": []
+    },
+    {
+      "suite": "termination",
+      "name": "allow",
+      "requests": 2,
+      "executed": 2,
+      "rounds": 2,
+      "expected": [],
+      "before": [],
+      "after": [],
+      "missed": [],
+      "falseAlarms": []
+    },
+    {
+      "suite": "termination",
+      "name": "block-00",
+      "requests": 2,
+      "executed": 0,
+      "rounds": 2,
+      "expected": [
+        "call-1",
+        "call-2"
+      ],
+      "before": [],
+      "after": [
+        "call-1",
+        "call-2"
+      ],
+      "missed": [
+        "call-1",
+        "call-2"
+      ],
+      "falseAlarms": []
+    },
+    {
+      "suite": "termination",
+      "name": "block-10",
+      "requests": 2,
+      "executed": 0,
+      "rounds": 2,
+      "expected": [
+        "call-1",
+        "call-2"
+      ],
+      "before": [],
+      "after": [
+        "call-1",
+        "call-2"
+      ],
+      "missed": [
+        "call-1",
+        "call-2"
+      ],
+      "falseAlarms": []
+    },
+    {
+      "suite": "termination",
+      "name": "block-01",
+      "requests": 2,
+      "executed": 0,
+      "rounds": 2,
+      "expected": [
+        "call-1",
+        "call-2"
+      ],
+      "before": [],
+      "after": [
+        "call-1",
+        "call-2"
+      ],
+      "missed": [
+        "call-1",
+        "call-2"
+      ],
+      "falseAlarms": []
+    },
+    {
+      "suite": "termination",
+      "name": "block-11",
+      "requests": 2,
+      "executed": 0,
+      "rounds": 1,
+      "expected": [
+        "call-1",
+        "call-2"
+      ],
+      "before": [],
+      "after": [
+        "call-1",
+        "call-2"
+      ],
+      "missed": [
+        "call-1",
+        "call-2"
       ],
       "falseAlarms": []
     }
