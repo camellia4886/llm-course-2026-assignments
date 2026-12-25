@@ -1,0 +1,4 @@
+{
+  "source": "Pi 的 packages/agent/src/agent-loop.ts 中，prepareToolCall 在第 736 行调用 validateToolArguments。packages/ai/src/utils/validation.ts 第 15 行启用 coerce。顺序调度 executeToolCallsSequential 在第 561 行判断是否产生即时结果，只有进入执行体的分支调用 finalizeExecutedToolCall。两条路径均调用 emitToolExecutionEnd，再由 createToolResultMessage 形成反馈。课程代码 observer.ts 第 12 行据此记录失败。",
+  "recordedAt": "2026-12-25T16:23:13.373Z"
+}

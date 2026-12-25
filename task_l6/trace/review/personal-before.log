@@ -1,0 +1,35 @@
+
+ RUN  v4.1.12 <PI_SOURCE>/packages/agent
+
+ × course-l6-1Z9Px4/tool-failure.test.ts > records final errors for 'variant' 26ms
+   → expected [ 'call-2' ] to deeply equal [ 'call-1', 'call-2', 'call-4' ]
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  00:23:14
+   Duration  2.24s (transform 1.39s, setup 0ms, import 1.68s, tests 29ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  course-l6-1Z9Px4/tool-failure.test.ts > records final errors for 'variant'
+AssertionError: expected [ 'call-2' ] to deeply equal [ 'call-1', 'call-2', 'call-4' ]
+
+- Expected
++ Received
+
+  [
+-   "call-1",
+    "call-2",
+-   "call-4",
+  ]
+
+ ❯ course-l6-1Z9Px4/tool-failure.test.ts:159:18
+    157|  if (fixture.name === "coerced-number") expect(feedbackText).toEqual([…
+    158|  if ("expectedFeedback" in fixture) expect(feedbackText).toEqual(fixtu…
+    159|  expect(reports).toEqual(fixture.failures);
+       |                  ^
+    160| });
+    161|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯

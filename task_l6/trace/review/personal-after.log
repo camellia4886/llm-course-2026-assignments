@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 <PI_SOURCE>/packages/agent
+
+ ✓ course-l6-1Z9Px4/tool-failure.test.ts > records final errors for 'variant' 21ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:23:17
+   Duration  2.13s (transform 1.39s, setup 0ms, import 1.67s, tests 22ms, environment 0ms)

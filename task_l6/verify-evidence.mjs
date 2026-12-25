@@ -166,4 +166,5 @@ assert.deepEqual(complete.totals, {
 });
 console.log(JSON.stringify({ filesVerified, fixedCasesSource: replay ?? "archive", testCounts, baseline: totals, allCases: complete.totals, feedbackCasesVerified: extra.length,
 	personalCasesVerified: personal.length, archivedExample: checkExample(join(archive, "assisted")),
+	reportReview: checkExample(join(archive, "review"), "review"),
 	firstDivergence: ["execute", "tool_execution_end"] }, null, 2));
