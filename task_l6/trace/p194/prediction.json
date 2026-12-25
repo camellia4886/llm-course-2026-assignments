@@ -1,0 +1,15 @@
+{
+  "executed": [
+    "call-1",
+    "call-2",
+    "call-3"
+  ],
+  "failures": [
+    "call-3",
+    "call-4"
+  ],
+  "reason": "Codex 运行前预测。假设校验支持布尔量转字符串，false 将变成文本 \"false\"。空串已符合字符串类型，应原样返回。throw 进入执行体后抛错，省略 value 则跳过执行。预计旧版只登记第 3 条，新版登记第 3、4 条，下一轮仍按原顺序接收。",
+  "recordedAt": "2026-12-25T16:39:14.996+00:00",
+  "interactive": false,
+  "author": "Codex"
+}

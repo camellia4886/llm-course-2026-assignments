@@ -1,0 +1,5 @@
+{
+  "recordedAt": "2026-12-25T16:39:32.873+00:00",
+  "source": "Pi packages/agent/src/agent-loop.ts L736 prepareToolCall 调用 validateToolArguments。packages/ai/src/utils/validation.ts L15 启用 coerce。顺序调度 L559–579 对立即结果跳过执行和 finalizeExecutedToolCall，最终都进入 emitToolExecutionEnd。课程 tool-failure.test.ts L20、L53–56 定义字符串约束与受控异常，observer.ts L12–13 从最终事件登记错误。",
+  "author": "Codex"
+}

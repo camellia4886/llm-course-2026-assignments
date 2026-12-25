@@ -6,11 +6,11 @@ import { fileURLToPath } from "node:url";
 import { baselineSummary, evaluate } from "./evaluate.mjs";
 import { exampleFixture, checkExample } from "./assisted-example.mjs";
 
-const example = process.argv.length === 5 && ["--example", "--review"].includes(process.argv[4]);
-const sample = process.argv[4] === "--review" ? "review" : "assisted";
+const example = process.argv.length === 5 && ["--example", "--review", "--p194"].includes(process.argv[4]);
+const sample = process.argv[4] === "--p194" ? "p194" : process.argv[4] === "--review" ? "review" : "assisted";
 const personal = example || (process.argv.length === 5 && process.argv[4] === "--personal");
 if (process.argv.length !== 4 && !personal) {
-	throw new Error("Usage: node replay.mjs PI_SOURCE NEW_OUTPUT_DIRECTORY [--personal | --example | --review]");
+	throw new Error("Usage: node replay.mjs PI_SOURCE NEW_OUTPUT_DIRECTORY [--personal | --example | --review | --p194]");
 }
 const pi = resolve(process.argv[2]);
 const output = resolve(process.argv[3]);

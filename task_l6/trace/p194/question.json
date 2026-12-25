@@ -1,0 +1,15 @@
+{
+  "mode": "sequential",
+  "arguments": [
+    {
+      "value": false
+    },
+    {
+      "value": ""
+    },
+    {
+      "value": "throw"
+    },
+    {}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "reverse": {
+    "status": 0,
+    "elapsedMs": 71.54
+  },
+  "personalBefore": {
+    "status": 1,
+    "elapsedMs": 1943.89
+  },
+  "apply": {
+    "status": 0,
+    "elapsedMs": 50.35
+  },
+  "personalAfter": {
+    "status": 0,
+    "elapsedMs": 1927.5
+  }
+}

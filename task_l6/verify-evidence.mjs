@@ -196,4 +196,5 @@ for (const [view, index, fixture] of [["reopened", 3, "missing"], ["selected", 1
 console.log(JSON.stringify({ filesVerified, sessionEntries: entries.length, checkedContexts: 3, fixedCasesSource: replay ?? "archive", testCounts, baseline: totals, allCases: complete.totals, feedbackCasesVerified: extra.length,
 	personalCasesVerified: personal.length, archivedExample: checkExample(join(archive, "assisted")),
 	reportReview: checkExample(join(archive, "review"), "review"),
+	p194: checkExample(join(archive, "p194"), "p194"),
 	firstDivergence: ["execute", "tool_execution_end"] }, null, 2));
