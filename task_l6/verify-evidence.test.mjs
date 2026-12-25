@@ -65,3 +65,10 @@ test("reject a missing execution event even when both counters agree", (t) => {
 	}
 	reject(dir, /mixed-parallel execute events/);
 });
+test("reject a sibling result copied into the selected branch despite equal call IDs", (t) => {
+	const dir = copyRun(t);
+	change(dir, "branches.json", (views) => {
+		views.selected.messages[2] = views.reopened.messages[2];
+	});
+	reject(dir, /session branch selected/);
+});

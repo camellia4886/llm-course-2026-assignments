@@ -1,0 +1,9 @@
+
+ RUN  v4.1.12 <PI_SOURCE>/packages/agent
+
+ ✓ course-l6-VXlPjx/session.test.ts > reopens both branches of one session without leaking a sibling result 23ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:32:31
+   Duration  1.37s (transform 818ms, setup 0ms, import 1.05s, tests 25ms, environment 0ms)

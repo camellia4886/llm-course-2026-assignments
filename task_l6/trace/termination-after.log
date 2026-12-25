@@ -1,13 +1,13 @@
 
  RUN  v4.1.12 <PI_SOURCE>/packages/agent
 
- ✓ course-l6-EWJo8w/tool-failure.test.ts > records final errors for 'allow' 8ms
- ✓ course-l6-EWJo8w/tool-failure.test.ts > records final errors for 'block-00' 2ms
- ✓ course-l6-EWJo8w/tool-failure.test.ts > records final errors for 'block-10' 2ms
- ✓ course-l6-EWJo8w/tool-failure.test.ts > records final errors for 'block-01' 2ms
- ✓ course-l6-EWJo8w/tool-failure.test.ts > records final errors for 'block-11' 2ms
+ ✓ course-l6-VXlPjx/tool-failure.test.ts > records final errors for 'allow' 14ms
+ ✓ course-l6-VXlPjx/tool-failure.test.ts > records final errors for 'block-00' 3ms
+ ✓ course-l6-VXlPjx/tool-failure.test.ts > records final errors for 'block-10' 4ms
+ ✓ course-l6-VXlPjx/tool-failure.test.ts > records final errors for 'block-01' 3ms
+ ✓ course-l6-VXlPjx/tool-failure.test.ts > records final errors for 'block-11' 3ms
 
  Test Files  1 passed (1)
       Tests  5 passed (5)
-   Start at  00:17:02
-   Duration  1.29s (transform 782ms, setup 0ms, import 974ms, tests 17ms, environment 0ms)
+   Start at  00:32:36
+   Duration  2.25s (transform 1.40s, setup 0ms, import 1.69s, tests 30ms, environment 0ms)

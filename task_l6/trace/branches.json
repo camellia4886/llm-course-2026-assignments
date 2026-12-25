@@ -1,0 +1,185 @@
+{
+  "reopened": {
+    "leaf": "74f61db8",
+    "ids": [
+      "9f143736",
+      "9fb64ad6",
+      "74f61db8"
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "Run the echo fixture",
+        "timestamp": 0
+      },
+      {
+        "role": "assistant",
+        "api": "openai-responses",
+        "provider": "openai",
+        "model": "mock",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "totalTokens": 0,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0
+          }
+        },
+        "timestamp": 0,
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call-1",
+            "name": "echo",
+            "arguments": {}
+          }
+        ],
+        "stopReason": "toolUse",
+        "thinkingLevel": "off"
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call-1",
+        "toolName": "echo",
+        "content": [
+          {
+            "type": "text",
+            "text": "Validation failed for tool \"echo\":\n  - value: missing\n\nReceived arguments:\n{}"
+          }
+        ],
+        "details": {},
+        "isError": true,
+        "timestamp": 1798216350815
+      }
+    ]
+  },
+  "selected": {
+    "leaf": "f99f31c6",
+    "ids": [
+      "9f143736",
+      "00fb24d1",
+      "f99f31c6"
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "Run the echo fixture",
+        "timestamp": 0
+      },
+      {
+        "role": "assistant",
+        "api": "openai-responses",
+        "provider": "openai",
+        "model": "mock",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "totalTokens": 0,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0
+          }
+        },
+        "timestamp": 0,
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call-1",
+            "name": "echo",
+            "arguments": {
+              "value": "hello"
+            }
+          }
+        ],
+        "stopReason": "toolUse",
+        "thinkingLevel": "off"
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call-1",
+        "toolName": "echo",
+        "content": [
+          {
+            "type": "text",
+            "text": "hello"
+          }
+        ],
+        "details": {},
+        "isError": false,
+        "durationMs": 0,
+        "timestamp": 1798216350809
+      }
+    ]
+  },
+  "reloaded": {
+    "leaf": "74f61db8",
+    "ids": [
+      "9f143736",
+      "9fb64ad6",
+      "74f61db8"
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "Run the echo fixture",
+        "timestamp": 0
+      },
+      {
+        "role": "assistant",
+        "api": "openai-responses",
+        "provider": "openai",
+        "model": "mock",
+        "usage": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "totalTokens": 0,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0
+          }
+        },
+        "timestamp": 0,
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call-1",
+            "name": "echo",
+            "arguments": {}
+          }
+        ],
+        "stopReason": "toolUse",
+        "thinkingLevel": "off"
+      },
+      {
+        "role": "toolResult",
+        "toolCallId": "call-1",
+        "toolName": "echo",
+        "content": [
+          {
+            "type": "text",
+            "text": "Validation failed for tool \"echo\":\n  - value: missing\n\nReceived arguments:\n{}"
+          }
+        ],
+        "details": {},
+        "isError": true,
+        "timestamp": 1798216350815
+      }
+    ]
+  }
+}

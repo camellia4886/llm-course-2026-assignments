@@ -43,7 +43,7 @@ assert.deepEqual(exploration.trace.find((e) => e.stage === "tool_execution_end")
 assert.equal(run.typecheck.status, 0);
 assert.match(read("scoped-typecheck.log").toString(), /tsc --noEmit .*exit 0/);
 assert.equal(run.lint.status, 0);
-assert.match(read("scoped-lint.log").toString(), /Checked 2 files/);
+assert.match(read("scoped-lint.log").toString(), /Checked 3 files/);
 assert.deepEqual([run.upstream.status, run.before.status, run.after.status], [0, 1, 0]);
 const testCounts = ["upstream", "before", "after"].map((name) => {
 	const line = read(name + ".log").toString().split("\n").find((row) => /Tests\s+\d/.test(row));
@@ -164,7 +164,36 @@ assert.deepEqual(complete.totals, {
 	before: { exactCases: 6, hits: 6, misses: 18, falseAlarms: 1 },
 	after: { exactCases: 18, hits: 24, misses: 0, falseAlarms: 0 },
 });
-console.log(JSON.stringify({ filesVerified, fixedCasesSource: replay ?? "archive", testCounts, baseline: totals, allCases: complete.totals, feedbackCasesVerified: extra.length,
+assert.equal(run.session.status, 0);
+assert.match(read("session.log").toString(), /Tests\s+1 passed/);
+const entries = read("session.jsonl").toString().trim().split(/\r?\n/).map((s) => JSON.parse(s));
+assert.equal(entries.length, 5);
+assert.equal(new Set(entries.map((e) => e.id)).size, 5);
+const views = json("branches.json");
+for (const [i, parent] of [null, 0, 1, 0, 3].entries()) {
+	assert.equal(entries[i].type, "message");
+	assert.ok(typeof entries[i].id === "string" && entries[i].id.length > 0);
+	assert.equal(entries[i].parentId, parent === null ? null : entries[parent].id, "session parent at " + i);
+}
+assert.equal(entries[0].message.role, "user");
+assert.equal(entries[0].message.content, "Run the echo fixture");
+for (const [view, index, fixture] of [["reopened", 3, "missing"], ["selected", 1, "normal"], ["reloaded", 3, "missing"]]) {
+	const path = [entries[0], entries[index], entries[index + 1]];
+	const source = json("after/" + fixture + ".json");
+	const request = path[1].message;
+	const result = path[2].message;
+	assert.equal(request.role, "assistant");
+	assert.deepEqual(request.content, [{ type: "toolCall", id: "call-1", name: "echo", arguments: source.fixture.arguments[0] }]);
+	assert.equal(result.role, "toolResult");
+	assert.equal(result.toolName, "echo");
+	assert.equal(result.toolCallId, "call-1");
+	assert.equal(result.isError, fixture === "missing");
+	assert.deepEqual(result.content, [{ type: "text", text: source.feedbackText[0] }]);
+	assert.deepEqual(views[view], {
+		leaf: path[2].id, ids: path.map((e) => e.id), messages: path.map((e) => e.message),
+	}, "session branch " + view);
+}
+console.log(JSON.stringify({ filesVerified, sessionEntries: entries.length, checkedContexts: 3, fixedCasesSource: replay ?? "archive", testCounts, baseline: totals, allCases: complete.totals, feedbackCasesVerified: extra.length,
 	personalCasesVerified: personal.length, archivedExample: checkExample(join(archive, "assisted")),
 	reportReview: checkExample(join(archive, "review"), "review"),
 	firstDivergence: ["execute", "tool_execution_end"] }, null, 2));

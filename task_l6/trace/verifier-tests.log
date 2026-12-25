@@ -2,39 +2,45 @@ TAP version 13
 # Subtest: accept a complete replay under a different directory
 ok 1 - accept a complete replay under a different directory
   ---
-  duration_ms: 321.6958
+  duration_ms: 605.6734
   type: 'test'
   ...
 # Subtest: reject an absent directory instead of falling back to archived evidence
 ok 2 - reject an absent directory instead of falling back to archived evidence
   ---
-  duration_ms: 208.5516
+  duration_ms: 495.9264
   type: 'test'
   ...
 # Subtest: reject the same wrong successful response in both versions
 ok 3 - reject the same wrong successful response in both versions
   ---
-  duration_ms: 251.0653
+  duration_ms: 434.3243
   type: 'test'
   ...
 # Subtest: reject an incorrect execution count in the baseline summary
 ok 4 - reject an incorrect execution count in the baseline summary
   ---
-  duration_ms: 314.8963
+  duration_ms: 512.8581
   type: 'test'
   ...
 # Subtest: reject a missing execution event even when both counters agree
 ok 5 - reject a missing execution event even when both counters agree
   ---
-  duration_ms: 280.2372
+  duration_ms: 472.0736
   type: 'test'
   ...
-1..5
-# tests 5
+# Subtest: reject a sibling result copied into the selected branch despite equal call IDs
+ok 6 - reject a sibling result copied into the selected branch despite equal call IDs
+  ---
+  duration_ms: 638.4902
+  type: 'test'
+  ...
+1..6
+# tests 6
 # suites 0
-# pass 5
+# pass 6
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1482.279
+# duration_ms 3324.7082

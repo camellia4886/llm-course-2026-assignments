@@ -121,6 +121,12 @@ it.each(cases)("records final errors for $name", async (fixture) => {
 
 	const resultMessages = messages.flatMap((message) => message.role === "toolResult"
 		? [{ id: message.toolCallId, error: message.isError }] : []);
+	const capture = process.env.L6_SESSION_DIR;
+	if (capture && ["normal", "missing"].includes(fixture.name)) {
+		const batch = messages.filter((m) => ["user", "assistant", "toolResult"].includes(m.role)).slice(0, 3);
+		expect(batch.map((m) => m.role)).toEqual(["user", "assistant", "toolResult"]);
+		writeFileSync(join(capture, `${fixture.name}.json`), JSON.stringify(batch));
+	}
 	const reports = [...observer.failures.keys()].sort();
 	const elapsedMs = Number((performance.now() - clock).toFixed(3));
 	const traceDir = process.env.L6_TRACE_DIR;

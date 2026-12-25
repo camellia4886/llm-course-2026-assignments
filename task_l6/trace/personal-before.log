@@ -1,23 +1,23 @@
 
  RUN  v4.1.12 <PI_SOURCE>/packages/agent
 
- ✓ course-l6-EWJo8w/tool-failure.test.ts > records final errors for 'scalar' 9ms
- × course-l6-EWJo8w/tool-failure.test.ts > records final errors for 'array' 9ms
+ ✓ course-l6-VXlPjx/tool-failure.test.ts > records final errors for 'scalar' 10ms
+ × course-l6-VXlPjx/tool-failure.test.ts > records final errors for 'array' 10ms
    → expected [] to deeply equal [ 'call-1' ]
- × course-l6-EWJo8w/tool-failure.test.ts > records final errors for 'order-one' 3ms
+ × course-l6-VXlPjx/tool-failure.test.ts > records final errors for 'order-one' 5ms
    → expected [ 'call-2' ] to deeply equal [ 'call-1', 'call-2', 'call-4' ]
- × course-l6-EWJo8w/tool-failure.test.ts > records final errors for 'order-two' 2ms
+ × course-l6-VXlPjx/tool-failure.test.ts > records final errors for 'order-two' 6ms
    → expected [ 'call-1' ] to deeply equal [ 'call-1', 'call-3', 'call-4' ]
 
  Test Files  1 failed (1)
       Tests  3 failed | 1 passed (4)
-   Start at  00:16:54
-   Duration  1.25s (transform 728ms, setup 0ms, import 914ms, tests 25ms, environment 0ms)
+   Start at  00:32:23
+   Duration  2.10s (transform 1.27s, setup 0ms, import 1.52s, tests 32ms, environment 0ms)
 
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
 
- FAIL  course-l6-EWJo8w/tool-failure.test.ts > records final errors for 'array'
+ FAIL  course-l6-VXlPjx/tool-failure.test.ts > records final errors for 'array'
 AssertionError: expected [] to deeply equal [ 'call-1' ]
 
 - Expected
@@ -28,17 +28,17 @@ AssertionError: expected [] to deeply equal [ 'call-1' ]
 - ]
 + []
 
- ❯ course-l6-EWJo8w/tool-failure.test.ts:159:18
-    157|  if (fixture.name === "coerced-number") expect(feedbackText).toEqual([…
-    158|  if ("expectedFeedback" in fixture) expect(feedbackText).toEqual(fixtu…
-    159|  expect(reports).toEqual(fixture.failures);
+ ❯ course-l6-VXlPjx/tool-failure.test.ts:165:18
+    163|  if (fixture.name === "coerced-number") expect(feedbackText).toEqual([…
+    164|  if ("expectedFeedback" in fixture) expect(feedbackText).toEqual(fixtu…
+    165|  expect(reports).toEqual(fixture.failures);
        |                  ^
-    160| });
-    161|
+    166| });
+    167|
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
 
- FAIL  course-l6-EWJo8w/tool-failure.test.ts > records final errors for 'order-one'
+ FAIL  course-l6-VXlPjx/tool-failure.test.ts > records final errors for 'order-one'
 AssertionError: expected [ 'call-2' ] to deeply equal [ 'call-1', 'call-2', 'call-4' ]
 
 - Expected
@@ -50,17 +50,17 @@ AssertionError: expected [ 'call-2' ] to deeply equal [ 'call-1', 'call-2', 'cal
 -   "call-4",
   ]
 
- ❯ course-l6-EWJo8w/tool-failure.test.ts:159:18
-    157|  if (fixture.name === "coerced-number") expect(feedbackText).toEqual([…
-    158|  if ("expectedFeedback" in fixture) expect(feedbackText).toEqual(fixtu…
-    159|  expect(reports).toEqual(fixture.failures);
+ ❯ course-l6-VXlPjx/tool-failure.test.ts:165:18
+    163|  if (fixture.name === "coerced-number") expect(feedbackText).toEqual([…
+    164|  if ("expectedFeedback" in fixture) expect(feedbackText).toEqual(fixtu…
+    165|  expect(reports).toEqual(fixture.failures);
        |                  ^
-    160| });
-    161|
+    166| });
+    167|
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
 
- FAIL  course-l6-EWJo8w/tool-failure.test.ts > records final errors for 'order-two'
+ FAIL  course-l6-VXlPjx/tool-failure.test.ts > records final errors for 'order-two'
 AssertionError: expected [ 'call-1' ] to deeply equal [ 'call-1', 'call-3', 'call-4' ]
 
 - Expected
@@ -72,12 +72,12 @@ AssertionError: expected [ 'call-1' ] to deeply equal [ 'call-1', 'call-3', 'cal
 -   "call-4",
   ]
 
- ❯ course-l6-EWJo8w/tool-failure.test.ts:159:18
-    157|  if (fixture.name === "coerced-number") expect(feedbackText).toEqual([…
-    158|  if ("expectedFeedback" in fixture) expect(feedbackText).toEqual(fixtu…
-    159|  expect(reports).toEqual(fixture.failures);
+ ❯ course-l6-VXlPjx/tool-failure.test.ts:165:18
+    163|  if (fixture.name === "coerced-number") expect(feedbackText).toEqual([…
+    164|  if ("expectedFeedback" in fixture) expect(feedbackText).toEqual(fixtu…
+    165|  expect(reports).toEqual(fixture.failures);
        |                  ^
-    160| });
-    161|
+    166| });
+    167|
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯

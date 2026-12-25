@@ -11,7 +11,11 @@
     "packages/agent/src/agent-loop.ts": "a2c7dc92644bae8655a263e1f5b6ecca6a0d3057002f978e709ed27ec8dd5a92",
     "packages/agent/test/agent-loop.test.ts": "eb766af0aac26afb16956811a235ec6d83a73f1948c5cdb14fb004522478dc86",
     "packages/ai/src/utils/validation.ts": "78675918c09c649aba19b6d268cc07aacb25629351ae2950d18d5b3d282867ad",
-    "packages/agent/vitest.config.ts": "fd2d498e6160353f09f843aed1dfede67e242a51b7d6577898390a0f25bd3388"
+    "packages/agent/vitest.config.ts": "fd2d498e6160353f09f843aed1dfede67e242a51b7d6577898390a0f25bd3388",
+    "packages/coding-agent/src/core/session-manager.ts": "4c95253a50b3a7f3dd3d4320c5e535c9556e88140d81a426089c455c2ca2ed93",
+    "packages/coding-agent/src/cli.ts": "bb46a9e981c56b15d35858ec1ddbf629a9125eecb2b8b78ec4ac6e033d2b0d47",
+    "packages/coding-agent/src/main.ts": "d0cc0b46c1d8a01f03ebd72c763908a9146b2f6312c3f9734ba2a98101183fa3",
+    "packages/coding-agent/src/core/agent-session.ts": "3a5ab80a136bebd9a17c1726f416e28b02dd7c78aacd96dc86059d6de03d011f"
   },
   "typescript": "7.0.2",
   "biome": "2.3.5",

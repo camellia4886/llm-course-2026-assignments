@@ -1,58 +1,62 @@
 {
   "focused": {
     "status": 0,
-    "elapsedMs": 3087.06
+    "elapsedMs": 3089.56
   },
   "upstream": {
     "status": 0,
-    "elapsedMs": 2262.69
+    "elapsedMs": 3771.72
   },
   "reverse": {
     "status": 0,
-    "elapsedMs": 83.61
+    "elapsedMs": 90.99
   },
   "before": {
     "status": 1,
-    "elapsedMs": 1856.89
+    "elapsedMs": 3476.45
   },
   "feedbackBefore": {
     "status": 1,
-    "elapsedMs": 1840.94
+    "elapsedMs": 3277.37
   },
   "terminationBefore": {
     "status": 1,
-    "elapsedMs": 1843.68
+    "elapsedMs": 3200.14
   },
   "personalBefore": {
     "status": 1,
-    "elapsedMs": 1867.76
+    "elapsedMs": 3048.77
   },
   "apply": {
     "status": 0,
-    "elapsedMs": 58.03
+    "elapsedMs": 69.58
   },
   "personalAfter": {
     "status": 0,
-    "elapsedMs": 1868.95
+    "elapsedMs": 3129.56
   },
   "after": {
     "status": 0,
-    "elapsedMs": 1829.74
+    "elapsedMs": 2370.18
+  },
+  "session": {
+    "status": 0,
+    "elapsedMs": 1984.66
   },
   "feedbackAfter": {
     "status": 0,
-    "elapsedMs": 1844.18
+    "elapsedMs": 2879.75
   },
   "terminationAfter": {
     "status": 0,
-    "elapsedMs": 1878.61
+    "elapsedMs": 3272.55
   },
   "typecheck": {
     "status": 0,
-    "elapsedMs": 1052.12
+    "elapsedMs": 1098.44
   },
   "lint": {
     "status": 0,
-    "elapsedMs": 987.91
+    "elapsedMs": 308.19
   }
 }
