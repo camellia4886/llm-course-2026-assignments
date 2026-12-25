@@ -2,6 +2,67 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
+// Compare each observation to the input contract, even when both versions agree.
+export function checkTrace(record) {
+	const { fixture, trace } = record;
+	const ids = fixture.arguments.map((_, i) => "call-" + (i + 1));
+	const events = (stage) => trace.filter((e) => e.stage === stage);
+	const starts = events("tool_execution_start");
+	assert.deepEqual(starts.map((e) => e.id), ids, fixture.name + " request IDs");
+	assert.deepEqual(starts.map((e) => e.content), fixture.arguments, fixture.name + " arguments");
+	assert.deepEqual(events("execute").map((e) => e.id), record.executed, fixture.name + " execute events");
+	assert.deepEqual([...record.executed].sort(), fixture.executed);
+	assert.deepEqual(events("afterToolCall").map((e) => e.id).sort(), fixture.executed);
+	const ends = events("tool_execution_end");
+	assert.equal(ends.length, ids.length);
+	const texts = ids.map((id, i) => {
+		const end = ends.find((e) => e.id === id);
+		assert.ok(end, fixture.name + " missing end " + id);
+		assert.equal(end.error, fixture.failures.includes(id));
+		const stages = trace.filter((e) => e.id === id).map((e) => e.stage);
+		const expected = ["tool_execution_start"];
+		if (fixture.gate !== undefined) expected.push("beforeToolCall");
+		if (fixture.executed.includes(id)) expected.push("execute", "afterToolCall");
+		expected.push("tool_execution_end", "toolResult");
+		assert.deepEqual(stages, expected, fixture.name + " stages " + id);
+		const text = end.content[0].text;
+		assert.equal(typeof text, "string");
+		assert.deepEqual(end.content, [{ type: "text", text }]);
+		const { value } = fixture.arguments[i];
+		const label = fixture.name + " response " + id;
+		if (fixture.expectedFeedback) assert.equal(text, fixture.expectedFeedback[i], label);
+		else if (fixture.gate && fixture.gate !== "allow") assert.equal(text, "policy blocked " + id, label);
+		else if (value === undefined) assert.match(text, /value: missing/, label);
+		else if (Array.isArray(value)) assert.match(text, /value: expected string, got array/, label);
+		else if (typeof value === "object") assert.match(text, /value: expected string, got object/, label);
+		else if (value === "throw") assert.equal(text, "controlled echo failure", label);
+		else assert.equal(text, String(value), label);
+		return text;
+	});
+	assert.deepEqual(record.feedbackText, fixture.rounds === 1 ? [] : texts, fixture.name + " feedback order");
+}
+
+export function baselineSummary(rows) {
+	return rows.filter((r) => r.suite === "baseline").map((r) => ({
+		name: r.name, calls: r.requests, executed: r.executed, expectedFailures: r.expected.length,
+		before: r.before, after: r.after,
+	}));
+}
+
+function score(rows, phase) {
+	let exactCases = 0, hits = 0, misses = 0, falseAlarms = 0;
+	for (const row of rows) {
+		const reports = row[phase];
+		assert.equal(new Set(reports).size, reports.length);
+		const correct = row.expected.filter((id) => reports.includes(id)).length;
+		hits += correct;
+		misses += row.expected.length - correct;
+		falseAlarms += reports.length - correct;
+		if (correct === reports.length && correct === row.expected.length) exactCases++;
+	}
+	return { exactCases, hits, misses, falseAlarms };
+}
+
 // The same call ID can occur in different runs. Match results within a case only.
 export function evaluate(directory) {
 	const suites = [
@@ -23,6 +84,7 @@ export function evaluate(directory) {
 				assert.deepEqual(before[field], after[field], fixture.name + " " + field);
 			}
 			assert.deepEqual(after.fixture, fixture);
+			checkTrace(after);
 			// A terminating batch returns tool results without requesting a second response.
 			const results = after.resultMessages;
 			const rounds = fixture.rounds ?? 2;
@@ -49,15 +111,9 @@ export function evaluate(directory) {
 		}
 	}
 	const sum = (fn) => rows.reduce((total, row) => total + fn(row), 0);
-	const errors = sum((row) => row.expected.length);
-	const misses = sum((row) => row.missed.length);
 	const totals = {
-		cases: rows.length, requests: sum((row) => row.requests), executed: sum((row) => row.executed), errors,
-		before: {
-			exactCases: rows.filter((row) => !row.missed.length && !row.falseAlarms.length).length,
-			hits: errors - misses, misses, falseAlarms: sum((row) => row.falseAlarms.length),
-		},
-		after: { exactCases: rows.length, hits: errors, misses: 0, falseAlarms: 0 },
+		cases: rows.length, requests: sum((row) => row.requests), executed: sum((row) => row.executed),
+		errors: sum((row) => row.expected.length), before: score(rows, "before"), after: score(rows, "after"),
 	};
 	return { totals, rows };
 }

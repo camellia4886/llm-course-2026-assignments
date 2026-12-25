@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { checkTrace } from "./evaluate.mjs";
 
 // This case is outside the 18 fixed regression cases. Use the saved question
 // and prediction, never the answer trace, as input to a fresh replay.
@@ -23,6 +24,7 @@ export function checkExample(directory) {
 	const run = read("runs");
 	assert.deepEqual([run.reverse.status, run.personalBefore.status, run.apply.status, run.personalAfter.status], [0, 1, 0, 0]);
 	assert.deepEqual(after.fixture, exampleFixture());
+	checkTrace(after);
 	for (const key of ["fixture", "executed", "trace", "modelInputs", "resultMessages", "feedbackText"]) {
 		assert.deepEqual(before[key], after[key], key);
 	}

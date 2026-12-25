@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: accept a complete replay under a different directory
+ok 1 - accept a complete replay under a different directory
+  ---
+  duration_ms: 321.6958
+  type: 'test'
+  ...
+# Subtest: reject an absent directory instead of falling back to archived evidence
+ok 2 - reject an absent directory instead of falling back to archived evidence
+  ---
+  duration_ms: 208.5516
+  type: 'test'
+  ...
+# Subtest: reject the same wrong successful response in both versions
+ok 3 - reject the same wrong successful response in both versions
+  ---
+  duration_ms: 251.0653
+  type: 'test'
+  ...
+# Subtest: reject an incorrect execution count in the baseline summary
+ok 4 - reject an incorrect execution count in the baseline summary
+  ---
+  duration_ms: 314.8963
+  type: 'test'
+  ...
+# Subtest: reject a missing execution event even when both counters agree
+ok 5 - reject a missing execution event even when both counters agree
+  ---
+  duration_ms: 280.2372
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1482.279

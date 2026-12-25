@@ -33,7 +33,7 @@
   "modelInputs": [
     []
   ],
-  "elapsedMs": 0.188,
+  "elapsedMs": 0.293,
   "trace": [
     {
       "stage": "tool_execution_start",

@@ -1,6 +1,6 @@
 # L6-P178 智能体系统的代码研读与改造
 
-实验使用 Pi v1.6.0 的真实 `runAgentLoop`。固定替身返回内存用的 `echo` 调用；真实代码负责参数准备、校验、工具执行、结束事件和下一轮上下文。补丁只修改课程观测器 `observer.ts`，将失败统计从 `afterToolCall` 移至 `tool_execution_end`。开源主系统取课件指定提交；架构对读见 `architecture.md`。
+实验使用 Pi v1.6.0 的真实 `runAgentLoop`。替身模型发出固定的 `echo` 请求。Pi 负责参数准备、校验、工具执行、结束事件和下一轮上下文。补丁只修改课程观测器 `observer.ts`，将失败统计从 `afterToolCall` 移至 `tool_execution_end`。Pi 采用课件指定提交。架构对读见 `architecture.md`。
 
 ## 个人项目实验总表
 
@@ -16,13 +16,26 @@
 
 [总表与逐例明细](trace/all-results.json)按实验组、用例和调用 ID 匹配。逐例核对夹具预期、工具终态和循环返回结果。存在下一轮时再核对模型输入。旧版正确记录 6 次，漏记 9 次参数拒绝、8 次前置拒绝和 1 次被回调改写的失败，另误报 1 次。修复版正确记录 24 次，漏报和误报均为 0。两版底层执行与反馈轨迹相同。上游测试另计，P188 单独筛选的用例已包含在 40 项中。
 
+## 快速验收
+
+解压实验材料，在含有 `replay.mjs` 的目录执行。仅核对随包材料或测试校验程序时，只需 Node.js。
+
+| 目的 | 命令 | 成功标志 |
+|---|---|---|
+| 离线核对随包证据 | `node verify-evidence.mjs` | fixedCasesSource 为 archive，18 例通过，附加示例单列 |
+| 重放全部固定用例 | `node replay.mjs pi-l6 l6-replay` | 按后文准备 Pi，指定新输出目录，整体退出码为 0 |
+| 核对刚生成的结果 | `node verify-evidence.mjs l6-replay` | fixedCasesSource 显示实际目录，逐例结果与提交记录一致 |
+| 检查校验程序 | `node --test verify-evidence.test.mjs` | 5 项通过，单独统计 |
+
+指定目录后会读取该目录中的固定用例、日志和两份汇总。随包文件的哈希、探索反例及辅助示例仍从 trace 读取。计时和临时目录名允许变化。路径不存在、执行事件丢失、两版同时返回错误文本或基础汇总与轨迹不符都会导致校验失败。自测只修改临时副本，结果见 [测试日志](trace/verifier-tests.log)。
+
 ## 重放报告第 10 页的模型辅助示例
 
 本例由 Codex 使用个人练习入口生成，另行保留运行前的预测、代码定位和两版轨迹。它不计入固定的 18 个用例。已准备环境时，在实验材料根目录运行 `node replay.mjs pi-l6 ../l6-example --example`。验证脚本从题面和预测重建用例，实际执行两个版本，核对执行体、回调、错误标记、反馈文本与返回顺序。具体结果见 [辅助复验记录](trace/assisted/review.md)。
 
 ## 个人独立验证
 
-课程 18 例使用固定输入。个人模式单独生成新的四请求组合，先保存独立预测，再重放同一变体的旧版和修复版。两种模式使用同一个入口，个人结果单独保存。请先按下节准备 Pi 和依赖。在解压后的实验材料目录执行以下命令，输出目录需使用新名称。
+课程 18 例使用固定输入。个人模式单独生成新的四请求组合，先保存独立预测，再重放同一变体的旧版和修复版。两种模式使用同一个入口，个人结果单独保存。请先按下文“一次复现”准备 Pi 和依赖。在解压后的实验材料目录执行以下命令，输出目录需使用新名称。
 
 ```sh
 node replay.mjs pi-l6 ../l6-personal --personal
@@ -39,9 +52,10 @@ git clone https://github.com/earendil-works/pi.git pi-l6
 git -C pi-l6 checkout --detach faac585884ae2c013a6b1400f3e9e77f10b34bac
 npm --prefix pi-l6 ci --ignore-scripts --no-audit --no-fund
 node task_l6/replay.mjs pi-l6 l6-replay
+node task_l6/verify-evidence.mjs l6-replay
 ```
 
-从实验材料 ZIP 解压后，在包含 `replay.mjs` 的目录运行时，把命令中的 `task_l6/replay.mjs` 改为 `replay.mjs`。输出目录应尚不存在。脚本验证锁文件及两份上游代码的 SHA-256（LF），复制课程夹具至 Pi 的临时子目录，先运行原始定向套件，再以反向与正向补丁重放原版与修复版，最后按 Pi 配置检查 TypeScript 类型并运行 Biome。四个旧版套件的退出码均应为 1，保留对应失败断言。修复后均应为 0，重放脚本整体返回 0。每次使用独立临时目录，保留输出目录内的日志和轨迹。脚本退出时清理本次生成的测试副本。独立从 Pi 的 `packages/agent` 运行官方定向测试的命令为 `node ../../node_modules/vitest/dist/cli.js run test/agent-loop.test.ts --reporter=verbose`。
+从实验材料 ZIP 解压后，在包含 `replay.mjs` 的目录运行时，去掉两条 node 命令中的 `task_l6/` 前缀。输出目录应尚不存在。脚本验证锁文件、循环源码、上游测试、参数校验源码和 Vitest 配置的 SHA-256（LF），复制课程夹具至 Pi 的临时子目录，先运行原始定向套件，再以反向与正向补丁重放原版与修复版，最后按 Pi 配置检查 TypeScript 类型并运行 Biome。四个旧版套件的退出码均应为 1，保留对应失败断言。修复后均应为 0，重放脚本整体返回 0。每次使用独立临时目录，保留输出目录内的日志和轨迹。脚本退出时清理本次生成的测试副本。独立从 Pi 的 `packages/agent` 运行官方定向测试的命令为 `node ../../node_modules/vitest/dist/cli.js run test/agent-loop.test.ts --reporter=verbose`。
 
 | 产物 | 可核对内容 |
 |---|---|
@@ -71,7 +85,7 @@ node task_l6/replay.mjs pi-l6 l6-replay
 
 基础回归中最终 `isError=true` 的调用有 7 次，旧观测器捕获 3 次，新观测器捕获 7 次。13 次工具请求中执行体实际进入 9 次。补丁前后逐事件比较，执行 ID、事件内容、结果消息顺序及第二轮提供给替身模型的结果完全相同。耗时为单次测量，包含测试进程启动，不能作为性能结论。每个观测实例仅服务一次运行，按该运行内的工具调用 ID 统计。实验覆盖顶层调用，外部工具、嵌套调用和持久化上报未纳入。
 
-本项目按单人方案组织。个人验证覆盖参数边界与并行顺序，共 4 个用例、每版 10 次请求。旧观测器通过 1/4，修复版通过 4/4。运行同一重放命令即可生成 `personal-before`、`personal-after` 目录和日志。报告末页列出个人自评建议与依据。
+本项目按单人方案组织。第 10 页的固定用例覆盖参数边界与并行顺序，共 4 个用例、每版 10 次请求。旧观测器通过 1/4，修复版通过 4/4。运行同一重放命令即可生成 `personal-before`、`personal-after` 目录和日志。报告末页列出模型辅助示例的评分参考。本人自评由本人核定。
 
 ## 后置回调改写结果的配对实验
 

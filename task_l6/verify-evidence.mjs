@@ -1,32 +1,45 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { evaluate } from "./evaluate.mjs";
+import { baselineSummary, evaluate } from "./evaluate.mjs";
 import { checkExample } from "./assisted-example.mjs";
 
-const evidence = fileURLToPath(new URL("./trace/", import.meta.url));
+if (process.argv.length > 3) throw new Error("Usage: node verify-evidence.mjs [FULL_REPLAY_DIRECTORY]");
+const archive = fileURLToPath(new URL("./trace/", import.meta.url));
+const replay = process.argv[2] === undefined ? null : resolve(process.argv[2]);
+const evidence = replay ?? archive;
 const read = (file) => readFileSync(join(evidence, file));
 const json = (file) => JSON.parse(read(file));
-const entries = new Map();
-for (const line of read("SHA256SUMS").toString().trim().split(/\r?\n/)) {
-	const match = /^([a-f0-9]{64})  ([a-z0-9./-]+)$/.exec(line);
-	assert.ok(match && !match[2].split("/").includes(".."), "Invalid SHA-256 entry");
-	const [, hash, path] = match;
-	assert.ok(!entries.has(path), "Duplicate evidence entry: " + path);
-	entries.set(path, hash);
+function verifyArchive(directory) {
+	const entries = new Map();
+	for (const line of readFileSync(join(directory, "SHA256SUMS")).toString().trim().split(/\r?\n/)) {
+		const match = /^([a-f0-9]{64})  ([a-z0-9./-]+)$/.exec(line);
+		assert.ok(match && !match[2].split("/").includes(".."), "Invalid SHA-256 entry");
+		const [, hash, path] = match;
+		assert.ok(!entries.has(path), "Duplicate evidence entry: " + path);
+		entries.set(path, hash);
+	}
+	const files = readdirSync(directory, { recursive: true, withFileTypes: true })
+		.filter((file) => file.isFile())
+		.map((file) => join(file.parentPath, file.name).slice(directory.length).replaceAll("\\", "/"))
+		.filter((path) => path !== "SHA256SUMS");
+	assert.deepEqual(files.sort(), [...entries.keys()].sort(), "Evidence inventory differs");
+	for (const [file, hash] of entries) {
+		assert.equal(createHash("sha256").update(readFileSync(join(directory, file))).digest("hex"), hash, file);
+	}
+	return entries.size;
 }
-const files = readdirSync(evidence, { recursive: true, withFileTypes: true })
-	.filter((file) => file.isFile())
-	.map((file) => join(file.parentPath, file.name).slice(evidence.length).replaceAll("\\", "/"))
-	.filter((path) => path !== "SHA256SUMS");
-assert.deepEqual(files.sort(), [...entries.keys()].sort(), "Evidence inventory differs");
-for (const [file, hash] of entries) {
-	assert.equal(createHash("sha256").update(read(file)).digest("hex"), hash, file);
-}
-
+const filesVerified = verifyArchive(archive);
 const run = json("runs.json");
+assert.deepEqual([run.reverse.status, run.apply.status], [0, 0], "observer.patch");
+for (const step of Object.values(run)) assert.ok(Number.isFinite(step.elapsedMs) && step.elapsedMs >= 0);
+const exploration = JSON.parse(readFileSync(join(archive, "exploration-number.json"), "utf8"));
+assert.deepEqual(exploration.fixture.arguments, [{ value: 42 }]);
+assert.deepEqual(exploration.fixture.failures, ["call-1"]);
+assert.deepEqual(exploration.executed, ["call-1"]);
+assert.deepEqual(exploration.trace.find((e) => e.stage === "tool_execution_end").content, [{ type: "text", text: "42" }]);
 assert.equal(run.typecheck.status, 0);
 assert.match(read("scoped-typecheck.log").toString(), /tsc --noEmit .*exit 0/);
 assert.equal(run.lint.status, 0);
@@ -116,7 +129,12 @@ for (const fixture of personal) {
 assert.match(json("personal-after/array.json").feedbackText[0], /expected string, got array/);
 assert.deepEqual(json("personal-after/scalar.json").feedbackText, ["hello,world"]);
 const complete = evaluate(evidence);
-assert.deepEqual(complete, json("all-results.json"));
+assert.deepEqual(complete, json("all-results.json"), "all-results.json differs from the actual traces");
+assert.deepEqual(baselineSummary(complete.rows), json("summary.json"), "summary.json differs from the actual traces");
+if (replay) {
+	assert.deepEqual(complete, JSON.parse(readFileSync(join(archive, "all-results.json"), "utf8")),
+		"Fresh results differ from the submitted results");
+}
 assert.deepEqual([run.terminationBefore.status, run.terminationAfter.status], [1, 0]);
 for (const [prefix, count, correct] of [["", 7, 3], ["feedback-", 2, 1], ["personal-", 4, 1], ["termination-", 5, 1]]) {
 	const normalized = (phase) => read(prefix + phase + ".log").toString().replace(/\s+/g, " ");
@@ -146,6 +164,6 @@ assert.deepEqual(complete.totals, {
 	before: { exactCases: 6, hits: 6, misses: 18, falseAlarms: 1 },
 	after: { exactCases: 18, hits: 24, misses: 0, falseAlarms: 0 },
 });
-console.log(JSON.stringify({ filesVerified: entries.size, testCounts, baseline: totals, allCases: complete.totals, feedbackCasesVerified: extra.length,
-	personalCasesVerified: personal.length, assistedExample: checkExample(join(evidence, "assisted")),
+console.log(JSON.stringify({ filesVerified, fixedCasesSource: replay ?? "archive", testCounts, baseline: totals, allCases: complete.totals, feedbackCasesVerified: extra.length,
+	personalCasesVerified: personal.length, archivedExample: checkExample(join(archive, "assisted")),
 	firstDivergence: ["execute", "tool_execution_end"] }, null, 2));

@@ -3,6 +3,7 @@ import { randomInt } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
+import { checkTrace } from "./evaluate.mjs";
 
 const pretty = (ids) => ids.join("、") || "无";
 const id = (i) => "call-" + (i + 1);
@@ -69,6 +70,7 @@ export async function predict(output) {
 		const old = read("before");
 		const fixed = read("after");
 		assert.deepEqual(fixed.fixture, fixture);
+		checkTrace(fixed);
 		for (const key of ["fixture", "executed", "trace", "feedbackText", "resultMessages", "modelInputs"]) {
 			assert.deepEqual(old[key], fixed[key]);
 		}

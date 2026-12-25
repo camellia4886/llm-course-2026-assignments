@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { evaluate } from "./evaluate.mjs";
+import { baselineSummary, evaluate } from "./evaluate.mjs";
 import { exampleFixture, checkExample } from "./assisted-example.mjs";
 
 const example = process.argv.length === 5 && process.argv[4] === "--example";
@@ -127,22 +127,6 @@ function replay(project) {
 	}
 	writeFileSync(join(output, "runs.json"), JSON.stringify(result, null, 2) + "\n");
 
-	const fixtures = JSON.parse(readFileSync(join(lab, "fixtures.json"), "utf8")).cases;
-	const summary = fixtures.map(({ name, failures }) => {
-		const read = (phase) => JSON.parse(readFileSync(join(output, phase, name + ".json"), "utf8"));
-		const before = read("before");
-		const after = read("after");
-		for (const key of ["executed", "resultMessages", "modelInputs", "trace", "feedbackText"]) {
-			if (JSON.stringify(before[key]) !== JSON.stringify(after[key])) {
-				throw new Error(name + ": different underlying trace field " + key);
-			}
-		}
-		return {
-			name, calls: before.fixture.arguments.length, executed: before.executed.length,
-			expectedFailures: failures.length, before: before.reports, after: after.reports,
-		};
-	});
-	writeFileSync(join(output, "summary.json"), JSON.stringify(summary, null, 2) + "\n");
 	if (result.typecheck.status !== 0 || result.lint.status !== 0 || result.upstream.status !== 0 || result.before.status !== 1 || result.after.status !== 0 ||
 		result.feedbackBefore.status !== 1 || result.feedbackAfter.status !== 0 ||
 		result.personalBefore.status !== 1 || result.personalAfter.status !== 0 ||
@@ -150,6 +134,7 @@ function replay(project) {
 		throw new Error("Unexpected test exit status. Inspect the logs.");
 	}
 	const evaluation = evaluate(output);
+	writeFileSync(join(output, "summary.json"), JSON.stringify(baselineSummary(evaluation.rows), null, 2) + "\n");
 	writeFileSync(join(output, "all-results.json"), JSON.stringify(evaluation, null, 2) + "\n");
 	console.log(JSON.stringify(evaluation.totals, null, 2));
 }
